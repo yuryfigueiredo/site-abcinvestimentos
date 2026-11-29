@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-11-29",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T05:01:26.997Z",
+  "title": "Câmara analisa projeto que protege idosos de ofertas abusivas de crédito",
+  "summary": "Está em análise na Câmara dos Deputados um projeto que prevê proteção contra ofertas abusivas de crédito dirigidas a pessoas idosas. A curadoria registrou a pauta como oficial e material: o texto ainda depende de tramitação. A leitura abaixo separa a regra em discussão da proteção que já vale hoje, sem recomendar contratação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-11-26",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.543,
+        "observedOn": "2026-11-27",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "cdi",
+      "ipca12m"
+    ],
+    "dollarChangePct": -3.5093827246457545
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-4"
+    ]
+  },
+  "items": [
+    {
+      "id": "credito-idosos-camara",
+      "topic": "pagamentos-credito",
+      "headline": "Projeto em tramitação mira ofertas abusivas de crédito a idosos",
+      "summary": "A Câmara dos Deputados analisa um projeto que prevê proteção contra ofertas abusivas de crédito para pessoas idosas. O registro aprovado preserva título, data e link da publicação oficial, sem reproduzir o corpo da matéria, e o texto segue em fase de análise.",
+      "whyItMatters": "O crédito aparece na vida de muitas famílias por cartão, consignado e financiamento, e a forma como a oferta é feita importa tanto quanto o custo contratado. Uma regra que trate certos enfoques como abuso muda o padrão de abordagem, mas o alcance depende do texto que for aprovado.",
+      "sourceIds": [
+        "src-a010d3a2fc550f4998161833"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-a010d3a2fc550f4998161833",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Projeto prevê proteção contra ofertas abusivas de crédito para idosos",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1311429-projeto-preve-protecao-contra-ofertas-abusivas-de-credito-para-idosos",
+      "publishedAt": "2026-11-27T20:25:00.000Z",
+      "retrievedAt": "2026-11-29T05:01:26.997Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A pauta material do dia vem de fonte oficial: está em análise na Câmara dos Deputados um projeto que prevê proteção contra ofertas abusivas de crédito dirigidas a pessoas idosas. O registro aprovado preserva o título, a data e o link da publicação, e o texto permanece em tramitação, sem aprovação concluída. O painel factual desta edição traz o câmbio na observação mais recente disponível no registro do Banco Central e repete as leituras de juros e inflação da rodada anterior, marcadas como antigas. A leitura abaixo separa a regra em discussão da proteção que já vale hoje e não atribui efeito imediato ao projeto.",
+    "whyItMatters": "Ofertas de crédito dirigidas a pessoas idosas tocam um ponto sensível do consumo: decisões tomadas sob urgência podem virar endividamento longo. Uma regra que trate certos enfoques como abuso muda o padrão de abordagem das instituições, mas só depois de aprovada, sancionada e regulamentada. Distinguir a proposta em tramitação das normas já em vigor ajuda a planejar com critério e evita decidir contratação com base em expectativa de regra futura.",
+    "whatToWatch": [
+      "Acompanhe o andamento da tramitação na Câmara dos Deputados e verifique se o projeto avança, é modificado ou arquivado.",
+      "Compare a proteção prevista com as regras que já limitam práticas abusivas na oferta de crédito ao consumidor.",
+      "Ao receber uma oferta, registre o canal e o argumento usado, pois o alcance de qualquer regra nova depende de como a abordagem ocorre na prática."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
