@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-11-30",
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T05:01:30.271Z",
+  "title": "Lição da semana: reserva pede segurança e liquidez antes da rentabilidade",
+  "summary": "A curadoria marcou esta segunda com a lição aprovada sobre reserva de emergência: segurança e liquidez diária vêm antes da busca por rentabilidade adicional. O painel factual traz a taxa selic na observação mais recente do registro oficial e repete as leituras de juros, inflação e câmbio da rodada anterior, marcadas como antigas. Conteúdo educacional, sem indicação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-11-30",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-11-26",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.543,
+        "observedOn": "2026-11-27",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "monday-lesson"
+    ],
+    "newsClusterIds": [],
+    "lessonId": "licao-reserva-liquidez"
+  },
+  "items": [],
+  "sources": [],
+  "lesson": {
+    "id": "licao-reserva-liquidez",
+    "title": "Segurança e liquidez antes da rentabilidade",
+    "body": "A reserva de emergência protege o plano financeiro de imprevistos. Na reserva, segurança e liquidez diária vêm antes da busca por rentabilidade adicional.",
+    "guideSlug": "como-montar-reserva-de-emergencia"
+  },
+  "briefing": {
+    "whatHappened": "A curadoria selecionou a lição aprovada \"Segurança e liquidez antes da rentabilidade\" para a cadência semanal. O conteúdo é educacional e foi escolhido pelo cofre para um dia sem notícias, evento ou gatilho cambial. A reserva de emergência protege o plano financeiro de imprevistos. Na reserva, segurança e liquidez diária vêm antes da busca por rentabilidade adicional. A leitura não altera a decisão determinística nem apresenta os conceitos como indicação de compra ou venda.",
+    "whyItMatters": "Uma lição aprovada oferece contexto para organizar decisões financeiras com mais critério. O conteúdo educacional aproxima conceitos do planejamento cotidiano, mas não substitui a análise individual de objetivos, prazo, liquidez e tolerância a risco. Releia o material relacionado e use o estudo como apoio, sem tratá-lo como promessa de resultado ou recomendação de investimento.",
+    "whatToWatch": [
+      "Releia a lição desta edição e relacione seus conceitos com o seu planejamento, considerando objetivos, prazo, liquidez e tolerância a risco.",
+      "Use o guia relacionado para aprofundar o estudo e compare informações antes de tomar decisões, sem tratar o conteúdo educacional como recomendação."
+    ]
+  },
+  "relatedCalculatorSlug": "reserva-emergencia",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
