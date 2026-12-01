@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-01",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T05:01:20.265Z",
+  "title": "Comissões aprovam isenção para gratificações de professores e regra contra venda casada",
+  "summary": "Duas comissões da Câmara dos Deputados aprovaram propostas na véspera: critérios para isentar gratificações de professores do Imposto de Renda e uma regra contra a venda casada na contratação de crédito rural. Ambas seguem em análise na Casa, e o painel factual traz selic, CDI e câmbio nas observações mais recentes do registro oficial.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-01",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-11-27",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.5501,
+        "observedOn": "2026-11-30",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.12808948222982933
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "ir-gratificacao-professores",
+      "topic": "trabalho-renda",
+      "headline": "Comissão aprova isenção de Imposto de Renda sobre gratificações de professores",
+      "summary": "Uma comissão da Câmara dos Deputados aprovou critérios para isentar do Imposto de Renda gratificações pagas a professores. A proposta ainda segue em análise na Casa, e o registro desta edição preserva título, data e link da fonte oficial sem reproduzir o corpo da matéria.",
+      "whyItMatters": "Para quem vive de docência, a diferença entre gratificação tributada e isenta muda o valor que efetivamente sobra no fim do mês. Como a regra ainda depende de etapas legislativas, o efeito prático só nasce depois de aprovação, sanção e regulamentação.",
+      "sourceIds": [
+        "src-8626db7e3c59f3cb553c84c6"
+      ]
+    },
+    {
+      "id": "venda-casada-credito-rural",
+      "topic": "pagamentos-credito",
+      "headline": "Comissão aprova regra contra venda casada na contratação de crédito rural",
+      "summary": "Uma comissão da Câmara dos Deputados aprovou regra que enfrenta a venda casada na contratação de crédito rural, com condenação por dano social calculada sobre o faturamento das operações ilícitas. A proposta segue em análise na Casa.",
+      "whyItMatters": "A venda casada aparece quando o acesso ao crédito depende de contratar outro produto. No crédito rural, isso pode inflar o custo de uma operação já exposta a safra e preço, e uma regra específica muda o argumento disponível na negociação.",
+      "sourceIds": [
+        "src-c397ffe43a57aaf1d7e40dad"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-8626db7e3c59f3cb553c84c6",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Comissão aprova critérios para isentar de Imposto de Renda gratificações de professores",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1324254-comissao-aprova-criterios-para-isentar-de-imposto-de-renda-gratificacoes-de-professores",
+      "publishedAt": "2026-11-30T20:41:00.000Z",
+      "retrievedAt": "2026-12-01T05:01:20.265Z"
+    },
+    {
+      "id": "src-c397ffe43a57aaf1d7e40dad",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Comissão aprova regra contra venda casada na contratação de crédito rural",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1324050-comissao-aprova-regra-contra-venda-casada-na-contratacao-de-credito-rural",
+      "publishedAt": "2026-11-30T19:48:00.000Z",
+      "retrievedAt": "2026-12-01T05:01:20.265Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "As duas pautas materiais do dia vêm de comissões da Câmara dos Deputados e tratam de regras ainda em formação. Um colegiado aprovou critérios para isentar do Imposto de Renda gratificações pagas a professores. Outro aprovou regra contra a venda casada na contratação de crédito rural, com condenação por dano social calculada sobre o faturamento das operações ilícitas. Nos dois casos o registro oficial informa que a proposta segue em análise na Casa, ou seja, trata-se de etapa de tramitação e não de norma em vigor. O painel factual desta edição traz a taxa selic e o CDI na observação mais recente do registro oficial, o câmbio no fechamento disponível e a inflação em doze meses repetida da rodada anterior, marcada como antiga.",
+    "whyItMatters": "Isenção de imposto sobre gratificação e combate à venda casada atingem bolsos diferentes, mas têm o mesmo mecanismo: mudam quanto do contratado chega efetivamente à pessoa. No caso do professor, o efeito aparece na folha; no do produtor, no custo efetivo de uma operação de crédito que já nasce exposta a safra, preço e prazo. Por isso importa separar a etapa aprovada em comissão do texto que viria a valer, e ler cada fato dentro do seu alcance, sem transformar decisão parcial em resultado garantido.",
+    "whatToWatch": [
+      "Acompanhe se as duas propostas avançam nos trâmites da Câmara e se o texto aprovado em comissão é mantido, alterado ou arquivado nas etapas seguintes.",
+      "No crédito rural, observe se a exigência de outro produto aparece na sua contratação, porque o alcance de uma regra nova depende de como a abordagem ocorre na prática.",
+      "Para gratificações de docência, verifique se a isenção alcança apenas o gratificado vinculado ao magistério e em que data passaria a valer, evitando contar com vantagem ainda em discussão."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
