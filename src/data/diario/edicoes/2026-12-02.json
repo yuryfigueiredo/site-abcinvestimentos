@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-02",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T05:01:11.835Z",
+  "title": "Banco Central edita três normas que mexem em crédito e contratação",
+  "summary": "O registro oficial de normativos do Banco Central trouxe, nesta rodada, uma instrução sobre o procedimento que cooperativas de crédito devem seguir antes de atuar na garantia de atividade agropecuária, uma resolução que reforça disciplina na originação de crédito estruturado e outra, do Conselho Monetário Nacional, que altera requisitos de oferta e contratação em operações de crédito e arrendamento mercantil. Os três textos organizam deveres das instituições, e não condições de preço para o público.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-02",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-11-30",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.5686,
+        "observedOn": "2026-12-01",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.333327327435549
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "proagro-cooperativas-liquidacao",
+      "topic": "pagamentos-credito",
+      "headline": "Cooperativas de crédito terão procedimento definido antes de atuar no Proagro",
+      "summary": "Instrução normativa do Banco Central disciplina o procedimento que uma cooperativa de crédito precisa observar antes de começar a atuar no Programa de Garantia da Atividade Agropecuária quando a liquidação usa Conta de Liquidação ou reservas bancárias de outra instituição. O registro oficial preserva título, data e link da norma.",
+      "whyItMatters": "A garantia de safra chega a muitos produtores por meio de cooperativas. Definir por onde a liquidação pode ocorrer muda a rotina de quem contrata crédito rural por essas instituições, sem alterar por si só o preço da operação ou as regras do benefício.",
+      "sourceIds": [
+        "src-fc9b41156992634dbbececa2"
+      ]
+    },
+    {
+      "id": "disciplina-credito-estruturado",
+      "topic": "pagamentos-credito",
+      "headline": "Resolução reforça disciplina na originação de crédito estruturado",
+      "summary": "Resolução do Banco Central altera a norma sobre originação de crédito e assunção de riscos em processos estruturados, com o objetivo declarado de fortalecer disciplina e seletividade. O alcance são operações de maior complexidade, contratadas sobretudo por empresas.",
+      "whyItMatters": "Crédito estruturado reúne operações de valor elevado e análise mais longa. Quando o regulador endurece critério interno de quem concede, o efeito pode aparecer depois em condições, prazos e exigências para quem toma esse tipo de financiamento.",
+      "sourceIds": [
+        "src-5032dd0cd19946bf25d51935"
+      ]
+    },
+    {
+      "id": "requisitos-oferta-contratacao",
+      "topic": "pagamentos-credito",
+      "headline": "Resolução altera requisitos de oferta e contratação de crédito",
+      "summary": "Resolução do Conselho Monetário Nacional muda os requisitos aplicáveis à oferta, à contratação e à prestação de serviços em operações de crédito e arrendamento mercantil financeiro. Ela reescreve parte da norma que organiza como essas operações são apresentadas e contratadas.",
+      "whyItMatters": "As regras de oferta e contratação decidem o que a pessoa consegue comparar antes de assinar. Ajustes nesse ponto costumam interessar mais ao dia a dia de quem financia um bem ou contrata crédito do que ao valor das taxas em si.",
+      "sourceIds": [
+        "src-c7cfae159b8bb0902d0f322f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-fc9b41156992634dbbececa2",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Instrução Normativa BCB N° 791 de 01/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=791&tipo=Instru%C3%A7%C3%A3o+Normativa+BCB",
+      "publishedAt": "2026-12-01T18:29:57.000Z",
+      "retrievedAt": "2026-12-02T05:01:11.835Z"
+    },
+    {
+      "id": "src-5032dd0cd19946bf25d51935",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução BCB N° 609 de 25/11/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=609&tipo=Resolu%C3%A7%C3%A3o+BCB",
+      "publishedAt": "2026-12-01T18:01:56.000Z",
+      "retrievedAt": "2026-12-02T05:01:11.835Z"
+    },
+    {
+      "id": "src-c7cfae159b8bb0902d0f322f",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução CMN N° 5.350 de 25/11/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=5350&tipo=Resolu%C3%A7%C3%A3o+CMN",
+      "publishedAt": "2026-12-01T23:39:21.000Z",
+      "retrievedAt": "2026-12-02T05:01:11.835Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "As três razões materiais do dia são atos normativos publicados no feed oficial do Banco Central, e todas tratam de crédito. A instrução normativa trata do procedimento que uma cooperativa de crédito deve observar antes de começar a atuar no Programa de Garantia da Atividade Agropecuária quando a liquidação usa Conta de Liquidação ou reservas bancárias de outra instituição. A primeira resolução altera a norma sobre originação de crédito e assunção de riscos em processos estruturados, para reforçar disciplina e seletividade. A segunda, do Conselho Monetário Nacional, altera a norma que fixa requisitos de oferta, contratação e prestação de serviços em operações de crédito e arrendamento mercantil financeiro. Em todos os casos, o que muda são deveres das instituições, e não o preço cobrado de quem contrata. O painel factual desta edição traz a taxa selic e o CDI na observação mais recente do registro oficial, o câmbio no fechamento disponível, com variação abaixo do limiar que mudaria a leitura do dia, e a inflação em doze meses repetida da rodada anterior, marcada como antiga.",
+    "whyItMatters": "O uso dessas informações é separar regulação institucional de efeito no bolso. Duas das normas reescrevem exigências internas de quem concede crédito, algo que pode aparecer depois em condições, prazos e documentos pedidos na contratação. A terceira organiza por onde uma cooperativa pode liquidar uma operação ligada à garantia de safra. Nenhuma delas altera taxa, autoriza ou desaconselha qualquer contratação. Para o leitor, a serventia está em perceber que o padrão de exigência na hora de contratar crédito segue sendo reescrito, e que isso alcança operações novas, e não as já assinadas.",
+    "whatToWatch": [
+      "Consulte o texto integral das normas no registro oficial antes de tratar qualquer mudança como aplicada, porque ato normativo costuma ter vigência e alcance próprios.",
+      "Se você contrata crédito por cooperativa ou acompanha garantia de safra, observe se a instituição comunica mudança no procedimento de liquidação ou na documentação pedida.",
+      "Ao comparar propostas de crédito, verifique as condições efetivas de cada operação, já que requisito regulatório não significa taxa, prazo ou aprovação iguais para todo mundo."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
