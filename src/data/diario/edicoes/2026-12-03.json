@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-03",
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T05:00:46.833Z",
+  "title": "Edição morna: nenhuma notícia com diferença material nesta rodada",
+  "summary": "A curadoria determinística desta rodada não encontrou notícia com diferença material em relação às edições recentes e fechou o dia como morno, sem itens noticiosos e sem briefing. O painel factual segue com a taxa selic e o CDI na observação mais recente do registro oficial e o câmbio no fechamento disponível, com variação abaixo do limiar que mudaria a leitura, enquanto a inflação em doze meses permanece repetida e marcada como antiga. Esta é uma leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-03",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-01",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.5912,
+        "observedOn": "2026-12-02",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.40584707107710616
+  },
+  "decision": {
+    "status": "morno",
+    "reasonCodes": [
+      "no-substantive-delta"
+    ],
+    "newsClusterIds": []
+  },
+  "items": [],
+  "sources": [],
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
