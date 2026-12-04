@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-04",
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T05:00:52.111Z",
+  "title": "Segunda rodada morna seguida: o painel factual avança, a curadoria não acha diferença material",
+  "summary": "Pelo segundo dia seguido a camada determinística fechou morna: a coleta desta rodada não produziu notícia que se distinguisse do que as edições recentes já registram, e a edição sai sem itens noticiosos e sem briefing. No painel factual, a taxa selic consta na observação oficial do dia, enquanto o CDI e o câmbio aparecem nas leituras oficiais mais recentes disponíveis, com variação cambial abaixo do limiar que mudaria a leitura, e a inflação em doze meses segue repetida e marcada como antiga. Leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-04",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-02",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6065,
+        "observedOn": "2026-12-03",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.27364429818285646
+  },
+  "decision": {
+    "status": "morno",
+    "reasonCodes": [
+      "no-substantive-delta"
+    ],
+    "newsClusterIds": []
+  },
+  "items": [],
+  "sources": [],
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
