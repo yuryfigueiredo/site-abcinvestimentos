@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-05",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T05:00:54.749Z",
+  "title": "Banco Central decreta duas liquidações extrajudiciais em notas oficiais",
+  "summary": "Em notas oficiais publicadas no mesmo dia, o Banco Central comunicou a liquidação extrajudicial de uma instituição de pagamento e das duas empresas de crédito que formavam um conglomerado voltado a microempreendedor e pequena empresa. As próprias comunicações registram participação baixa dessas entidades no ativo total do sistema financeiro e ausência de captação coberta pelo fundo garantidor. O painel factual desta edição traz a taxa selic e o CDI nas observações oficiais mais recentes, o câmbio com a variação do fechamento disponível e a inflação em doze meses repetida, marcada como antiga.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-05",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-03",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6934,
+        "observedOn": "2026-12-04",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "ipca12m"
+    ],
+    "dollarChangePct": 1.5499866226701147
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2"
+    ]
+  },
+  "items": [
+    {
+      "id": "liquidacao-conta-pronta",
+      "topic": "regulacao",
+      "headline": "Banco Central decreta liquidação extrajudicial de instituição de pagamento",
+      "summary": "Nota oficial do Banco Central comunica o decreto de liquidação extrajudicial da Conta Pronta Instituição de Pagamento. A própria comunicação registra participação mínima dessa entidade no ativo total do sistema financeiro, esclarece que instituição de pagamento não capta recursos por instrumentos cobertos pelo fundo garantidor e motiva a medida pelo grave comprometimento da situação econômico-financeira e por violações graves às normas que disciplinam a atividade.",
+      "whyItMatters": "O ponto útil é entender o alcance da proteção. Como o registro oficial informa que não há captação coberta pelo fundo garantidor, quem mantém recursos nessa entidade não dispõe da proteção que costuma associar a uma instituição financeira. A liquidação é procedimento conduzido pelo regulador, e não orientação para trocar de instrumento.",
+      "sourceIds": [
+        "src-38c934e0e3ebccba89173c81"
+      ]
+    },
+    {
+      "id": "liquidacao-conglomerado-credito",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central liquida as duas empresas de crédito de um mesmo conglomerado",
+      "summary": "Em nota oficial publicada no mesmo dia, o Banco Central decretou a liquidação extrajudicial das duas entidades que formavam um conglomerado prudencial dedicado a crédito para microempreendedor e pequena empresa: uma sociedade de crédito ao microempreendedor e uma sociedade de crédito direto. A comunicação enquadra o conglomerado no segmento mais leve da regulação prudencial, aponta baixa representatividade no ativo total do sistema e registra ausência de captação coberta pelo fundo garantidor.",
+      "whyItMatters": "Crédito para microempreendedor e pequena empresa é a faixa em que o tomador costuma depender de uma única fonte de financiamento. O encerramento de duas operações desse tipo lembra que a situação regulatória da instituição faz parte da decisão de contratar, tanto quanto a taxa anunciada.",
+      "sourceIds": [
+        "src-3d7e87143cdf556a7aac1c85"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-38c934e0e3ebccba89173c81",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "Banco Central decreta liquidação extrajudicial da Conta Pronta Instituição de Pagamento Ltda.",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21343/nota",
+      "publishedAt": "2026-12-04T11:27:24.000Z",
+      "retrievedAt": "2026-12-05T05:00:54.749Z"
+    },
+    {
+      "id": "src-3d7e87143cdf556a7aac1c85",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "Banco Central decreta Liquidação Extrajudicial de Sociedade de Crédito ao Microempreendedor e à Empresa de Pequeno Porte Ltda (SCMEPP) e de Sociedade de Crédito Direto (SCD)",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21344/nota",
+      "publishedAt": "2026-12-04T11:17:38.000Z",
+      "retrievedAt": "2026-12-05T05:00:54.749Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central publicou, no mesmo dia, duas notas oficiais sobre liquidações extrajudiciais, e os dois casos envolvem entidades de menor porte dentro do sistema financeiro. A primeira alcança uma instituição de pagamento. A comunicação oficial registra que essa entidade tinha participação mínima no ativo total do sistema, que, por ser instituição de pagamento, não capta recursos por instrumentos cobertos pelo fundo garantidor, e que a medida foi motivada pelo grave comprometimento da situação econômico-financeira e por violações graves às normas que disciplinam a atividade. A segunda nota alcança as duas empresas que formavam um conglomerado prudencial dedicado a microempreendedor e a pequena empresa, uma sociedade de crédito ao microempreendedor e outra de crédito direto, enquadradas no segmento mais leve da regulação prudencial, também sem captação coberta pelo fundo garantidor. Nenhum dos atos altera taxa de juros, nem define condição de contratação para o público. O painel factual desta edição traz a taxa selic e o CDI na observação oficial mais recente, o câmbio no fechamento disponível com a variação registrada no painel e a inflação em doze meses repetida da rodada anterior, marcada como antiga.",
+    "whyItMatters": "O interesse dessas duas notas está na fronteira de proteção, e não no tamanho do fato. Quando o regulador decreta liquidação extrajudicial, o que decide o efeito para cada pessoa é o tipo de recurso que ela mantém ali. Instituição de pagamento não capta pelo instrumento coberto pelo fundo garantidor, então saldo disponível nesse tipo de entidade não tem a proteção que muita gente pressupõe existir. No crédito, o encerramento de uma operação voltada a microempreendedor e pequena empresa alcança justamente quem depende de uma fonte única de financiamento. São situações distintas, com um ponto comum: a natureza do vínculo com a instituição importa antes da contratação, e a marca conhecida não informa sozinha qual proteção se aplica.",
+    "whatToWatch": [
+      "Acompanhe os atos seguintes da liquidação no registro oficial do Banco Central, porque é o procedimento que define como clientes e credores serão tratados ao longo do processo.",
+      "Se você mantém saldo em instituição de pagamento, verifique no cadastro oficial se a entidade está entre as alcançadas, já que esse tipo de instituição não capta pelo instrumento coberto pelo fundo garantidor.",
+      "Ao contratar crédito para microempresa ou atividade autônoma, confirme a situação regulatória da instituição antes de assinar, em vez de tratar o nome conhecido como garantia de proteção."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
