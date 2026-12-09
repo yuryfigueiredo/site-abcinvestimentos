@@ -681,7 +681,7 @@ describe('validateAndPublish', () => {
     expect(() => validateAndPublish(DATE, root)).toThrow(/bundleSha256|hash|governance/i);
   });
 
-  it('marks history unavailable when two nights are missing after the most recent edition', () => {
+  it('marks history unavailable when the most recent edition is more than a week old', () => {
     const root = tempRoot();
     const approvedVault = verifyGovernance(root);
     const older = draft('2026-11-21', inputs('2026-11-21'), approvedVault);
@@ -689,23 +689,45 @@ describe('validateAndPublish', () => {
     writeJson(join(root, 'src/data/diario/edicoes/2026-11-21.json'), older);
     writeJson(join(root, 'src/data/diario/edicoes/2026-11-23.json'), newest);
 
-    const collected = inputs('2026-11-26');
+    const collected = inputs('2026-12-01');
     collected.lessons = approvedVault.lessons;
     const selection: Selection = {
-      date: '2026-11-26',
+      date: '2026-12-01',
       decision: { status: 'morno', reasonCodes: ['history-unavailable'], newsClusterIds: [] },
       clusters: [],
       selectedSources: [],
     };
-    const value = draft('2026-11-26', collected, approvedVault);
+    const value = draft('2026-12-01', collected, approvedVault);
     value.decision = selection.decision;
-    writeRun(root, '2026-11-26', collected, selection, value);
+    writeRun(root, '2026-12-01', collected, selection, value);
 
-    const loaded = loadValidationContext('2026-11-26', root);
+    const loaded = loadValidationContext('2026-12-01', root);
 
     expect(loaded.historyUnavailable).toBe(true);
     expect(loaded.previousEditions).toEqual([]);
     expect(validateEdition(value, loaded)).toEqual(value);
+  });
+
+  it('forgives an outage gap of up to a week after the most recent edition', () => {
+    const root = tempRoot();
+    const approvedVault = verifyGovernance(root);
+    writeJson(join(root, 'src/data/diario/edicoes/2026-12-05.json'), draft('2026-12-05', inputs('2026-12-05'), approvedVault));
+
+    const loaded = loadPreviousEditions('2026-12-09', root);
+
+    expect(loaded.unavailable).toBe(false);
+    expect(loaded.editions.map((edition) => edition.date)).toEqual(['2026-12-05']);
+  });
+
+  it('still proves novelty on the seventh day without an edition', () => {
+    const root = tempRoot();
+    const approvedVault = verifyGovernance(root);
+    writeJson(join(root, 'src/data/diario/edicoes/2026-11-23.json'), draft('2026-11-23', inputs('2026-11-23'), approvedVault));
+
+    const loaded = loadPreviousEditions('2026-11-30', root);
+
+    expect(loaded.unavailable).toBe(false);
+    expect(loaded.editions.map((edition) => edition.date)).toEqual(['2026-11-23']);
   });
 
   it('forgives the single night the automation itself missed', () => {
@@ -722,15 +744,15 @@ describe('validateAndPublish', () => {
   it('ignores a gap older than the most recent edition when proving the chain', () => {
     const root = tempRoot();
     const approvedVault = verifyGovernance(root);
-    const oldest = draft('2026-11-20', inputs('2026-11-20'), approvedVault);
+    const oldest = draft('2026-11-01', inputs('2026-11-01'), approvedVault);
     const newest = draft('2026-11-23', inputs('2026-11-23'), approvedVault);
-    writeJson(join(root, 'src/data/diario/edicoes/2026-11-20.json'), oldest);
+    writeJson(join(root, 'src/data/diario/edicoes/2026-11-01.json'), oldest);
     writeJson(join(root, 'src/data/diario/edicoes/2026-11-23.json'), newest);
 
     const loaded = loadPreviousEditions('2026-11-24', root);
 
     expect(loaded.unavailable).toBe(false);
-    expect(loaded.editions.map((edition) => edition.date)).toEqual(['2026-11-20', '2026-11-23']);
+    expect(loaded.editions.map((edition) => edition.date)).toEqual(['2026-11-01', '2026-11-23']);
   });
 
   it('fails with an actionable error for malformed cached JSON', () => {

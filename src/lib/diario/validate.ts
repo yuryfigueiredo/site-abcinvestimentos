@@ -30,6 +30,7 @@ import { isCalendarDate, parseCalendarDate } from './time';
 import type { CacheScope, CollectedInputs, Edition, SelectedSourceEvidence, Selection, ValidationContext, Vault } from './types';
 
 const MAX_JSON_BYTES = 5_000_000;
+const MAX_HISTORY_GAP_DAYS = 7;
 const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
 const EDITION_FILE = /^(\d{4}-\d{2}-\d{2})\.json$/u;
 
@@ -58,12 +59,6 @@ function readJson(path: string, label: string): unknown {
   } catch {
     throw new Error(`${label} must contain valid UTF-8 JSON: ${path}`);
   }
-}
-
-function nextDate(date: string): string {
-  const value = new Date(`${date}T00:00:00Z`);
-  value.setUTCDate(value.getUTCDate() + 1);
-  return value.toISOString().slice(0, 10);
 }
 
 function unavailableHistory(): HistoryResult {
@@ -102,10 +97,10 @@ export function loadPreviousEditions(date: string, root = process.cwd()): Histor
   if (!historyIsValid(editions, date)) return unavailableHistory();
 
   const newest = editions.map((edition) => edition.date).sort().at(-1) as string;
-  const dayAfterNewest = nextDate(newest);
-  // A corrente vale da edicao mais recente para frente, e uma unica noite perdida e perdoada;
-  // dois dias sem registro deixam de provar novidade e a rodada fecha morna por seguranca.
-  if (dayAfterNewest !== date && nextDate(dayAfterNewest) !== date) return unavailableHistory();
+  // A novidade e provada contra as ultimas dez edicoes materiais, nao contra o calendario dia a dia:
+  // uma queda de rede de ate uma semana nao invalida essa comparacao (regua aprovada pelo dono em 09/12/2026).
+  const elapsedDays = (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${newest}T00:00:00Z`)) / 86_400_000;
+  if (elapsedDays > MAX_HISTORY_GAP_DAYS) return unavailableHistory();
   return { editions, unavailable: false };
 }
 

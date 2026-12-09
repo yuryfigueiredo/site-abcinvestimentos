@@ -313,3 +313,31 @@ Verificação final: **653/653 testes em 26 arquivos**; build de **96 páginas**
 5 edições mornas sem URL e endpoint alinhado; `git diff --check` limpo. A edição morna de 09/12
 (`history-unavailable`, 84 candidatos, três noites perdidas 06-08/12 sem internet) foi revalidada em
 modo somente leitura antes do commit.
+
+### Régua de 2026-12-09 — janela de uma semana na corrente de continuidade
+
+A queda de internet de 06-08/12 deixou três noites sem edição. A régua antiga media o intervalo a
+partir do arquivo mais antigo e perdoava uma única noite, então qualquer alvo posterior a 05/12 caía em
+`history-unavailable` e a rodada só podia escrever edição morna — sem URL pública. O dono aprovou em
+09/12 trocar a régua: a novidade é provada contra as últimas dez edições materiais, e uma queda de rede
+de até uma semana não invalida essa comparação.
+
+Conserto em `src/lib/diario/validate.ts`: `MAX_HISTORY_GAP_DAYS = 7`, intervalo medido da edição **mais
+recente** até a data pedida, e o helper `nextDate()` (agora sem uso) removido. O portão que rejeita
+arquivo datado de hoje ou do futuro continua intacto. Nada foi backfillado: 06, 07 e 08/12 seguem sem
+edição, porque nunca rodaram.
+
+| Mutação deliberada | Teste que falhou | Resultado observado |
+|---|---|---|
+| `MAX_HISTORY_GAP_DAYS = 70` | `marks history unavailable when the most recent edition is more than a week old` | 1 falha / 43 passando |
+| Trocar `elapsedDays > 7` por `>= 7` | `still proves novelty on the seventh day without an edition` | 1 falha / 43 passando |
+| Medir do arquivo mais antigo (`.at(0)`) em vez do mais recente | `ignores a gap older than the most recent edition when proving the chain` | 1 falha / 43 passando |
+
+Resultado: **3 de 3 mutações detectadas e restauradas**. RED conferido antes do GREEN: só os dois testes
+novos falharam, com a mensagem de histórico indisponível esperada.
+
+Verificação final: **655/655 testes em 26 arquivos**; `npx tsc --noEmit` sem erro; build de **97 páginas**;
+`diario:verify-build -- --online` confirmou hub, metodologia, home, sitemap, 8 arquivos materiais,
+4 edições mornas sem URL e endpoint alinhado; `git diff --check` limpo. A edição morna de 09/12 foi
+substituída pela material do mesmo dia por ordem expressa do dono, com o arquivo removido antes da
+recoleta (o portão de histórico rejeita arquivo datado do alvo).
