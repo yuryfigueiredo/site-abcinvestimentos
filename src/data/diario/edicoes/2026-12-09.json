@@ -2,11 +2,11 @@
   "schemaVersion": 2,
   "id": "diario-2026-12-09",
   "date": "2026-12-09",
-  "generatedAt": "2026-12-09T05:01:28.079Z",
-  "title": "Rodada fecha morna porque a corrente de edições foi interrompida",
-  "summary": "A série foi interrompida depois da edição de cinco de dezembro e não chegou aos dias seguintes, de modo que a camada determinística não pôde provar continuidade nem avaliar as notícias reunidas nesta coleta. A edição sai morna, sem itens, sem fontes e sem briefing. No painel factual, a taxa selic e o CDI constam em suas observações oficiais mais recentes, o câmbio registra a variação do fechamento disponível e a inflação em doze meses mantém sua data de referência oficial. O aviso educacional permanece: leitura de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "generatedAt": "2026-12-09T14:41:29.388Z",
+  "title": "Nova lei reforça o crédito do Plano Brasil Soberano para exportadores",
+  "summary": "A Câmara dos Deputados informou que uma nova lei prevê mais recursos para o Plano Brasil Soberano financiar exportadores. A própria comunicação registra que o crédito beneficia empresas afetadas pelas tarifas impostas pelos Estados Unidos e pelos conflitos no Oriente Médio. O painel factual desta edição traz a taxa selic e o CDI nas observações oficiais mais recentes, o câmbio no fechamento disponível com a variação registrada e a inflação em doze meses repetida da rodada anterior, marcada como antiga.",
   "snapshot": {
-    "status": "ok",
+    "status": "stale",
     "measured": {
       "selic": {
         "value": 13.75,
@@ -15,13 +15,13 @@
       },
       "cdi": {
         "value": 13.65,
-        "observedOn": "2026-12-07",
+        "observedOn": "2026-12-08",
         "origin": "bcb-sgs"
       },
       "ipca12m": {
         "value": 4.63,
         "observedOn": "2026-10-01",
-        "origin": "bcb-sgs"
+        "origin": "stale"
       },
       "dolar": {
         "value": 5.7726,
@@ -29,19 +29,54 @@
         "origin": "bcb-sgs"
       }
     },
-    "staleFields": [],
+    "staleFields": [
+      "ipca12m"
+    ],
     "dollarChangePct": 1.79875145487249
   },
   "decision": {
-    "status": "morno",
+    "status": "material",
     "reasonCodes": [
-      "history-unavailable"
+      "official-news"
     ],
-    "newsClusterIds": []
+    "newsClusterIds": [
+      "cluster-1"
+    ]
   },
-  "items": [],
-  "sources": [],
-  "relatedCalculatorSlug": "renda-fixa",
+  "items": [
+    {
+      "id": "plano-brasil-soberano-exportadores",
+      "topic": "pagamentos-credito",
+      "headline": "Nova lei amplia recursos do Plano Brasil Soberano para financiar exportadores",
+      "summary": "A Câmara dos Deputados comunicou que uma nova lei prevê reforço de recursos para o Plano Brasil Soberano financiar exportadores. A comunicação oficial registra que o crédito beneficia empresas afetadas pelas tarifas impostas pelos Estados Unidos e pelos conflitos no Oriente Médio. O anúncio trata de uma linha de crédito oficial voltada a empresas que vendem para fora do país, e não de uma condição de contratação para o público em geral.",
+      "whyItMatters": "O ponto útil é separar crédito oficial de produto de investimento. Uma linha voltada a exportadores existe para sustentar o capital de giro de empresas atingidas por um choque externo, como tarifas de outro país ou conflitos que encarecem rotas e insumos. Quem acompanha o tema pela ótica do investidor pessoa física ganha ao entender que esse tipo de programa altera o custo e a disponibilidade de crédito para um grupo específico de empresas, e não a taxa que remunera uma aplicação. A comunicação oficial não traz condição de contratação para o público, e este texto não a presume.",
+      "sourceIds": [
+        "src-54299e9762ac6763218f88bd"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-54299e9762ac6763218f88bd",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Nova lei prevê mais R$ 13,5 bilhões para o Plano Brasil Soberano financiar exportadores",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1327305-nova-lei-preve-mais-r-135-bilhoes-para-o-plano-brasil-soberano-financiar-exportadores",
+      "publishedAt": "2026-12-08T21:13:00.000Z",
+      "retrievedAt": "2026-12-09T14:41:29.388Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Câmara dos Deputados publicou a informação de que uma nova lei prevê mais recursos para o Plano Brasil Soberano financiar exportadores. A comunicação oficial registra que o crédito beneficia empresas afetadas pelas tarifas impostas pelos Estados Unidos e pelos conflitos no Oriente Médio. Trata-se de reforço de uma linha de crédito oficial direcionada a empresas que exportam, com o público-alvo definido pela exposição a esses dois choques externos. O anúncio não altera taxa de juros, não cria produto de investimento e não define condição de contratação para o público em geral. O painel factual desta edição traz a taxa selic e o CDI na observação oficial mais recente, o câmbio no fechamento disponível com a variação registrada no painel e a inflação em doze meses repetida da rodada anterior, marcada como antiga.",
+    "whyItMatters": "O interesse está em entender a quem o crédito se destina e por que ele aparece agora. Quando um país impõe tarifas sobre produtos de outro, a empresa exportadora perde margem ou perde mercado, e o capital de giro fica pressionado; conflitos em rotas comerciais produzem efeito parecido por outro caminho. Uma linha oficial de crédito entra justamente nesse ponto, para dar fôlego a quem foi atingido. Para quem investe, a leitura útil é distinguir esse instrumento de uma aplicação: ele muda a condição de financiamento de um grupo de empresas, e não a remuneração de um título. Também é um lembrete de que o risco de uma empresa pode vir de fora da sua operação, de uma decisão comercial ou geopolítica que ela não controla.",
+    "whatToWatch": [
+      "Acompanhe a regulamentação da nova lei nos canais oficiais, porque é ela que define como o crédito do plano será operado na prática.",
+      "Verifique nos registros oficiais quais empresas e setores se enquadram como atingidos pelas tarifas e pelos conflitos citados na comunicação.",
+      "Se você tem exposição a empresas exportadoras, observe como o acesso a crédito oficial aparece nos fatos relevantes divulgados por elas."
+    ]
+  },
+  "relatedCalculatorSlug": "juros-compostos",
   "policy": {
     "charterVersion": "1.0.4",
     "allowlistVersion": "1.3.0",
