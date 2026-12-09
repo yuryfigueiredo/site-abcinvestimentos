@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-09",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T05:01:28.079Z",
+  "title": "Rodada fecha morna porque a corrente de edições foi interrompida",
+  "summary": "A série foi interrompida depois da edição de cinco de dezembro e não chegou aos dias seguintes, de modo que a camada determinística não pôde provar continuidade nem avaliar as notícias reunidas nesta coleta. A edição sai morna, sem itens, sem fontes e sem briefing. No painel factual, a taxa selic e o CDI constam em suas observações oficiais mais recentes, o câmbio registra a variação do fechamento disponível e a inflação em doze meses mantém sua data de referência oficial. O aviso educacional permanece: leitura de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "ok",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "bcb-sgs"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-07",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "bcb-sgs"
+      },
+      "dolar": {
+        "value": 5.7726,
+        "observedOn": "2026-12-08",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [],
+    "dollarChangePct": 1.79875145487249
+  },
+  "decision": {
+    "status": "morno",
+    "reasonCodes": [
+      "history-unavailable"
+    ],
+    "newsClusterIds": []
+  },
+  "items": [],
+  "sources": [],
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
