@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PRODUCTS } from '../src/data/quanto-rende';
 
 // O selo "dados oficiais do Banco Central" cobria oito campos de origens diferentes:
@@ -61,8 +61,16 @@ async function collect(values: Record<number, string | Array<{ data: string; val
 
 const ALL_LIVE = { 432: '13.75', 4389: '13.65', 13522: '4.58', 1: '5.42' };
 
+// As datas aqui são literais: '30/10/2026' já realizada, '09/12/2026' ainda não. Sem relógio
+// congelado o segundo caso apodrece quando o calendário alcança a data (medido em 09/12/2026).
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-26T12:00:00Z'));
+});
+
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
   vi.resetModules();
 });
 

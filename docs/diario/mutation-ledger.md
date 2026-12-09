@@ -282,3 +282,34 @@ temporária, o teste `aceita hub, arquivo material e endpoint alinhados no modo 
 `Arquivo material ausente: 2026-11-24`. O fixture passou a copiar somente a edição fixa para um diretório
 isolado; o mesmo teste ficou GREEN mesmo com a edição posterior presente. A edição temporária foi
 removida e não entrou no diff.
+
+### Conserto de 2026-12-09 — relógio congelado no portão de proveniência
+
+A rodada das 02:00 de 09/12 coletou, curou e escreveu a edição morna do dia, mas parou no `npm test`
+(1 falho / 652 passando) e não commitou nada. Causa: `tests/indicator-provenance.test.ts` entregava ao
+BCB simulado uma observação datada de `09/12/2026` e exigia que ela fosse recusada como ainda não
+realizada. O filtro de `src/lib/bcb.ts` (`fetchBcbLastValue` e `latestRealizedDate`) é `data <= hoje`,
+então a partir de 09/12/2026 a constante deixou de ser futuro e o portão ficou **vermelho para sempre** —
+toda rodada futura morreria no mesmo passo. O arquivo não congelava relógio nenhum; o irmão
+`tests/api-cron-indicadores.test.ts` já usava `vi.useFakeTimers({ toFake: ['Date'] })` + `setSystemTime`.
+
+Conserto: `beforeEach` congela só o `Date` em `2026-11-26T12:00:00Z` (dia em que o arquivo foi escrito) e
+o `afterEach` devolve o relógio real. **Nenhuma linha de código de produto mudou** — `src/lib/bcb.ts`
+voltou byte-idêntico ao HEAD depois das mutações. A promessa continua a mesma: observação não realizada
+não recebe origem `bcb-sgs` nem data de outra série.
+
+| Mutação deliberada | Teste que falhou | Resultado observado |
+|---|---|---|
+| `fetchBcbLastValue` devolve `observations[0]`, ignorando `data <= hoje` | `serie sem observacao realizada nao recebe data de outra serie` | 1 falha / 22 passando |
+| Remover o `setSystemTime` (relógio volta a seguir a parede) | idem | 1 falha / 22 passando |
+| Congelar em `2027-01-15`, depois da data literal | idem | 1 falha / 22 passando |
+
+Resultado: **3 de 3 mutações detectadas e restauradas**. A terceira é a prova de independência do
+calendário: com o relógio congelado em 2027 o único teste que falha é o da observação futura, ou seja, o
+resultado do arquivo é governado pelo instante congelado e não pela data real da execução.
+
+Verificação final: **653/653 testes em 26 arquivos**; build de **96 páginas**;
+`diario:verify-build -- --online` confirmou hub, metodologia, home, sitemap, 7 arquivos materiais,
+5 edições mornas sem URL e endpoint alinhado; `git diff --check` limpo. A edição morna de 09/12
+(`history-unavailable`, 84 candidatos, três noites perdidas 06-08/12 sem internet) foi revalidada em
+modo somente leitura antes do commit.
