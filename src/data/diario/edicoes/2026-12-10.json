@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-10",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T05:03:03.520Z",
+  "title": "Edição morna: nenhuma fonte passa pelas condições aprovadas e o câmbio recua sem observação do dia",
+  "summary": "A curadoria determinística desta rodada não selecionou nenhuma fonte e fecha o dia como morno, sem itens noticiosos e sem briefing: as notas oficiais do Banco Central ficaram fora da janela governada ou fora dos tópicos aprovados, as da Câmara dos Deputados trataram de assuntos fora da lista aprovada, e todo o material de imprensa coletado está sob licença que admite apenas citação literal. No painel factual, a taxa Selic e o CDI repetem a observação mais recente já publicada e seguem marcados como antigos, e a inflação em doze meses permanece a referência antiga, de outubro. O câmbio teve recuo de magnitude acima do limiar aprovado na regra de movimento cambial, mas a observação mais recente do registro oficial ainda é a do dia anterior, e a regra só torna o dia material quando o movimento vem da observação do próprio dia. Esta é uma leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-08",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.63,
+        "observedOn": "2026-10-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6853,
+        "observedOn": "2026-12-09",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m"
+    ],
+    "dollarChangePct": -1.51231680698472
+  },
+  "decision": {
+    "status": "morno",
+    "reasonCodes": [
+      "no-substantive-delta"
+    ],
+    "newsClusterIds": []
+  },
+  "items": [],
+  "sources": [],
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
