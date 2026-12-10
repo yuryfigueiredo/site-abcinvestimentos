@@ -341,3 +341,34 @@ Verificação final: **655/655 testes em 26 arquivos**; `npx tsc --noEmit` sem e
 4 edições mornas sem URL e endpoint alinhado; `git diff --check` limpo. A edição morna de 09/12 foi
 substituída pela material do mesmo dia por ordem expressa do dono, com o arquivo removido antes da
 recoleta (o portão de histórico rejeita arquivo datado do alvo).
+
+### Classificador de 10/12 — o excerto não pode votar mais que o título
+
+A rodada das 02:00 de 10/12 fechou o dia como morno com 62 candidatos e nenhum selecionado, e a página
+pública explicou o dia com o recuo do câmbio. O motivo real estava no diagnóstico: o comunicado do
+Copom da noite anterior, que anuncia a decisão sobre a taxa Selic, foi recusado como `topic-not-allowed`
+com tópico `inflacao`. A contagem de termos era feita sobre título e excerto somados, e o excerto de um
+comunicado do Copom é longo e fala muito de preços — então `inflacao` pontuava mais que `juros` e o item
+caía numa janela de feed (`comunicadoscopom`) que só admite `renda-fixa` e `juros`. A notícia mais
+importante do dia era classificada como assunto que a própria janela não aceita.
+
+Conserto em `src/lib/diario/curate.ts` (`classifyTopic`): o título é a síntese do próprio editor e passa
+a valer o dobro do excerto na pontuação (`TITLE_WEIGHT = 2`). O excerto continua decidindo quando o
+título não nomeia tópico aprovado, e a exclusão de cripto continua avaliando o texto inteiro.
+
+| Mutação deliberada | Teste que falhou | Resultado observado |
+|---|---|---|
+| `TITLE_WEIGHT = 1` (volta à soma simples) | `classifies a Copom statement as juros when the title names the decision and the excerpt dwells on prices` | 1 falha / 59 passando |
+| Título decide, excerto ignorado | `still classifies by the excerpt when the title names no approved topic` | 1 falha / 59 passando |
+| Peso aplicado ao excerto em vez do título | `classifies a Copom statement as juros ...` | 1 falha / 59 passando |
+
+Resultado: **3 de 3 mutações detectadas e restauradas**, cada uma morta por exatamente um teste nomeado.
+RED conferido antes do GREEN: o teste novo falhou com `topic-not-allowed` / `inflacao`, exatamente o
+diagnóstico da rodada real de 10/12.
+
+Verificação final: **657/657 testes em 26 arquivos**; `npx tsc --noEmit` sem erro; build de **98 páginas**;
+`diario:verify-build -- --online` confirmou hub, metodologia, home, sitemap, 9 arquivos materiais,
+4 edições mornas sem URL e endpoint alinhado; `git diff --check` limpo. A edição morna de 10/12 foi
+substituída pela material do mesmo dia por ordem expressa do dono, com o arquivo removido antes da
+recoleta. Efeito medido sobre as noites com cache: o classificador novo não rebaixa nenhum dia e devolve
+o comunicado do Copom de 10/12 como selecionável.

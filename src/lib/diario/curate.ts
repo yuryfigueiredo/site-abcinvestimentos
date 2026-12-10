@@ -27,6 +27,7 @@ const CONTROL_CHARACTER = /[\u0000-\u001F\u007F-\u009F]/u;
 const CRYPTO_TERM = /\b(?:cripto(?:moedas?|ativos?)?|bitcoin|btc|ether|eth|stablecoins?|nfts?|web3)\b/iu;
 const SIMILARITY_THRESHOLD = 0.80;
 const RECENT_MATERIAL_LIMIT = 10;
+const TITLE_WEIGHT = 2;
 
 const TOPIC_TERMS: Record<Topic, RegExp> = {
   juros: /\b(?:juros?|selic|copom|politica monetaria|taxa de juros)\b/iu,
@@ -158,11 +159,14 @@ type TopicClassification =
   | { topic: null; reason: 'crypto-excluded' | 'topic-not-allowed' };
 
 function classifyTopic(title: string, excerpt: string): TopicClassification {
-  const text = normalizedText(`${title} ${excerpt}`);
-  if (CRYPTO_TERM.test(text)) return { topic: null, reason: 'crypto-excluded' };
+  const normalizedTitle = normalizedText(title);
+  const normalizedExcerpt = normalizedText(excerpt);
+  if (CRYPTO_TERM.test(`${normalizedTitle} ${normalizedExcerpt}`)) return { topic: null, reason: 'crypto-excluded' };
   const scores = (Object.entries(TOPIC_TERMS) as Array<[Topic, RegExp]>).map(([topic, pattern]) => ({
     topic,
-    score: text.match(pattern)?.length ?? 0,
+    // O titulo e a sintese do proprio editor: um excerto longo nao pode vencer o assunto declarado
+    // (medido em 10/12/2026, quando o comunicado do Copom sobre a Selic foi classificado como inflacao).
+    score: (normalizedTitle.match(pattern)?.length ?? 0) * TITLE_WEIGHT + (normalizedExcerpt.match(pattern)?.length ?? 0),
   }));
   scores.sort((left, right) =>
     right.score - left.score || TOPIC_PRECEDENCE.indexOf(left.topic) - TOPIC_PRECEDENCE.indexOf(right.topic),

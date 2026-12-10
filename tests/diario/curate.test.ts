@@ -684,6 +684,36 @@ describe('curateCollectedInputs', () => {
     expect(result.diagnostics[0]).toMatchObject({ topic, reason: 'selected' });
   });
 
+  it('classifies a Copom statement as juros when the title names the decision and the excerpt dwells on prices', () => {
+    const collected = inputs('2026-11-24');
+    const restricted = vault();
+    restricted.allowlist[0].feeds = [{
+      url: 'https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/comunicadoscopom',
+      topics: ['renda-fixa', 'juros'],
+    }];
+    collected.sources = [sourceForDate('2026-11-24', {
+      feedUrl: 'https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/comunicadoscopom',
+      title: 'BC - Copom Comunicado - 283a Reunião - Copom mantém a taxa Selic em 13,75% a.a.',
+      excerpt: 'O ambiente externo exige cautela, com elevação da volatilidade de preços de ativos e commodities, impactos altistas sobre o preço do petróleo e derivados e pressão sobre a inflação e os preços internos.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], restricted);
+
+    expect(result.diagnostics[0]).toMatchObject({ topic: 'juros', reason: 'selected' });
+  });
+
+  it('still classifies by the excerpt when the title names no approved topic', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Comunicado oficial',
+      excerpt: 'O meio de pagamento Pix ganha nova regra de crédito.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics[0]).toMatchObject({ topic: 'pagamentos-credito', reason: 'selected' });
+  });
+
   it('maps payroll events to trabalho-renda', () => {
     expect(curation.EVENT_TOPICS.payroll).toBe('trabalho-renda');
   });
