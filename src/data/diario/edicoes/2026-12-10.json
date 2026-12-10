@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "id": "diario-2026-12-10",
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T05:03:03.520Z",
-  "title": "Edição morna: nenhuma fonte passa pelas condições aprovadas e o câmbio recua sem observação do dia",
-  "summary": "A curadoria determinística desta rodada não selecionou nenhuma fonte e fecha o dia como morno, sem itens noticiosos e sem briefing: as notas oficiais do Banco Central ficaram fora da janela governada ou fora dos tópicos aprovados, as da Câmara dos Deputados trataram de assuntos fora da lista aprovada, e todo o material de imprensa coletado está sob licença que admite apenas citação literal. No painel factual, a taxa Selic e o CDI repetem a observação mais recente já publicada e seguem marcados como antigos, e a inflação em doze meses permanece a referência antiga, de outubro. O câmbio teve recuo de magnitude acima do limiar aprovado na regra de movimento cambial, mas a observação mais recente do registro oficial ainda é a do dia anterior, e a regra só torna o dia material quando o movimento vem da observação do próprio dia. Esta é uma leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "generatedAt": "2026-12-10T15:06:31.088Z",
+  "title": "Copom mantém a taxa Selic e Banco Central agenda o Relatório de Política Monetária",
+  "summary": "O Banco Central comunicou a decisão do Copom de manter a taxa Selic e registrou, no mesmo comunicado, ambiente externo adverso, com o prolongamento dos conflitos armados no Oriente Médio e política monetária mais restritiva nas economias avançadas, além de desaceleração da atividade econômica em setores mais cíclicos. A instituição também informou a data de publicação e de apresentação do Relatório de Política Monetária, com entrevista coletiva sobre a condução da política monetária. O painel factual desta edição traz a taxa selic repetida da rodada anterior e marcada como antiga, o CDI na observação oficial mais recente, o câmbio no fechamento disponível com a variação registrada e a inflação em doze meses também repetida e marcada como antiga.",
   "snapshot": {
     "status": "stale",
     "measured": {
@@ -15,8 +15,8 @@
       },
       "cdi": {
         "value": 13.65,
-        "observedOn": "2026-12-08",
-        "origin": "stale"
+        "observedOn": "2026-12-09",
+        "origin": "bcb-sgs"
       },
       "ipca12m": {
         "value": 4.63,
@@ -31,20 +31,74 @@
     },
     "staleFields": [
       "selic",
-      "cdi",
       "ipca12m"
     ],
     "dollarChangePct": -1.51231680698472
   },
   "decision": {
-    "status": "morno",
+    "status": "material",
     "reasonCodes": [
-      "no-substantive-delta"
+      "official-news"
     ],
-    "newsClusterIds": []
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
   },
-  "items": [],
-  "sources": [],
+  "items": [
+    {
+      "id": "copom-mantem-taxa-selic",
+      "topic": "juros",
+      "headline": "Copom mantém a taxa Selic e registra ambiente externo adverso",
+      "summary": "O Banco Central publicou o comunicado da reunião do Copom com a decisão de manter a taxa Selic. O texto registra que o ambiente externo permanece adverso, por causa do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas. No cenário doméstico, o comunicado aponta desaceleração da atividade econômica, principalmente em setores mais cíclicos, e destaca a elevação da volatilidade de preços de ativos e commodities.",
+      "whyItMatters": "A taxa Selic é a referência do custo do dinheiro no país, e a decisão de mantê-la é a informação mais direta sobre o rumo dos juros. Para quem guarda em renda fixa, ela é o patamar de referência dos títulos; para quem tem dívida, ela pesa no custo do crédito. O ponto que o comunicado acrescenta é o motivo: o ambiente externo adverso aparece como parte da avaliação, o que significa que a decisão olha para fora do país tanto quanto para dentro. Nenhum destes elementos é recomendação de aplicação ou de contratação.",
+      "sourceIds": [
+        "src-3737df401bb56da7cadc8141"
+      ]
+    },
+    {
+      "id": "relatorio-politica-monetaria-agendado",
+      "topic": "juros",
+      "headline": "Banco Central agenda publicação e apresentação do Relatório de Política Monetária",
+      "summary": "O Banco Central informou que o Relatório de Política Monetária será publicado na página da instituição e apresentado pelo diretor de Política Econômica. Na sequência, o presidente do Banco Central e o diretor darão entrevista coletiva à imprensa sobre a condução da política monetária. A comunicação oficial também registra que a imprensa poderá acompanhar o evento presencialmente no auditório da instituição.",
+      "whyItMatters": "O relatório é o registro oficial em que o Banco Central detalha a condução da política monetária, e a entrevista coletiva é o momento em que a instituição explica o que está por trás da taxa. Saber a data com antecedência serve para quem quer acompanhar o próximo registro oficial sobre os juros em vez de reagir ao noticiário do dia. É informação de agenda, sem efeito imediato sobre taxa ou contrato.",
+      "sourceIds": [
+        "src-e6b44960baf034c543d04771"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-3737df401bb56da7cadc8141",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "Copom mantém a taxa Selic em 13,75% a.a.",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21352/nota",
+      "publishedAt": "2026-12-09T21:44:17.000Z",
+      "retrievedAt": "2026-12-10T15:06:31.088Z"
+    },
+    {
+      "id": "src-e6b44960baf034c543d04771",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "Gabriel Galípolo e Paulo Picchetti participam da coletiva de imprensa do Relatório de Política Monetária no dia 17/12",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21353/nota",
+      "publishedAt": "2026-12-10T14:00:52.000Z",
+      "retrievedAt": "2026-12-10T15:06:31.088Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central publicou o comunicado da reunião do Copom com a decisão de manter a taxa Selic. O texto descreve ambiente externo adverso, atribuído ao prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e à política monetária mais restritiva nas economias avançadas, em ambiente de elevação da volatilidade de preços de ativos e commodities. No cenário doméstico, o comunicado registra desaceleração da atividade econômica, principalmente em setores mais cíclicos. Em nota separada, a instituição agendou a publicação e a apresentação do Relatório de Política Monetária, com entrevista coletiva do presidente e do diretor de Política Econômica sobre a condução da política monetária. Nenhum dos dois atos altera, por si, taxa já contratada nem define condição de contratação para o público. O painel factual desta edição traz a taxa selic repetida da rodada anterior e marcada como antiga, o CDI na observação oficial mais recente, o câmbio no fechamento disponível com a variação registrada no painel e a inflação em doze meses também repetida e marcada como antiga.",
+    "whyItMatters": "O interesse está em ler a decisão junto com o motivo. Manter a taxa é a escolha; o comunicado explica o que a sustenta, e o que a sustenta vem de fora do país: conflito prolongado com efeito sobre o preço do petróleo, política monetária restritiva nas economias avançadas e volatilidade em ativos e commodities. Dentro do país, o texto registra atividade mais lenta em setores cíclicos. Para quem guarda em renda fixa, a taxa é a referência do patamar dos títulos; para quem tem dívida, é o custo do crédito. O relatório agendado é o próximo registro oficial em que a instituição vai detalhar essa avaliação, e por isso vale acompanhar a data. Nada aqui é recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Acompanhe a publicação do Relatório de Política Monetária na página do Banco Central, porque é o próximo registro oficial sobre a condução dos juros.",
+      "Observe os comunicados das próximas reuniões do Copom: o ambiente externo adverso citado nesta decisão é o ponto que pode mudar o rumo da taxa.",
+      "Se você tem dívida ou aplicação em renda fixa, revise custo do crédito e patamar da taxa a cada reunião, e não apenas no dia da decisão."
+    ]
+  },
   "relatedCalculatorSlug": "renda-fixa",
   "policy": {
     "charterVersion": "1.0.4",
