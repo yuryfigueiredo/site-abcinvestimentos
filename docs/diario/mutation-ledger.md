@@ -372,3 +372,20 @@ Verificação final: **657/657 testes em 26 arquivos**; `npx tsc --noEmit` sem e
 substituída pela material do mesmo dia por ordem expressa do dono, com o arquivo removido antes da
 recoleta. Efeito medido sobre as noites com cache: o classificador novo não rebaixa nenhum dia e devolve
 o comunicado do Copom de 10/12 como selecionável.
+
+## Rodada isolada em clone limpo — 2026-12-11
+
+Prompt versionado: `diario-2026-12-11-preflight-v5`. A rodada mantém o lock no checkout canônico,
+mas cria um clone limpo de `origin/main` e executa coleta, curadoria, rascunho, validação, testes,
+build, commit, push e verificação HTTP dentro desse clone. O CLI de preflight passou a aceitar
+`--root` para validar a raiz física do clone sem afrouxar a exigência de árvore limpa, branch `main`,
+remotos e arquivos obrigatórios.
+
+| Mutação deliberada | Teste que falhou | Resultado observado |
+|---|---|---|
+| Ignorar a raiz explícita e validar o clone contra a raiz canônica | `cli.test.ts > accepts an explicit clone root in the preflight CLI` | 1 falha / 9 skips; o clone foi rejeitado como pasta incorreta |
+| Trocar o clone limpo por pull no checkout canônico | `automation-prompt.test.ts > prova o checkout canônico, adquire o lock e só então cria o clone limpo` | 1 falha / 11 skips; o fragmento `git clone` desapareceu |
+
+Resultado: **2 de 2 mutações detectadas e restauradas**. O contrato externo lido pela tarefa agendada
+foi sincronizado byte a byte com `docs/diario/automation-prompt.md`. A verificação focal após a
+restauração aprovou **22 testes em 2 arquivos**.

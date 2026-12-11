@@ -7,6 +7,7 @@ import { buildDeterministicBriefing } from '../../src/lib/diario/briefing';
 import { diarioCachePath } from '../../src/lib/diario/cache';
 import { curateCollectedInputs } from '../../src/lib/diario/curation';
 import { computeCurationBundleHash, verifyGovernance } from '../../src/lib/diario/governance';
+import { DIARIO_AUTOMATION_CONTRACT } from '../../src/lib/diario/preflight';
 import { buildSimulationDraft } from '../../src/lib/diario/preview';
 import { parseEditorialBriefing, parseSelection } from '../../src/lib/diario/schema';
 import { DATE, draft, inputs, source, sourceForDate } from './fixtures';
@@ -50,6 +51,28 @@ function runScriptWithArgs(name: 'simulate' | 'validate', root: string, args: st
 }
 
 describe('Diário CLIs', () => {
+  it('accepts an explicit clone root in the preflight CLI', () => {
+    const root = mkdtempSync(join(tmpdir(), 'diario-preflight-cli-'));
+    roots.push(root);
+    execFileSync('git', ['clone', '--quiet', '--no-hardlinks', process.cwd(), root]);
+    execFileSync('git', ['remote', 'set-url', 'origin', DIARIO_AUTOMATION_CONTRACT.remote], { cwd: root });
+    const script = join(process.cwd(), 'node_modules/.bin/tsx');
+    const preflight = join(process.cwd(), 'scripts/diario/preflight.ts');
+
+    const output = execFileSync(script, [preflight, '--root', root], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+
+    expect(output).toContain(`Preflight do Diário aprovado: ${root}`);
+    expect(() => execFileSync(script, [preflight], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })).toThrow(/Pasta de trabalho incorreta/u);
+  }, 15_000);
+
   it('writes deterministic selection without publishing an edition', () => {
     const root = tempRoot();
     const approvedVault = verifyGovernance(root);

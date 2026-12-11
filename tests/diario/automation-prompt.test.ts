@@ -20,44 +20,44 @@ function expectInOrder(...fragments: string[]): void {
 }
 
 describe('Prompt da automação do Diário', () => {
-  it('fixa a versão exata e a operação no Mac às 19:00 BRT', () => {
-    const expectedVersion = 'diario-2026-11-27-preflight-v4';
+  it('fixa a versão exata e a operação no Mac às 02:00 BRT', () => {
+    const expectedVersion = 'diario-2026-12-11-preflight-v5';
     const versionTokens = prompt.match(/diario-\d{4}-\d{2}-\d{2}-preflight-v\d+/gu) ?? [];
     expect(new Set(versionTokens)).toEqual(new Set([expectedVersion]));
     expect(normalized).toContain(`Versão obrigatória: \`${expectedVersion}\``);
     expect(normalized).toContain(`\`provenance.promptVersion\` como \`${expectedVersion}\``);
-    expect(normalized).toContain('19:00 BRT');
+    expect(normalized).toContain('02:00 BRT');
     expect(normalized).toContain('America/Sao_Paulo');
     expect(normalized).toContain('Mac');
   });
 
-  it('executa o preflight antes do lock e para sem procurar outra pasta', () => {
+  it('prova o checkout canônico, adquire o lock e só então cria o clone limpo', () => {
     expectInOrder(
       'test "$(pwd -P)" = "/home/yury/Documentos/Projeto/abcinvestimentos"',
-      'npm run diario:preflight',
       'automation.lock',
-      'trap',
-      'git pull --ff-only origin main',
+      'git clone',
+      'npm run diario:preflight -- --root',
+      'npm run diario:collect',
     );
     expect(normalized).toMatch(/preflight.*(?:falha|divergência)/iu);
     expect(normalized).toMatch(/não procure outra pasta/iu);
     expect(normalized).toMatch(/não tente corrigir (?:a )?(?:pasta|branch|remote)/iu);
-    expect(normalized.match(/npm run diario:preflight/gu)).toHaveLength(2);
-    const postPullPreflight = normalized.indexOf('Rode novamente `npm run diario:preflight`');
-    expect(postPullPreflight).toBeGreaterThan(normalized.indexOf('git pull --ff-only origin main'));
-    expect(postPullPreflight).toBeLessThan(normalized.indexOf('npm run diario:collect'));
+    expect(normalized.match(/npm run diario:preflight/gu)).toHaveLength(1);
+    expect(normalized).toContain('.cache/diario/runs/<date>-<token>');
+    expect(normalized).toMatch(/clone limpo/iu);
+    expect(normalized).toMatch(/não (?:use|rode) `git status --porcelain`.*checkout canônico/iu);
   });
 
-  it('adquire o lock antes do pull, para em árvore suja e preserva arquivos alheios', () => {
-    expectInOrder('automation.lock', 'trap', 'git pull --ff-only origin main', 'npm run diario:collect');
+  it('adquire o lock antes do clone e preserva o estado canônico sem tocá-lo', () => {
+    expectInOrder('automation.lock', 'trap', 'git clone', 'npm run diario:collect');
     expect(normalized).toContain('mkdir');
     expect(normalized).toContain('token');
-    expect(normalized).toMatch(/árvore suja/iu);
-    expect(normalized).toMatch(/interrompe(?:r)? (?:o run|a execução)/iu);
+    expect(normalized).toMatch(/árvore canônica suja/iu);
+    expect(normalized).toMatch(/não (?:interrompe|bloqueia).*clone/iu);
     expect(normalized).toMatch(/arquivos alheios/iu);
     expect(normalized).toMatch(/lock (?:existente|stale)/iu);
     expect(normalized).toMatch(/revisão do operador/iu);
-    expect(normalized).toMatch(/nunca (?:remove|apaga) lock (?:alheio|stale) automaticamente/iu);
+    expect(normalized).toMatch(/nunca (?:remove|remova|apaga|apague) lock (?:alheio|stale) automaticamente/iu);
     expect(normalized).toMatch(/rmdir/u);
     expect(normalized).not.toMatch(/rm\s+-rf/iu);
     expect(normalized).toContain('git rev-parse HEAD');
@@ -65,9 +65,9 @@ describe('Prompt da automação do Diário', () => {
     expect(normalized).toMatch(/hashes.*diferentes.*interrompe/iu);
   });
 
-  it('coleta, recura e deixa o lock durante validação, build e commit', () => {
+  it('coleta no clone, mantém o lock até a publicação e verifica a página no ar', () => {
     expectInOrder(
-      'git pull --ff-only origin main',
+      'git clone',
       'npm run diario:collect',
       'npm run diario:curate',
       'npm run diario:validate -- --publish',
@@ -76,11 +76,16 @@ describe('Prompt da automação do Diário', () => {
       'npm run diario:verify-build',
       'git diff --check',
       'git commit',
+      'git push origin main',
+      'curl',
     );
-    expect(normalized.lastIndexOf('trap')).toBeGreaterThan(normalized.indexOf('git commit'));
-    expect(normalized).toMatch(/lock (?:permanece|mantido).*(?:validação|build).*(?:commit)/iu);
+    expect(normalized.lastIndexOf('trap')).toBeGreaterThan(normalized.indexOf('curl'));
+    expect(normalized).toMatch(/lock (?:permanece|mantido).*(?:validação|build).*(?:push)/iu);
     expect(normalized).toMatch(/cleanup .*finally-style/iu);
     expect(normalized).toContain('npm run diario:verify-build -- --online');
+    expect(normalized).toContain('https://www.abcinvestimentos.com.br/diario-do-investidor/<date>/');
+    expect(normalized).toMatch(/HTTP 200/iu);
+    expect(normalized).toMatch(/retry/iu);
   });
 
   it('exige diagnostics.json como auditoria interna sem excerpts públicos', () => {

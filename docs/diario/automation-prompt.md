@@ -1,9 +1,9 @@
 # Prompt da automação — Diário do Investidor
 
-Versão obrigatória: `diario-2026-11-27-preflight-v4`.
+Versão obrigatória: `diario-2026-12-11-preflight-v5`.
 
 Use este prompt no Qoder Automations do Mac, no repositório canônico, todos os dias às
-**19:00 BRT**. A data da edição é a data corrente em `America/Sao_Paulo`. A publicação automática
+**02:00 BRT**. A data da edição é a data corrente em `America/Sao_Paulo`. A publicação automática
 já foi autorizada pelo dono e vale somente depois que todos os portões estiverem verdes; isso não
 autoriza religar o Diário enquanto a superfície pública estiver offline.
 
@@ -20,7 +20,7 @@ autoriza religar o Diário enquanto a superfície pública estiver offline.
   com título, data e link preservados. A lição referenciada por `decision.lessonId` também deve ser
   copiada do registro aprovado, sem alteração.
 - Defina `provenance.generator` como `qoder-diario`, `provenance.promptVersion` como
-  `diario-2026-11-27-preflight-v4` e `provenance.disclaimerKey` como
+  `diario-2026-12-11-preflight-v5` e `provenance.disclaimerKey` como
   `educacional-nao-e-recomendacao`. Preserve o aviso educacional fixo.
 - Nunca altere `decision.status`: a materialidade pertence à camada determinística. Nunca rebaixe
   material inválido para contornar o validador.
@@ -46,43 +46,58 @@ autoriza religar o Diário enquanto a superfície pública estiver offline.
 O primeiro comando da execução é:
 
 ```bash
-test "$(pwd -P)" = "/home/yury/Documentos/Projeto/abcinvestimentos" && npm run diario:preflight
+test "$(pwd -P)" = "/home/yury/Documentos/Projeto/abcinvestimentos"
 ```
 
-Se o teste de caminho ou o preflight falhar, interrompe o run imediatamente. Não procure outra
-pasta e não tente corrigir a pasta, branch ou remote. O preflight confirma a raiz física, a raiz
-Git, a ausência de worktree, a branch `main`, os remotes de pull e push, os arquivos do cofre e as
-rotas públicas. A ausência de qualquer rota mantém a automação desarmada enquanto o Diário estiver
-offline. Nenhum lock, pull, coleta ou escrita pode acontecer antes desse portão.
+Se o teste de caminho falhar, interrompe o run imediatamente. Não procure outra pasta e não tente
+corrigir a pasta, branch ou remote. Nenhum lock, clone, coleta ou escrita pode acontecer antes desse
+teste. O checkout canônico é usado somente para criar o lock e o clone; não é a árvore de trabalho da
+edição.
 
-### 1. Adquirir o lock antes de qualquer pull
+### 1. Adquirir o lock antes de qualquer clone
 
 1. Garanta `mkdir -p .cache/diario` e crie atomicamente o diretório
    `.cache/diario/automation.lock` com `mkdir`. Se o lock existente já estiver criado, interrompa o
    run para revisão do operador; não use idade, PID ou limpeza automática para removê-lo.
-2. Grave um token de dono dentro do lock e instale imediatamente o cleanup `finally-style` com
-   `trap ... EXIT`, além de traps de sinal, antes de qualquer pull. O lock permanece durante a
-   validação, o build e o commit.
-3. Um lock existente ou stale exige revisão do operador. Nunca remove lock alheio ou lock stale
+2. Grave um token de dono dentro do lock e registre o caminho do clone em
+   `.cache/diario/automation.lock/run-root`. Instale imediatamente o cleanup `finally-style` com
+   `trap ... EXIT`, além de traps de sinal. Como a execução pode atravessar vários turnos de ferramenta,
+   não dependa somente da trap: grave o estado do lock e execute a cleanup explicitamente ao final.
+3. O lock permanece durante a validação, o build, o commit, o push e a verificação da página no ar.
+4. Um lock existente ou stale exige revisão do operador. Nunca remova lock alheio ou lock stale
    automaticamente.
+5. A árvore canônica suja não interrompe o clone. Não rode `git status --porcelain`, `git pull`,
+   `git checkout`, `git reset`, stash ou limpeza no checkout canônico. Preserve arquivos alheios sem
+   tocá-los.
 
-### 2. Conferir a árvore e atualizar a base
+### 2. Criar um clone limpo de origin/main e validar esse clone
 
-1. Ainda sob o lock, rode `git status --porcelain`. Se houver árvore suja, interrompe o run.
-2. Preserve arquivos alheios: não faça stash, reset, checkout ou limpeza para contornar a sujeira.
-3. Rode `git pull --ff-only origin main`. Qualquer divergência ou falha interrompe o run.
-4. Compare `git rev-parse HEAD` com `git rev-parse refs/remotes/origin/main`. Se os hashes forem diferentes,
-   interrompe o run: não publique commits locais anteriores nem os descarte.
-5. Confirme que `src/data/diario/edicoes/<date>.json` ainda não existe. A sobrescrita do mesmo dia é
-   proibida; se a edição já existir, pare sem alterá-la.
-6. Rode novamente `npm run diario:preflight` sobre o checkout já atualizado. Se a superfície, o
-   cofre, a branch ou o remote mudarem no pull, interrompe o run antes de coletar ou escrever.
+1. Ainda sob o lock, crie o diretório ignorado `.cache/diario/runs` e defina um caminho único
+   `.cache/diario/runs/<date>-<token>` para a rodada. Grave esse caminho absoluto no lock.
+2. Crie um clone limpo, sem reutilizar a árvore canônica:
 
-### 3. Verificar o cofre, coletar e recurar
+   ```bash
+   git clone --branch main --single-branch origin .cache/diario/runs/<date>-<token>
+   cd .cache/diario/runs/<date>-<token>
+   npm ci
+   npm run diario:preflight -- --root "$(pwd -P)"
+   ```
+
+3. O preflight do clone confirma a raiz física, a raiz Git, a ausência de worktree, a branch `main`,
+   os remotos de pull e push, os arquivos do cofre e as rotas públicas. Se qualquer portão falhar,
+   interrompa o run antes de coletar ou escrever.
+4. Compare `git rev-parse HEAD` com `git rev-parse refs/remotes/origin/main` dentro do clone. Se os
+   hashes forem diferentes, interrompa o run: não publique commits locais anteriores nem os descarte.
+5. Confirme que `src/data/diario/edicoes/<date>.json` ainda não existe no clone. A sobrescrita do mesmo
+   dia é proibida; se a edição já existir, pare sem alterá-la.
+6. Todos os comandos seguintes, incluindo coleta, curadoria, rascunho, validação, testes, build,
+   commit e push, rodam dentro desse clone. Nunca volte a publicar pela árvore canônica.
+
+### 3. Verificar o cofre, coletar e executar a curadoria
 
 1. Verifique somente por leitura o cofre e seu `approval.json`. Divergência de hash, versão ou
    aprovação interrompe o run; nunca corrija o cofre autonomamente.
-2. Rode, nesta ordem:
+2. Rode, nesta ordem, dentro do clone:
 
    ```bash
    npm run diario:collect
@@ -94,7 +109,7 @@ offline. Nenhum lock, pull, coleta ou escrita pode acontecer antes desse portão
    `.cache/diario/<date>/briefing.json` somente para material sem notícias e remove um
    `briefing.json` stale ou obsoleto quando essa condição deixa de valer. Se o artefato esperado
    estiver ausente, inconsistente ou obsoleto, pare; não improvise.
-5. Leia `.cache/diario/<date>/diagnostics.json` como artefato de auditoria interno, sem excerpts.
+5. Leia `.cache/diario/<date>/diagnostics.json` como artefato de auditoria interna, sem excerpts.
    Ele registra um motivo terminal para cada candidato coletado. Nunca copie `diagnostics.json`
    para o rascunho ou para a edição pública.
 
@@ -110,14 +125,14 @@ offline. Nenhum lock, pull, coleta ou escrita pode acontecer antes desse portão
 
 ### 5. Redigir somente o rascunho ignorado
 
-Escreva `.cache/diario/<date>/draft.json`. Use os fatos não editoriais do cache, como timestamp de
-coleta e snapshot BCB, sem buscar dado novo na web. Para notícias, a única fonte de pauta é o cache
-de curadoria.
+Escreva `.cache/diario/<date>/draft.json` dentro do clone. Use os fatos não editoriais do cache, como
+timestamp de coleta e snapshot BCB, sem buscar dado novo na web. Para notícias, a única fonte de pauta
+é o cache de curadoria.
 
 #### Edição material com notícias
 
 1. Faça a leitura exclusiva de `selection.json` para notícias e use somente os IDs selecionados,
-  além das entradas aprovadas de lição ou evento explicitamente referenciadas ali.
+   além das entradas aprovadas de lição ou evento explicitamente referenciadas ali.
 2. Escreva título e resumo específicos e no máximo três notícias. Cada item usa um cluster
    selecionado, seu tópico e somente os `sourceIds` daquele cluster; preserve os metadados factuais
    das fontes.
@@ -147,7 +162,7 @@ apenas quando `decision.lessonId` existir. Grave somente o rascunho nesta etapa.
 
 ### 6. Validar, testar e verificar o build
 
-Rode nesta ordem:
+Rode nesta ordem, dentro do clone:
 
 ```bash
 npm run diario:validate -- --publish
@@ -163,9 +178,9 @@ interrompe a execução e não é publicado. Qualquer falha nos testes, no build
 também interrompe o run: não commite nem publique. O `diario:verify-build` precisa confirmar a
 superfície publicada esperada; qualquer Diário fora do contrato interrompe a execução.
 
-### 7. Commitar e publicar automaticamente após todos os portões
+### 7. Commitar, publicar e confirmar a página no ar
 
-1. Com todos os portões verdes, adicione somente a edição do dia:
+1. Com todos os portões verdes, adicione somente a edição do dia dentro do clone:
 
    ```bash
    git add src/data/diario/edicoes/<date>.json
@@ -174,16 +189,35 @@ superfície publicada esperada; qualquer Diário fora do contrato interrompe a e
    ```
 
 2. A checagem staged inclui a nova edição, que o `git diff --check` anterior não consegue ver.
-   Qualquer falha interrompe o run antes do commit. O lock permanece até o fim do push. Não use
-   `git add -A` nem inclua cache, rascunho, cofre ou arquivos alheios.
-3. Com todos os portões verdes, faça `git push origin main`. A publicação automática autorizada
-   pelo dono não dispensa validação, teste, build, verify-build, diff check ou a igualdade entre
-   HEAD e `refs/remotes/origin/main` antes da edição do dia.
+   Qualquer falha interrompe o run antes do commit. Não use `git add -A` nem inclua cache,
+   rascunho, cofre ou arquivos alheios.
+3. Com todos os portões verdes, faça `git push origin main` a partir do clone. A publicação
+   automática autorizada pelo dono não dispensa validação, teste, build, verify-build, diff check
+   ou a igualdade entre HEAD e `refs/remotes/origin/main` antes da edição do dia.
+4. Depois do push, confirme a superfície pública com requisição HTTP real e retentativa:
 
-### 8. Liberar o lock em qualquer saída
+   ```bash
+   curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+     "https://www.abcinvestimentos.com.br/diario-do-investidor/<date>/" \
+     --output .cache/diario/<date>/live.html
+   ```
+
+   Exija HTTP 200 e confirme que o HTML contém o título da edição publicada. O lock permanece até
+   o fim dessa verificação. Se a página no ar falhar, não repita o push nem crie outro commit;
+   interrompa e mantenha o lock e o clone para revisão do operador.
+
+### 8. Liberar somente os recursos desta rodada
 
 A trap de cleanup instalada no passo primeiro roda em estilo `finally`, tanto em sucesso quanto em
-erro: compara o token atual com o token dono, remove somente o marcador se ainda for o dono e depois
-usa `rmdir` no diretório do lock. Não usa remoção recursiva, nunca remove lock alheio e nunca apaga
-lock stale automaticamente. Se não puder liberar o próprio lock com segurança, interrompa e relate
-o caminho para revisão do operador.
+erro, e a cleanup explícita repete a checagem ao final: compara o token atual com o token dono,
+remove somente o marcador se ainda for o dono e depois usa `rmdir` no diretório do lock.
+
+Em sucesso, depois da verificação HTTP, remova somente o clone desta rodada. Antes de usar
+`rm -r -- "$RUN_ROOT"`, confirme que o caminho está exatamente dentro de `.cache/diario/runs/`, que
+o diretório existe e que o token do lock é o dono. Nunca use remoção recursiva fora desse caminho.
+
+Em falha antes do push, preserve o clone para auditoria, relate o caminho e libere somente o lock
+se ainda for o dono. Em falha depois do push, mantenha o lock e o clone para revisão do operador.
+Nunca remova lock alheio, nunca apague lock stale automaticamente e não use remoção recursiva no
+checkout canônico. Se não puder liberar o próprio lock com segurança, interrompa e relate o caminho
+para revisão do operador.
