@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-11",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T14:27:55.616Z",
+  "title": "Câmara conclui ajuste fiscal e Banco Central publica regras de liquidez e capital",
+  "summary": "A Câmara concluiu a votação do projeto do ajuste fiscal que taxa big techs, e o texto segue para sanção; a emenda do Senado prevê tributação, em alguns casos, de Fundos de Investimento Imobiliário e dos Fundos de Investimento nas Cadeias Produtivas Agroindustriais. O Banco Central, por sua vez, publicou a metodologia do indicador de liquidez de curto prazo simplificado para instituições de menor complexidade e uma resolução sobre remessa de informações de risco e capital. O painel factual mantém a taxa Selic repetida e marcada como antiga, o CDI e o dólar na observação disponível, e a inflação em doze meses na medição mais recente.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-10",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "bcb-sgs"
+      },
+      "dolar": {
+        "value": 5.7344,
+        "observedOn": "2026-12-10",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic"
+    ],
+    "dollarChangePct": 0.8636307670659445
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-3",
+      "cluster-4"
+    ]
+  },
+  "items": [
+    {
+      "id": "camara-ajuste-fiscal-fii-fiagro",
+      "topic": "bolsa-fiis",
+      "headline": "Câmara conclui votação do ajuste fiscal e texto segue para sanção",
+      "summary": "A Câmara dos Deputados concluiu a votação do projeto do ajuste fiscal que taxa big techs. A emenda do Senado aprovada pelos deputados trata da tributação, em alguns casos, de Fundos de Investimento Imobiliário e de Fundos de Investimento nas Cadeias Produtivas Agroindustriais. O texto ainda segue para sanção, portanto a notícia registra uma etapa legislativa e não uma regra já em vigor.",
+      "whyItMatters": "Para quem acompanha fundos imobiliários e investimentos do agro, a tributação faz parte da comparação entre alternativas e do cálculo de rendimento líquido. Como o projeto ainda depende de sanção e de eventuais desdobramentos regulatórios, o ponto útil agora é acompanhar o texto final e sua aplicação, sem presumir que a votação já tenha alterado a regra atual. A leitura é educacional e não indica compra, venda ou estratégia específica.",
+      "sourceIds": [
+        "src-f9fd34e7821d1e6b858c8bc3"
+      ]
+    },
+    {
+      "id": "bcb-metodologia-liquidez-curto-prazo",
+      "topic": "bolsa-fiis",
+      "headline": "Banco Central publica metodologia de liquidez para instituições menores",
+      "summary": "O Banco Central editou resolução que estabelece a metodologia de cálculo do indicador de liquidez de curto prazo simplificado para instituições dos segmentos de menor complexidade. O indicador busca assegurar reserva adequada de ativos líquidos para momentos de estresse financeiro ou necessidade de liquidez. A iniciativa integra a agenda de aprimoramento da regulação e da supervisão do sistema financeiro.",
+      "whyItMatters": "Liquidez é a capacidade de uma instituição cumprir compromissos quando precisa, e exigir reservas adequadas é uma camada de proteção do sistema financeiro. Para o investidor, a notícia ajuda a entender que a estabilidade de bancos e instituições de pagamento depende também de regras prudenciais, e não apenas do resultado de um produto. A metodologia é técnica e não representa promessa de rentabilidade ou garantia de resultado.",
+      "sourceIds": [
+        "src-82b5981801c7b815e95a78f5"
+      ]
+    },
+    {
+      "id": "bcb-remessa-risco-capital",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central disciplina remessa de informações sobre risco e capital",
+      "summary": "O Banco Central publicou resolução sobre a remessa de informações referentes ao valor da parcela dos ativos ponderados pelo risco, relativa ao capital requerido para exposições ao risco de crédito de instrumentos na carteira de negociação, e às sensibilidades dos instrumentos sujeitos ao risco de mercado. A regra trata do fluxo de informações usado na apuração prudencial.",
+      "whyItMatters": "A supervisão financeira depende de informações consistentes sobre quanto risco as instituições assumem e qual capital precisam manter para sustentá-lo. Embora a resolução seja operacional e voltada às instituições, ela se relaciona ao ambiente de controle que envolve produtos e serviços financeiros. Acompanhar regras prudenciais ajuda a separar a solidez de uma instituição da promessa de rentabilidade de um investimento, sem transformar a norma em recomendação.",
+      "sourceIds": [
+        "src-9cd36cbc41486fcfd97f540c"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-f9fd34e7821d1e6b858c8bc3",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Câmara conclui votação de projeto do ajuste fiscal que taxa big techs; texto segue para sanção",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+      "publishedAt": "2026-12-11T03:29:00.000Z",
+      "retrievedAt": "2026-12-11T14:27:55.616Z"
+    },
+    {
+      "id": "src-82b5981801c7b815e95a78f5",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC publica metodologia do indicador de Liquidez de Curto Prazo Simplificado (LCRS) para instituições dos segmentos S3 e S4",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21355/nota",
+      "publishedAt": "2026-12-10T21:01:54.000Z",
+      "retrievedAt": "2026-12-11T14:27:55.616Z"
+    },
+    {
+      "id": "src-9cd36cbc41486fcfd97f540c",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução BCB N° 616 de 10/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=616&tipo=Resolu%C3%A7%C3%A3o+BCB",
+      "publishedAt": "2026-12-10T21:01:19.000Z",
+      "retrievedAt": "2026-12-11T14:27:55.616Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Câmara dos Deputados concluiu a votação do projeto do ajuste fiscal que taxa big techs, e o texto segue para sanção. A emenda do Senado aprovada trata da tributação, em alguns casos, de Fundos de Investimento Imobiliário e de Fundos de Investimento nas Cadeias Produtivas Agroindustriais. No mesmo período, o Banco Central publicou a metodologia do indicador de liquidez de curto prazo simplificado para instituições de menor complexidade e editou resolução sobre remessa de informações de risco e capital. A primeira notícia está em etapa legislativa; as demais são regras prudenciais voltadas ao funcionamento e à supervisão do sistema financeiro. O painel factual desta edição traz a taxa Selic repetida da rodada anterior e marcada como antiga, o CDI e o dólar na observação disponível, e a inflação em doze meses na medição mais recente.",
+    "whyItMatters": "As três notícias mostram frentes diferentes que influenciam a vida financeira: tributação, liquidez e controle de risco. A votação do ajuste fiscal interessa a quem acompanha FIIs e investimentos do agro porque trata de tributação, mas o texto ainda não está em vigor. As regras do Banco Central não mudam diretamente a rentabilidade de uma aplicação; elas ajudam a explicar como o regulador procura manter reservas e informações adequadas nas instituições. Ler o estágio de cada medida evita confundir proposta, norma publicada e efeito já aplicado. Nenhum desses elementos constitui recomendação de compra, venda ou contratação.",
+    "whatToWatch": [
+      "Acompanhe a sanção ou os novos encaminhamentos do ajuste fiscal e confira o texto final antes de presumir mudança na tributação de FIIs e Fiagro.",
+      "Leia a metodologia de liquidez publicada pelo Banco Central para entender quais instituições estão no escopo e como o indicador será calculado.",
+      "Acompanhe os normativos prudenciais do Banco Central e separe regras de supervisão de promessas de rentabilidade feitas por produtos financeiros."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-11-27-preflight-v4",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
