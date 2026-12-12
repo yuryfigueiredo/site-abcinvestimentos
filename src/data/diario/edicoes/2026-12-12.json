@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-12",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T05:01:53.960Z",
+  "title": "Banco Central amplia as estatísticas de pagamento e detalha a decisão de manter a taxa Selic",
+  "summary": "As três frentes desta rodada vêm de fontes oficiais. O Banco Central informou que, a partir da próxima divulgação, marcada para o dia quinze de dezembro, as Estatísticas de Pagamento por Atividade Econômica deixam de cobrir apenas as transações pelo Pix e passam a incluir também as operações liquidadas por Transferência Eletrônica Disponível, o que amplia a parcela do fluxo de pagamentos entre setores refletida nos dados. O comunicado da reunião mais recente do Comitê de Política Monetária, publicado na quarta-feira e ainda dentro da janela governada deste sábado, registra a manutenção da taxa Selic e descreve ambiente externo adverso, com conflitos armados prolongados no Oriente Médio pressionando o preço do petróleo e dos derivados, política monetária mais restritiva nas economias avançadas e desaceleração da atividade doméstica concentrada nos setores mais cíclicos. A Câmara dos Deputados noticiou medida provisória que amplia os repasses das loterias ao esporte e destina parte da arrecadação à Embratur, com redução da parcela destinada a prêmios e ao imposto de renda sobre as premiações. Esta é uma leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-10",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7407,
+        "observedOn": "2026-12-11",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.10986328125000726
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-5",
+      "cluster-7"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-epae-passa-a-incluir-ted",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central inclui operações via TED nas estatísticas de pagamento por atividade econômica",
+      "summary": "A nota do Banco Central informa que, a partir da divulgação das nove horas e trinta minutos do dia quinze de dezembro, as Estatísticas de Pagamento por Atividade Econômica passam a contemplar não apenas as transações realizadas por meio do Pix, mas também as operações liquidadas via Transferência Eletrônica Disponível. As estatísticas reúnem informações sobre os fluxos de pagamento entre diferentes setores da economia e permitem acompanhar a dinâmica das transações entre agentes econômicos; com a incorporação da TED, os dados passam a refletir uma parcela mais ampla desses fluxos.",
+      "whyItMatters": "O painel deixa de mostrar somente o Pix e passa a capturar uma fatia do pagamento interbancário que já existia sem aparecer nessa série. Para quem usa as estatísticas como termômetro da digitalização dos pagamentos, a comparação entre divulgações anteriores e posteriores precisa levar em conta que a base ficou mais ampla: parte do crescimento observada adiante pode vir do escopo novo, e não de mudança de comportamento.",
+      "sourceIds": [
+        "src-4d0dcfa9a448483ccda8fe9d"
+      ]
+    },
+    {
+      "id": "bcb-copom-comunicado-manutencao-selic",
+      "topic": "juros",
+      "headline": "Comunicado do Copom descreve atividade em desaceleração ao registrar a manutenção da taxa Selic",
+      "summary": "O comunicado da reunião mais recente do Comitê de Política Monetária registra a decisão de manter a taxa Selic e fundamenta a opção em dois lados do cenário. No externo, aponta o prolongamento dos conflitos armados no Oriente Médio, com impactos de alta sobre o preço do petróleo e dos derivados, e a política monetária mais restritiva nas economias avançadas, em ambiente de elevação da volatilidade de preços de ativos e commodities, o que exige cautela de países emergentes. No doméstico, afirma que o conjunto de indicadores divulgados desde a reunião anterior apresentou desaceleração da atividade econômica, principalmente em setores mais cíclicos.",
+      "whyItMatters": "O comunicado é o documento em que o comitê explica a própria decisão, e a taxa básica é a referência que sustenta o rendimento das aplicações de renda fixa. A combinação descrita no texto reúne pressão de alta vinda de commodities no exterior e atividade mais fraca dentro do país, situação em que a leitura da próxima reunião depende de qual dos dois lados ganha peso. A cifra mantida está no painel factual desta edição, marcado como repetição da observação anterior.",
+      "sourceIds": [
+        "src-60d5aee83c1b827672773fed"
+      ]
+    },
+    {
+      "id": "camara-mp-loterias-esporte-embratur",
+      "topic": "trabalho-renda",
+      "headline": "Medida provisória amplia repasses das loterias ao esporte e destina parte da arrecadação à Embratur",
+      "summary": "A notícia publicada pela Câmara dos Deputados descreve medida provisória que amplia os repasses das loterias ao esporte e destina parte da arrecadação à Embratur. No resumo oficial da matéria, a parcela da arrecadação destinada a prêmios e ao imposto de renda sobre as premiações diminui na comparação divulgada.",
+      "whyItMatters": "A discussão interessa a quem acompanha a arrecadação pública porque redistribui uma receita que já existe, em vez de criar uma fonte nova: o esporte e a empresa de turismo ganham repasses, enquanto a fatia reservada a prêmios encolhe. Como o instrumento escolhido é uma medida provisória, a tramitação no Congresso é a etapa que consolida a nova divisão dos recursos.",
+      "sourceIds": [
+        "src-cacc0a8f6e8615d2aa9a0533"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-4d0dcfa9a448483ccda8fe9d",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC amplia estatísticas de pagamentos e passa a incluir operações via TED",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21356/nota",
+      "publishedAt": "2026-12-11T18:00:24.000Z",
+      "retrievedAt": "2026-12-12T05:01:53.960Z"
+    },
+    {
+      "id": "src-60d5aee83c1b827672773fed",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Copom Comunicado - 283a Reunião - Copom mantém a taxa Selic em 13,75% a.a.",
+      "canonicalUrl": "https://www.bcb.gov.br//controleinflacao/comunicadoscopom/21352",
+      "publishedAt": "2026-12-09T21:44:17.000Z",
+      "retrievedAt": "2026-12-12T05:01:53.960Z"
+    },
+    {
+      "id": "src-cacc0a8f6e8615d2aa9a0533",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "MP amplia repasses das loterias ao esporte e destina parte da arrecadação à Embratur",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1328781-mp-amplia-repasses-das-loterias-ao-esporte-e-destina-parte-da-arrecadacao-a-embratur",
+      "publishedAt": "2026-12-11T18:49:00.000Z",
+      "retrievedAt": "2026-12-12T05:01:53.960Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central informou que as Estatísticas de Pagamento por Atividade Econômica passam a incluir, a partir da próxima divulgação, marcada para o dia quinze de dezembro, as operações liquidadas por Transferência Eletrônica Disponível ao lado das transações realizadas pelo Pix. Essas estatísticas descrevem os fluxos de pagamento entre diferentes setores da economia, e a incorporação da TED amplia a parcela desse fluxo que aparece nos dados. Em paralelo, o comunicado da reunião mais recente do Comitê de Política Monetária registra a decisão de manter a taxa Selic e descreve ambiente externo adverso, com o prolongamento dos conflitos armados no Oriente Médio pressionando o preço do petróleo e dos derivados, política monetária mais restritiva nas economias avançadas e volatilidade maior de preços de ativos e commodities; no cenário doméstico, afirma que os indicadores divulgados desde a reunião anterior apontam desaceleração da atividade econômica, principalmente nos setores mais cíclicos. A Câmara dos Deputados noticiou medida provisória que amplia os repasses das loterias ao esporte e destina parte da arrecadação à Embratur, com redução da parcela destinada a prêmios e ao imposto de renda sobre as premiações.",
+    "whyItMatters": "As três notícias tocam a leitura do dia de maneiras diferentes. A ampliação das estatísticas não altera nenhuma aplicação, mas muda o que fica visível: ao incorporar a TED, o retrato dos pagamentos entre setores deixa de ser apenas o do Pix, e comparações entre divulgações precisam considerar a base mais ampla. O comunicado do Copom importa porque é o documento em que o comitê explica a própria decisão de manter a taxa básica, referência que sustenta o rendimento das aplicações de renda fixa. A medida sobre as loterias redistribui uma arrecadação que já existe, dando prioridade legal a novos destinos em vez de criar fonte nova de receita. Nada aqui constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Acompanhe a primeira divulgação das estatísticas de pagamento com a TED incluída, prevista para o dia quinze de dezembro, e compare o escopo do painel com o das séries que mostravam apenas o Pix.",
+      "Acompanhe como o câmbio e as expectativas de inflação reagem ao diagnóstico do comunicado, que reúne pressão de alta vinda de commodities no exterior e atividade doméstica em desaceleração nos setores mais cíclicos.",
+      "Acompanhe a tramitação da medida provisória das loterias no Congresso e os repasses que esporte e Embratur passam a receber com a nova divisão da arrecadação."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-11-preflight-v5",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
