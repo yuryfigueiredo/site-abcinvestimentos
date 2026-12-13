@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-13",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T05:01:22.136Z",
+  "title": "Medida provisória libera crédito para subsidiar preços do diesel e ainda depende do Congresso",
+  "summary": "A curadoria determinística desta rodada selecionou uma fonte oficial: a Câmara dos Deputados noticiou medida provisória que libera crédito para subsidiar os preços do diesel, texto que já está em vigor e precisa ser aprovado pela Câmara e pelo Senado para virar lei. A cifra autorizada aparece no título da matéria oficial e está preservada, com link e data, como metadado factual na fonte desta edição, e não como número editorial. No painel factual, a taxa Selic e o CDI repetem a observação mais recente já publicada e seguem marcados como antigos, a inflação em doze meses permanece a referência anterior e o câmbio traz a última observação disponível, sem variação calculada nesta rodada. Esta é uma leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-10",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7407,
+        "observedOn": "2026-12-11",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-6"
+    ]
+  },
+  "items": [
+    {
+      "id": "camara-mp-credito-subsidio-diesel",
+      "topic": "pagamentos-credito",
+      "headline": "Medida provisória libera crédito para subsidiar os preços do diesel",
+      "summary": "A notícia publicada pela Câmara dos Deputados descreve medida provisória que abre crédito para subsidiar os preços do diesel. A cifra autorizada está registrada no título da matéria oficial, preservado como metadado factual na fonte desta edição. O resumo oficial informa que o texto já está em vigor, mas precisa ser aprovado pela Câmara e pelo Senado para virar lei, de modo que a consolidação da regra depende da etapa legislativa em curso. A matéria trata de crédito oficial e de preço de combustível; não informa norma sobre produtos de investimento nem medição de efeito já realizado.",
+      "whyItMatters": "O diesel é insumo relevante do transporte de carga, de modo que alterações no seu preço costumam interessar a quem acompanha custos e trajetória de inflação, e o uso de crédito oficial para sustentá-lo envolve despesa pública. O ponto útil para o leitor é separar as camadas: a medida já produz efeitos imediatos por ser provisória, a aprovação legislativa ainda é necessária para virar lei e o efeito econômico depende de como essas etapas se resolvem. Como o painel factual desta rodada repete observações antigas e não traz variação cambial calculada, a leitura do fim de semana se apoia no estágio da tramitação. O acompanhamento é educacional e não indica compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-a8286233f54514ba9a94476d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-a8286233f54514ba9a94476d",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Medida provisória libera crédito de R$ 15 bilhões para subsidiar preços do diesel",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1328588-medida-provisoria-libera-credito-de-r-15-bilhoes-para-subsidiar-precos-do-diesel",
+      "publishedAt": "2026-12-11T14:44:00.000Z",
+      "retrievedAt": "2026-12-13T05:01:22.136Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Câmara dos Deputados noticiou, na sexta-feira, medida provisória que libera crédito para subsidiar os preços do diesel. O resumo oficial da matéria registra que o texto já está em vigor e que precisa ser aprovado pela Câmara e pelo Senado para virar lei. A cifra autorizada aparece no título oficial da notícia e está preservada, com data e link, como metadado factual na fonte desta edição. A curadoria determinística deste domingo selecionou apenas essa fonte: as notas do Banco Central ficaram fora da janela governada ou fora dos tópicos aprovados, parte do material da Câmara tratava de assunto fora da lista aprovada, as matérias de imprensa disponíveis estão sob licença que admite apenas citação literal e as demais entradas repetiam conteúdo já publicado. No painel factual, taxa Selic, CDI, inflação em doze meses e câmbio aparecem como repetição de observações anteriores, marcadas como antigas, e o câmbio não teve variação calculada nesta rodada.",
+    "whyItMatters": "A notícia importa por dois motivos distintos. Primeiro, trata de subsídio ao preço de um combustível relevante para o transporte de carga e feito por meio de crédito oficial, ou seja, com despesa pública. Segundo, o instrumento é uma medida provisória: produz efeitos imediatos, mas depende de aprovação da Câmara e do Senado para se consolidar, etapa ainda não concluída. A rodada de fim de semana não traz medição nova de juros, inflação ou câmbio, então a leitura se apoia no estágio da tramitação e no que o texto oficial informa, e não em número atualizado. Nenhuma dessas observações constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Acompanhe a votação da medida provisória do diesel na Câmara e no Senado e confirme a aprovação antes de tratar o crédito como regra consolidada.",
+      "Compare a próxima divulgação do painel com esta rodada, que repete observações antigas de juros, inflação e câmbio e não traz variação cambial calculada.",
+      "Leia o texto oficial no portal da Câmara para conferir a origem do crédito e o alcance do subsídio antes de supor efeito sobre preços ou orçamento."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.4",
+    "allowlistVersion": "1.3.0",
+    "thresholdsVersion": "1.1.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-11-preflight-v5",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
