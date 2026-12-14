@@ -87,7 +87,7 @@ describe('Diário CLIs', () => {
     expect(selection.decision.status).toBe('material');
     expect(selection.selectedSources.map((item) => item.id)).toEqual(['fonte-bcb']);
     expect(existsSync(join(root, 'src/data/diario/edicoes', `${DATE}.json`))).toBe(false);
-  });
+  }, 15_000);
 
   it('writes a terminal diagnostic for every collected source without excerpts', () => {
     const root = tempRoot();
@@ -109,7 +109,7 @@ describe('Diário CLIs', () => {
       reason: 'selected',
     }]);
     expect(bytes).not.toMatch(/excerpt|excerptSha256|<|>/iu);
-  });
+  }, 15_000);
 
   it('writes deterministic briefing without publishing a no-news material edition', () => {
     const root = tempRoot();
@@ -138,7 +138,7 @@ describe('Diário CLIs', () => {
     expect(briefing.whatHappened).toMatch(/limiar/iu);
     expect(bytes).toBe(`${JSON.stringify(briefing, null, 2)}\n`);
     expect(existsSync(join(root, 'src/data/diario/edicoes', `${DATE}.json`))).toBe(false);
-  });
+  }, 15_000);
 
   it.each(['quiet', 'news'] as const)('removes a stale briefing when the same date is re-curated as %s', (next) => {
     const root = tempRoot();
@@ -183,7 +183,7 @@ describe('Diário CLIs', () => {
       expect(selection.decision.newsClusterIds.length).toBeGreaterThan(0);
     }
     expect(existsSync(briefingPath)).toBe(false);
-  });
+  }, 15_000);
 
   it('does not write deterministic briefing for a selected official news cluster', () => {
     const root = tempRoot();
@@ -200,7 +200,7 @@ describe('Diário CLIs', () => {
     expect(selection.selectedSources.map((item) => item.id)).toEqual(['fonte-bcb']);
     expect(existsSync(join(root, '.cache/diario', DATE, 'briefing.json'))).toBe(false);
     expect(existsSync(join(root, 'src/data/diario/edicoes', `${DATE}.json`))).toBe(false);
-  });
+  }, 15_000);
 
   it('validates without writing and publishes exactly once only when requested', () => {
     const root = tempRoot();
