@@ -93,6 +93,7 @@ export type DiagnosticReason =
   | 'source-not-allowed'
   | 'cc-by-nd'
   | 'crypto-excluded'
+  | 'recommendation-excluded'
   | 'topic-not-allowed'
   | 'future-publication'
   | 'outside-window'

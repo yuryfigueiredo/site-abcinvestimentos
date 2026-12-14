@@ -25,6 +25,11 @@ const MEASURED_KEYS: readonly MeasuredKey[] = ['selic', 'cdi', 'ipca12m', 'dolar
 const TRACKING_PARAMETER = /^(?:utm_.*|fbclid|gclid|dclid|mc_cid|mc_eid|igshid|ref|referrer)$/iu;
 const CONTROL_CHARACTER = /[\u0000-\u001F\u007F-\u009F]/u;
 const CRYPTO_TERM = /\b(?:cripto(?:moedas?|ativos?)?|bitcoin|btc|ether|eth|stablecoins?|nfts?|web3)\b/iu;
+// O contrato editorial proíbe recomendação de compra, venda ou aplicação. Frases de advice
+// e o par verbo de ordem + ticker são descartados antes da classificação de assunto.
+const RECOMMENDATION_PHRASE = /\b(?:day trade|daytrade|day trader|onde investir|como investir|quando comprar|quando vender|carteira recomendada|carteiras recomendadas|recomendacao de compra|recomendacao de venda|recomenda a compra|recomenda a venda|recomenda compra|recomenda venda|analista recomenda|recomendamos|recomendo|preco alvo|precos alvo|stop loss|top pick|top picks|melhores acoes|melhores fundos|melhores investimentos|melhor investimento|oportunidade de compra|oportunidade de venda|ponto de entrada|alocacao sugerida|sugestao de carteira|nao compre|nao venda|vale a pena comprar|vale a pena investir|invista em|invista no|invista na)\b/iu;
+const RECOMMENDATION_TICKER = /\b(?:comprar|compre|vender|investir|aplicar|apostar)\b.{0,60}?\b[a-z]{4}\d{1,2}\b/iu;
+const RECOMMENDATION_IMPERATIVE = /^(?:compre|venda|invista)\s/iu;
 const SIMILARITY_THRESHOLD = 0.80;
 const RECENT_MATERIAL_LIMIT = 10;
 const TITLE_WEIGHT = 2;
@@ -174,6 +179,12 @@ function classifyTopic(title: string, excerpt: string): TopicClassification {
   return scores[0]?.score ? { topic: scores[0].topic } : { topic: null, reason: 'topic-not-allowed' };
 }
 
+function readsAsRecommendation(title: string, excerpt: string): boolean {
+  const titleText = normalizedText(title);
+  const text = `${titleText} ${normalizedText(excerpt)}`;
+  return RECOMMENDATION_PHRASE.test(text) || RECOMMENDATION_TICKER.test(text) || RECOMMENDATION_IMPERATIVE.test(titleText);
+}
+
 function diagnosticTitle(candidate: SourceCandidate): string {
   if (typeof candidate.title !== 'string') return '';
   const namedEntities: Record<string, string> = {
@@ -269,6 +280,9 @@ function normalizeCandidate(
   }
   if (isCcByNd(parsed.licenseUrl)) {
     return { status: 'rejected', diagnostic: diagnosticFor(candidate, 'cc-by-nd') };
+  }
+  if (readsAsRecommendation(parsed.title, parsed.excerpt)) {
+    return { status: 'rejected', diagnostic: diagnosticFor(candidate, 'recommendation-excluded') };
   }
   const classification = classifyTopic(parsed.title, parsed.excerpt);
   if (!classification.topic) {

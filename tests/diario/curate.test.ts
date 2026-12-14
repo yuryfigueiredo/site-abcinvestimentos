@@ -880,3 +880,69 @@ describe('curateCollectedInputs', () => {
     expect(result.diagnostics[0]?.reason).toBe('history-unavailable');
   });
 });
+
+describe('filtro de recomendação', () => {
+  it.each([
+    ['Por que comprar WEG (WEGE3) neste cenário', 'A ação acumula alta no ano e o mercado reage.'],
+    ['Day trade: compre Embraer (EMBJ3) e venda Cemig (CMIG4)', 'O mercado opera em alta na sessão.'],
+    ['Onde investir o 13º salário', 'Alternativas para a renda fixa e o Tesouro.'],
+    ['Carteira recomendada para o mês', 'A alocação sugerida considera o cenário de juros.'],
+    ['Analista recomenda compra de títulos públicos', 'A avaliação considera o cenário de juros.'],
+    ['Compre títulos do Tesouro agora', 'A curva de juros indica oportunidade de compra.'],
+    ['Compre títulos do Tesouro', 'A curva de juros mudou nesta semana.'],
+    ['Invista em renda fixa', 'O cenário de juros continua em debate.'],
+  ] as const)('rejeita "%s" como recomendação', (title, excerpt) => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', { title, excerpt })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics).toEqual([expect.objectContaining({ reason: 'recommendation-excluded', topic: null })]);
+    expect(result.selection.selectedSources).toEqual([]);
+  });
+
+  it('rejeita recomendação que aparece apenas no excerto', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Mercado de juros opera em alta',
+      excerpt: 'Analistas recomendam a compra de títulos e apontam preço-alvo para a curva.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics[0]?.reason).toBe('recommendation-excluded');
+  });
+
+  it.each([
+    ['Vendas no varejo crescem e compras de fim de ano avançam', 'O consumo e o poder de compra sustentam o varejo.'],
+    ['Brasileiros compram mais no exterior', 'O câmbio e o dólar influenciam o consumo das famílias.'],
+    ['Banco Central permite que instituição compre títulos', 'A norma trata de operações de crédito e spread.'],
+  ] as const)('mantém a notícia neutra "%s"', (title, excerpt) => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', { title, excerpt })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics[0]?.reason).toBe('selected');
+  });
+
+  it('impede que uma recomendação corrobore um cluster de mídia', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [
+      mediaSourceForDate('2026-11-24', 'alpha'),
+      mediaSourceForDate('2026-11-24', 'beta', {
+        id: 'fonte-beta-recomendacao',
+        title: 'Onde investir em renda fixa neste cenário',
+        excerpt: 'A carteira recomendada considera o cenário de juros e a Selic.',
+      }),
+    ];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics.map((item) => [item.id, item.reason])).toEqual([
+      ['fonte-alpha', 'media-needs-two-sources'],
+      ['fonte-beta-recomendacao', 'recommendation-excluded'],
+    ]);
+    expect(result.selection.selectedSources).toEqual([]);
+  });
+});
