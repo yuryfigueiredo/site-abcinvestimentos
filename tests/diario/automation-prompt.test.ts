@@ -21,7 +21,7 @@ function expectInOrder(...fragments: string[]): void {
 
 describe('Prompt da automação do Diário', () => {
   it('fixa a versão exata e a operação no Mac às 02:00 BRT', () => {
-    const expectedVersion = 'diario-2026-12-11-preflight-v5';
+    const expectedVersion = 'diario-2026-12-14-preflight-v6';
     const versionTokens = prompt.match(/diario-\d{4}-\d{2}-\d{2}-preflight-v\d+/gu) ?? [];
     expect(new Set(versionTokens)).toEqual(new Set([expectedVersion]));
     expect(normalized).toContain(`Versão obrigatória: \`${expectedVersion}\``);
@@ -173,5 +173,46 @@ describe('Prompt da automação do Diário', () => {
       'git commit',
       'git push origin main',
     );
+  });
+
+  it('cria o clone pela URL real do remoto e confere a identidade Git do clone', () => {
+    expect(normalized).toContain('git clone --branch main --single-branch "$(git remote get-url origin)"');
+    expect(normalized).toMatch(/nunca use o nome do remoto como URL/iu);
+    expect(normalized).toContain('git config user.name');
+    expect(normalized).toContain('git config user.email');
+    expect(normalized).toContain('Identidade ausente ou divergente interrompe o run');
+  });
+
+  it('exige npm test literal, sem invocação alternativa', () => {
+    expect(normalized).toContain('É proibido substituir `npm test`');
+    expect(normalized).toMatch(/npx vitest/iu);
+    expect(normalized).toMatch(/se `npm test` falhar, o run para/iu);
+  });
+
+  it('amplia a retentativa da verificação no ar para cobrir o rebuild da Vercel', () => {
+    expect(normalized).toContain('--retry 40 --retry-delay 15');
+    expect(normalized).toMatch(/rebuild/iu);
+  });
+
+  it('proíbe processo em segundo plano e define o ciclo de vida do lock', () => {
+    expect(normalized).toMatch(/é proibido manter processo em segundo plano/iu);
+    expect(normalized).toMatch(/keeper/iu);
+    expect(normalized).toMatch(/lock.*artefato de estado em disco/iu);
+    expect(normalized).toMatch(/segunda execução em paralelo/iu);
+  });
+
+  it('exige título e resumo editoriais sem mecânica interna da curadoria', () => {
+    expect(normalized).toMatch(/título e resumo são redação editorial/iu);
+    expect(normalized).toMatch(/mecânica interna da curadoria/iu);
+    expect(normalized).toMatch(/nunca exponha.*(?:motivo|código|regra)/iu);
+    expect(normalized).toContain('nem motivo determinístico, código de motivo, nome de regra');
+    expect(normalized).toMatch(/briefing determinístico copiado do cache é a única exceção/iu);
+  });
+
+  it('descreve a cobertura governada atual sem autorizar ampliação', () => {
+    expect(normalized).toMatch(/orçamento público e política fiscal/iu);
+    expect(normalized).toContain('InfoMoney, Money Times e Seu Dinheiro');
+    expect(normalized).toMatch(/não amplie fontes ou limites por conta própria/iu);
+    expect(normalized).toMatch(/filtro determinístico já descarta candidato com linguagem de recomendação/iu);
   });
 });

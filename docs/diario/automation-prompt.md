@@ -1,6 +1,6 @@
 # Prompt da automação — Diário do Investidor
 
-Versão obrigatória: `diario-2026-12-11-preflight-v5`.
+Versão obrigatória: `diario-2026-12-14-preflight-v6`.
 
 Use este prompt no Qoder Automations do Mac, no repositório canônico, todos os dias às
 **02:00 BRT**. A data da edição é a data corrente em `America/Sao_Paulo`. A publicação automática
@@ -16,11 +16,16 @@ autoriza religar o Diário enquanto a superfície pública estiver offline.
 - Escreva título e resumo específicos, sem clickbait. A prosa editorial permanece sem algarismos e
   sem HTML. Números editoriais vêm exclusivamente do snapshot BCB da edição e ficam no painel
   factual; o título, data e link do evento são metadados factuais separados.
+- Título e resumo são redação editorial para o leitor. Nunca exponha mecânica interna da curadoria no
+  título, no resumo ou em qualquer prosa pública: nem motivo determinístico, código de motivo, nome
+  de regra, `selection.json`, `diagnostics.json` ou `briefing.json`, nem frase como “a curadoria
+  determinística não selecionou fonte”. O briefing determinístico copiado do cache é a única
+  exceção, porque é copiado byte a byte e o validador exige essa identidade.
 - O evento referenciado por `decision.eventId` deve ser copiado exatamente do calendário aprovado,
   com título, data e link preservados. A lição referenciada por `decision.lessonId` também deve ser
   copiada do registro aprovado, sem alteração.
 - Defina `provenance.generator` como `qoder-diario`, `provenance.promptVersion` como
-  `diario-2026-12-11-preflight-v5` e `provenance.disclaimerKey` como
+  `diario-2026-12-14-preflight-v6` e `provenance.disclaimerKey` como
   `educacional-nao-e-recomendacao`. Preserve o aviso educacional fixo.
 - Nunca altere `decision.status`: a materialidade pertence à camada determinística. Nunca rebaixe
   material inválido para contornar o validador.
@@ -36,8 +41,12 @@ autoriza religar o Diário enquanto a superfície pública estiver offline.
   notícia reescrita e não houver superfície de citação literal aprovada, descarte a fonte e recalcule
   a seleção determinística.
 - A cobertura governada usa trinta horas de janela em dias úteis e setenta e duas horas em fins de
-  semana. O feed de normativos do Banco Central e os tópicos de pagamentos e crédito, trabalho e
-  renda e consumo já fazem parte do cofre; não amplie fontes ou limites por conta própria.
+  semana. O cofre já cobre renda fixa, juros, inflação, câmbio, bolsa e fundos imobiliários,
+  regulação, pagamentos e crédito, trabalho e renda, consumo e orçamento público e política fiscal,
+  com o feed de normativos do Banco Central e os veículos InfoMoney, Money Times e Seu Dinheiro
+  habilitados; não amplie fontes ou limites por conta própria. O filtro determinístico já descarta
+  candidato com linguagem de recomendação antes da classificação de assunto; a automação não
+  refiltra nem publica esse tipo de item.
 
 ## Workflow operacional
 
@@ -69,6 +78,11 @@ edição.
 5. A árvore canônica suja não interrompe o clone. Não rode `git status --porcelain`, `git pull`,
    `git checkout`, `git reset`, stash ou limpeza no checkout canônico. Preserve arquivos alheios sem
    tocá-los.
+6. É proibido manter processo em segundo plano — keeper, daemon, `nohup`, `sleep` em laço ou qualquer
+   script de espera — para sustentar o lock ou para manter a sessão viva. O lock é um artefato de
+   estado em disco, não um processo vivo: ele vale enquanto o diretório existir e o ciclo termina na
+   cleanup explícita do passo 8. Também é proibido iniciar uma segunda execução em paralelo para
+   “tentar de novo” enquanto o lock existir.
 
 ### 2. Criar um clone limpo de origin/main e validar esse clone
 
@@ -77,20 +91,26 @@ edição.
 2. Crie um clone limpo, sem reutilizar a árvore canônica:
 
    ```bash
-   git clone --branch main --single-branch origin .cache/diario/runs/<date>-<token>
+   git clone --branch main --single-branch "$(git remote get-url origin)" .cache/diario/runs/<date>-<token>
    cd .cache/diario/runs/<date>-<token>
    npm ci
    npm run diario:preflight -- --root "$(pwd -P)"
    ```
 
+   O `git clone` exige uma URL: leia `$(git remote get-url origin)` no checkout canônico. Nunca use
+   o nome do remoto como URL — `origin` não é um endereço e o clone falha.
 3. O preflight do clone confirma a raiz física, a raiz Git, a ausência de worktree, a branch `main`,
    os remotos de pull e push, os arquivos do cofre e as rotas públicas. Se qualquer portão falhar,
    interrompa o run antes de coletar ou escrever.
-4. Compare `git rev-parse HEAD` com `git rev-parse refs/remotes/origin/main` dentro do clone. Se os
+4. Confirme a identidade Git do clone antes de qualquer escrita: `git config user.name` e
+   `git config user.email` precisam devolver valores não vazios e iguais aos do checkout canônico.
+   Identidade ausente ou divergente interrompe o run; nunca invente identidade, não configure nem
+   altere configuração global para destravar o commit.
+5. Compare `git rev-parse HEAD` com `git rev-parse refs/remotes/origin/main` dentro do clone. Se os
    hashes forem diferentes, interrompa o run: não publique commits locais anteriores nem os descarte.
-5. Confirme que `src/data/diario/edicoes/<date>.json` ainda não existe no clone. A sobrescrita do mesmo
+6. Confirme que `src/data/diario/edicoes/<date>.json` ainda não existe no clone. A sobrescrita do mesmo
    dia é proibida; se a edição já existir, pare sem alterá-la.
-6. Todos os comandos seguintes, incluindo coleta, curadoria, rascunho, validação, testes, build,
+7. Todos os comandos seguintes, incluindo coleta, curadoria, rascunho, validação, testes, build,
    commit e push, rodam dentro desse clone. Nunca volte a publicar pela árvore canônica.
 
 ### 3. Verificar o cofre, coletar e executar a curadoria
@@ -178,6 +198,11 @@ interrompe a execução e não é publicado. Qualquer falha nos testes, no build
 também interrompe o run: não commite nem publique. O `diario:verify-build` precisa confirmar a
 superfície publicada esperada; qualquer Diário fora do contrato interrompe a execução.
 
+É proibido substituir `npm test` por `npx vitest`, `vitest run`, `--no-file-parallelism`, filtro de
+arquivo, `--passWithNoTests` ou qualquer outra invocação: o portão é o script do `package.json`,
+rodado inteiro. Se `npm test` falhar, o run para e nada é commitado; não existe caminho alternativo
+para publicar com a suíte vermelha.
+
 ### 7. Commitar, publicar e confirmar a página no ar
 
 1. Com todos os portões verdes, adicione somente a edição do dia dentro do clone:
@@ -197,14 +222,15 @@ superfície publicada esperada; qualquer Diário fora do contrato interrompe a e
 4. Depois do push, confirme a superfície pública com requisição HTTP real e retentativa:
 
    ```bash
-   curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+   curl --fail --silent --show-error --retry 40 --retry-delay 15 --retry-all-errors \
      "https://www.abcinvestimentos.com.br/diario-do-investidor/<date>/" \
      --output .cache/diario/<date>/live.html
    ```
 
-   Exija HTTP 200 e confirme que o HTML contém o título da edição publicada. O lock permanece até
-   o fim dessa verificação. Se a página no ar falhar, não repita o push nem crie outro commit;
-   interrompa e mantenha o lock e o clone para revisão do operador.
+   A Vercel reconstrói o site depois do push, então o orçamento de retentativa cobre até dez minutos
+   de rebuild. Exija HTTP 200 e confirme que o HTML contém o título da edição publicada. O lock
+   permanece até o fim dessa verificação. Se a página no ar falhar, não repita o push nem crie outro
+   commit; interrompa e mantenha o lock e o clone para revisão do operador.
 
 ### 8. Liberar somente os recursos desta rodada
 

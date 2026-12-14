@@ -389,3 +389,63 @@ remotos e arquivos obrigatórios.
 Resultado: **2 de 2 mutações detectadas e restauradas**. O contrato externo lido pela tarefa agendada
 foi sincronizado byte a byte com `docs/diario/automation-prompt.md`. A verificação focal após a
 restauração aprovou **22 testes em 2 arquivos**.
+
+## Cobertura fiscal, mídia verificada e contrato v6 — 2026-12-14
+
+Ordem expressa do dono em 2026-12-14, depois de a edição do dia sair sem notícia selecionada. Branch
+`fix/diario-cobertura-2026-12-14`, commits `f621f01`, `1aca94e` e `1ee2fac`. Cofre `1.0.5`, allowlist
+`1.4.0`, thresholds `1.2.0`, com `approval.json` reemitido para o novo `bundleSha256`.
+
+Causa medida: só dois feeds úteis estavam habilitados (Banco Central e Câmara), a The Conversation
+Brasil é 100% bloqueada por CC BY-ND, e o classificador não conhecia `poupanca`, `cambial` nem
+qualquer assunto fiscal. Dos 82 candidatos da rodada, 30 caíram fora da janela, 27 fora de assunto e
+25 em CC BY-ND.
+
+### Mutações do filtro de recomendação e do vocabulário
+
+Executadas em `src/lib/diario/curate.ts`, cada uma isolada e restaurada em seguida, contra
+`tests/diario/curate.test.ts` e `tests/diario/briefing.test.ts` (103 testes).
+
+| Mutação deliberada | Resultado observado |
+|---|---|
+| Desligar a frase de recomendação | 5 falhas / 98 passes |
+| Desligar o par verbo de ordem + ticker | 1 falha / 102 passes |
+| Desligar o imperativo no título | 1 falha / 102 passes |
+| Remover o portão `recommendation-excluded` inteiro | 10 falhas / 93 passes |
+| Remover `cambial` do vocabulário de câmbio | 1 falha / 102 passes |
+| Remover `poupanca` do vocabulário de renda fixa | 1 falha / 102 passes |
+| Voltar `compras` para `compras?` | 1 falha / 102 passes |
+| Remover o assunto `fiscal` do classificador | 2 falhas / 101 passes |
+
+Resultado: **8 de 8 mutações detectadas e restauradas**, arquivo byte-idêntico ao original.
+
+### Mutações do contrato `diario-2026-12-14-preflight-v6`
+
+O prompt v6 corrige o clone que usava o nome do remoto como URL, exige identidade Git conferida no
+clone, proíbe substituir `npm test` por invocação alternativa, amplia a retentativa da verificação no
+ar para `--retry 40 --retry-delay 15`, proíbe processo em segundo plano sustentando o lock e exige
+título e resumo editoriais sem mecânica interna da curadoria.
+
+| Mutação deliberada | Resultado observado |
+|---|---|
+| Clone pelo nome do remoto | Detectada |
+| Remover a regra de identidade do clone | Detectada |
+| Trocar “é proibido” por “é permitido” na substituição de `npm test` | Detectada |
+| Reduzir a retentativa para `--retry 12 --retry-delay 5` | Detectada |
+| Remover a proibição de processo em segundo plano | Detectada |
+| Remover a regra de redação editorial do título e do resumo | Detectada |
+| Remover a lista de mecânica interna proibida | Detectada |
+| Rebaixar a versão para `diario-2026-12-11-preflight-v5` | Detectada |
+
+Resultado: **8 de 8 mutações detectadas e restauradas**. A primeira rodada deixou escapar a mutação
+de identidade: o teste usava um regex com `.*` guloso sobre o documento inteiro e casava com outra
+frase. O teste foi fechado com a frase exata e a mutação passou a ser detectada.
+
+### Efeito medido em simulação
+
+`npm run diario:simulate -- 2026-12-15 --as-of 2026-12-15T05:00:00Z`: 111 candidatos (BCB 49, Câmara
+8, InfoMoney 9, Money Times 10, Seu Dinheiro 10, The Conversation 25) e decisão **material** por
+`official-news`, com a notícia fiscal da Câmara sobre o relatório da Receita do Orçamento de 2027. O
+filtro de recomendação descartou exatamente três itens de recomendação dos feeds de mídia, sem falso
+positivo observado. A história de aquisição societária que o classificador rotulava como `consumo`
+deixou de ser selecionada depois do ajuste de `compras?` para `compras`.
