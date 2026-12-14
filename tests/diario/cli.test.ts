@@ -56,6 +56,8 @@ describe('Diário CLIs', () => {
     roots.push(root);
     execFileSync('git', ['clone', '--quiet', '--no-hardlinks', process.cwd(), root]);
     execFileSync('git', ['remote', 'set-url', 'origin', DIARIO_AUTOMATION_CONTRACT.remote], { cwd: root });
+    // O clone herda a branch do checkout de origem e o preflight exige `main`.
+    execFileSync('git', ['checkout', '--quiet', '-B', 'main'], { cwd: root });
     const script = join(process.cwd(), 'node_modules/.bin/tsx');
     const preflight = join(process.cwd(), 'scripts/diario/preflight.ts');
 
