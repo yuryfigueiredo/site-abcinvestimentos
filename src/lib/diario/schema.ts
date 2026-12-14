@@ -62,7 +62,7 @@ const REASON_CODES: readonly ReasonCode[] = [
 ];
 const EVENT_KINDS: readonly Thresholds['events'][number][] = ['copom', 'ipca', 'igp-m', 'payroll', 'fomc'];
 
-export const APPROVED_INSTRUCTION_REF = 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md';
+export const APPROVED_INSTRUCTION_REF = 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md';
 
 type Fields = Map<string, unknown>;
 
@@ -738,7 +738,7 @@ export function parseThresholds(value: unknown): Thresholds {
   const timezone = required(fields, 'timezone', 'thresholds');
   const runLocal = required(fields, 'runLocal', 'thresholds');
   if (timezone !== 'America/Sao_Paulo') throw new Error('thresholds.timezone must be America/Sao_Paulo');
-  if (runLocal !== '19:00') throw new Error('thresholds.runLocal must be 19:00');
+  if (runLocal !== '02:00') throw new Error('thresholds.runLocal must be 02:00');
   const dollarAbsChangePct = finiteNumber(required(fields, 'dollarAbsChangePct', 'thresholds'), 'thresholds.dollarAbsChangePct');
   if (dollarAbsChangePct <= 0) throw new Error('thresholds.dollarAbsChangePct must be positive');
   const newsWindowHours = integer(required(fields, 'newsWindowHours', 'thresholds'), 'thresholds.newsWindowHours', 1, 168);
@@ -759,7 +759,7 @@ export function parseThresholds(value: unknown): Thresholds {
   return {
     version: version(required(fields, 'version', 'thresholds'), 'thresholds.version'),
     timezone: 'America/Sao_Paulo',
-    runLocal: '19:00',
+    runLocal: '02:00',
     dollarAbsChangePct,
     lessonWeekday: integer(required(fields, 'lessonWeekday', 'thresholds'), 'thresholds.lessonWeekday', 0, 6),
     maxLessonsPerIsoWeek: integer(

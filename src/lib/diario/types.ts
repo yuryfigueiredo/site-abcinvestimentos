@@ -41,7 +41,7 @@ export interface AllowlistSource {
 export interface Thresholds {
   version: string;
   timezone: 'America/Sao_Paulo';
-  runLocal: '19:00';
+  runLocal: '02:00';
   dollarAbsChangePct: number;
   lessonWeekday: number;
   maxLessonsPerIsoWeek: number;

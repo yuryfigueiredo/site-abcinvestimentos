@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "timezone": "America/Sao_Paulo",
-  "runLocal": "19:00",
+  "runLocal": "02:00",
   "dollarAbsChangePct": 1.0,
   "lessonWeekday": 1,
   "maxLessonsPerIsoWeek": 1,

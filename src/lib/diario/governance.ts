@@ -37,7 +37,7 @@ const PINNED_THRESHOLDS: Pick<
   | 'events'
 > = {
   timezone: 'America/Sao_Paulo',
-  runLocal: '19:00',
+  runLocal: '02:00',
   dollarAbsChangePct: 1.0,
   lessonWeekday: 1,
   maxLessonsPerIsoWeek: 1,

@@ -25,7 +25,7 @@ export function thresholds(): Thresholds {
   return {
     version: '1.1.0',
     timezone: 'America/Sao_Paulo',
-    runLocal: '19:00',
+    runLocal: '02:00',
     dollarAbsChangePct: 1,
     lessonWeekday: 1,
     maxLessonsPerIsoWeek: 1,
@@ -92,7 +92,7 @@ export function vault(): Vault {
       charterVersion: '1.0.4',
       approvedAt: '2026-11-27T22:00:00Z',
       approvedBy: 'Yury Figueiredo',
-      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
+      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md',
     },
   };
 }

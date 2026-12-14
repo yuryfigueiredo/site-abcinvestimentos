@@ -1,6 +1,6 @@
 # Diário do Investidor — Carta da Curadoria
 
-Versão da carta: 1.0.5
+Versão da carta: 1.0.6
 
 ## Nome e propósito
 
@@ -32,7 +32,7 @@ Todos os números editoriais publicados vêm exclusivamente do snapshot BCB da e
 
 ## Cadência e automação
 
-A automação roda diariamente às **19:00** no fuso **America/Sao_Paulo**, com lock exclusivo e verificação do cofre antes da coleta. A data da edição segue o fuso de São Paulo. A janela de notícias é de trinta horas de segunda a sexta e de setenta e duas horas no fim de semana; a idade é medida pela referência editorial, mas nenhum item publicado depois da coleta real pode entrar. A lição semanal pode sair às segundas, no máximo uma por semana ISO, e somente quando não há notícia, evento ou gatilho.
+A automação roda diariamente às **02:00** no fuso **America/Sao_Paulo**, para que a edição esteja no ar no início da manhã, com lock exclusivo e verificação do cofre antes da coleta. A data da edição segue o fuso de São Paulo. A janela de notícias é de trinta horas de segunda a sexta e de setenta e duas horas no fim de semana; a idade é medida pela referência editorial, mas nenhum item publicado depois da coleta real pode entrar. A lição semanal pode sair às segundas, no máximo uma por semana ISO, e somente quando não há notícia, evento ou gatilho.
 
 A automação lê o cofre, mas nunca o altera. O rebuild diário de garantia mantém o hub vivo mesmo sem observação nova do BCB; indisponibilidade não é apresentada como dado de hoje.
 

@@ -449,3 +449,27 @@ frase. O teste foi fechado com a frase exata e a mutação passou a ser detectad
 filtro de recomendação descartou exatamente três itens de recomendação dos feeds de mídia, sem falso
 positivo observado. A história de aquisição societária que o classificador rotulava como `consumo`
 deixou de ser selecionada depois do ajuste de `compras?` para `compras`.
+
+## Horário da rotina em 02:00 BRT — 2026-12-14
+
+Ordem explícita do dono: a edição precisa estar no ar de manhã, para o time conferir o site ao chegar
+ao trabalho. O cofre e a página pública afirmavam dezenove horas, enquanto a tarefa agendada e o
+contrato v6 já rodavam às 02:00 BRT; a página anunciava um horário que a automação não pratica.
+`thresholds.json` passou para 1.3.0 com `runLocal: "02:00"`, a carta e o changelog para 1.0.6, e a
+aprovação passou a referenciar `docs/superpowers/plans/2026-12-14-diario-horario-02h.md`.
+
+### Mutações do portão de horário
+
+| Mutação deliberada | Resultado observado |
+|---|---|
+| `parseThresholds` volta a aceitar `19:00` | 5 falhas / 77 passes em `tests/diario/schema.test.ts` |
+| `PINNED_THRESHOLDS.runLocal` volta para `19:00` | 3 falhas / 40 passes em `tests/diario/governance.test.ts` |
+| Carta volta a declarar `19:00` | 1 falha no teste de coerência carta × thresholds |
+| Metodologia volta a dizer “dezenove horas” | 1 falha no teste de coerência página × cofre |
+| Aprovação volta ao plano superado | 15 falhas / 28 passes em `tests/diario/governance.test.ts` |
+
+Resultado: **5 de 5 mutações detectadas e restauradas**, com arquivos byte-idênticos ao original.
+
+Os dois testes de coerência são novos: a carta precisa conter o `runLocal` do `thresholds.json` e a
+página pública precisa conter o mesmo valor, lido do cofre. Sem eles, a divergência que originou esta
+ordem poderia voltar sem falhar nenhum portão.

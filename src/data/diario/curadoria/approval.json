@@ -1,7 +1,7 @@
 {
-  "bundleSha256": "fdebbe30c5a1be31dbe34b725956803da86375ce88080c431f707806c5269ec8",
-  "charterVersion": "1.0.5",
-  "approvedAt": "2026-12-14T14:33:44Z",
+  "bundleSha256": "3106a74528ec8853a781da9f2f6989e45a37e20a4380f9ae081827ba9686de49",
+  "charterVersion": "1.0.6",
+  "approvedAt": "2026-12-14T15:31:48Z",
   "approvedBy": "Yury Figueiredo",
-  "instructionRef": "docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md"
+  "instructionRef": "docs/superpowers/plans/2026-12-14-diario-horario-02h.md"
 }

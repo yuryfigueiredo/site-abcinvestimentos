@@ -549,7 +549,7 @@ describe('parseThresholds', () => {
   const approved = {
     version: '1.1.0',
     timezone: 'America/Sao_Paulo',
-    runLocal: '19:00',
+    runLocal: '02:00',
     dollarAbsChangePct: 1,
     lessonWeekday: 1,
     maxLessonsPerIsoWeek: 1,
@@ -575,6 +575,10 @@ describe('parseThresholds', () => {
 
   it('accepts the approved weekday and weekend windows with all ten topics', () => {
     expect(parseThresholds(approved)).toEqual(approved);
+  });
+
+  it('rejects a run hour other than the approved 02:00', () => {
+    expect(() => parseThresholds({ ...approved, runLocal: '19:00' })).toThrow(/runLocal/u);
   });
 
   it.each([

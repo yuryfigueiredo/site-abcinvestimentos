@@ -138,6 +138,14 @@ describe('Superfície pública do Diário', () => {
     expect(methodology).toMatch(/n[ãa]o publica uma p[áa]gina por obriga[cç][aã]o de calend[aá]rio/iu);
   });
 
+  it.runIf(ONLINE)('declara na metodologia o mesmo horário de rotina fixado no cofre', () => {
+    const methodology = source('src/pages/diario-do-investidor/metodologia.astro');
+    const { runLocal } = JSON.parse(source('src/data/diario/curadoria/thresholds.json')) as { runLocal: string };
+
+    expect(methodology).toContain(runLocal);
+    expect(methodology).not.toMatch(/dezenove horas/iu);
+  });
+
   it('mantém o carregamento do Diário no sitemap coerente com o modo do checkout', () => {
     const config = source('astro.config.mjs');
     expect(config.includes('src/lib/diario')).toBe(ONLINE);

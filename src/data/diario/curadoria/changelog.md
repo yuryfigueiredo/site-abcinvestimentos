@@ -44,3 +44,10 @@
 - A curadoria passa a descartar, antes da classificação de assunto, qualquer candidato com linguagem de recomendação de compra, venda ou aplicação, registrado em `diagnostics.json` como `recommendation-excluded`.
 - IBGE, CVM, Tesouro Nacional, governo federal e Valor Investe continuam desabilitados e sem feeds: o RSS do IBGE respondeu 403 atrás de Cloudflare, os feeds de CVM e Tesouro responderam 404, o RSS de notícias do governo federal está parado desde 2024 e o Valor Investe não expõe feed.
 - Os thresholds passam para 1.2.0; a carta e o changelog passam para 1.0.5, com novo hash e approval vinculados ao plano `docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md`.
+
+## 1.0.6 — 2026-12-14
+
+- Por ordem explícita do dono, a rotina diária passa a ser declarada às 02:00 no fuso `America/Sao_Paulo`, para que a edição esteja no ar no início da manhã. A tarefa agendada já rodava nesse horário e não foi alterada.
+- `thresholds.json` passa para 1.3.0 com `runLocal: "02:00"`; o pino de `src/lib/diario/governance.ts` e a validação de `src/lib/diario/schema.ts` acompanham.
+- A carta e a página pública de metodologia deixam de afirmar dezenove horas e passam a declarar o mesmo horário do cofre, com teste que impede nova divergência entre os três artefatos.
+- A aprovação passa a referenciar o plano `docs/superpowers/plans/2026-12-14-diario-horario-02h.md`. Janelas de trinta e setenta e duas horas, fontes e limites permanecem inalterados.

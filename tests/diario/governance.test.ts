@@ -13,6 +13,7 @@ const APPROVAL_FIELDS = ['bundleSha256', 'charterVersion', 'approvedAt', 'approv
 
 type ThresholdFile = {
   version: string;
+  runLocal: string;
   dollarAbsChangePct: number;
   newsWindowHours: number;
   weekendNewsWindowHours: number;
@@ -95,11 +96,11 @@ describe('verifyGovernance', () => {
     const snapshot = verifyGovernance(root);
 
     expect(snapshot).toMatchObject({
-      charterVersion: '1.0.5',
+      charterVersion: '1.0.6',
       allowlistVersion: '1.4.0',
       bundleSha256: readJson<Approval>('approval.json').bundleSha256,
       approval: {
-        instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
+        instructionRef: 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md',
       },
       calendar: [],
     });
@@ -115,6 +116,7 @@ describe('verifyGovernance', () => {
     expect(snapshot.lessons).toHaveLength(12);
     expect(snapshot.thresholds).toMatchObject({
       timezone: 'America/Sao_Paulo',
+      runLocal: '02:00',
       newsWindowHours: 30,
       weekendNewsWindowHours: 72,
       topics: VERIFIED_TOPICS,
@@ -175,7 +177,7 @@ describe('verifyGovernance', () => {
       approval.charterVersion = '2.0.0';
       writeJson('approval.json', approval);
     } else {
-      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.5', '## 2.0.0');
+      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.6', '## 2.0.0');
       writeFileSync(join(vault, 'changelog.md'), changelog, 'utf8');
     }
     refreshApprovalHash();
@@ -229,6 +231,7 @@ describe('verifyGovernance', () => {
     ['instructionRef', '../plans/2026-11-24-diario-expansao-fontes.md'],
     ['instructionRef', 'docs/superpowers/plans/2026-11-23-diario-do-investidor.md'],
     ['instructionRef', 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md'],
+    ['instructionRef', 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md'],
   ])('invalid approval field %s with value %j fails', (field, value) => {
     const approval = readJson<Record<string, unknown>>('approval.json');
     approval[field] = value;
@@ -402,20 +405,28 @@ describe('safe vault seed', () => {
 
   it('records the owner and committed plan on the activation approval', () => {
     expect(readJson<Approval>('approval.json')).toMatchObject({
-      charterVersion: '1.0.5',
+      charterVersion: '1.0.6',
       approvedBy: 'Yury Figueiredo',
-      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
+      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md',
     });
     expect(readJson<Approval>('approval.json').approvedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/u);
   });
 
   it('pins the adaptive news windows and expanded taxonomy', () => {
     expect(readJson<ThresholdFile>('thresholds.json')).toMatchObject({
-      version: '1.2.0',
+      version: '1.3.0',
+      runLocal: '02:00',
       newsWindowHours: 30,
       weekendNewsWindowHours: 72,
       topics: VERIFIED_TOPICS,
     });
+  });
+
+  it('declares in the charter the same run hour pinned in the thresholds', () => {
+    const charter = readFileSync(join(vault, 'carta.md'), 'utf8');
+    const { runLocal } = readJson<ThresholdFile>('thresholds.json');
+
+    expect(charter).toContain(runLocal);
   });
 
   it('keeps the calendar empty because no macro date was officially verified', () => {
