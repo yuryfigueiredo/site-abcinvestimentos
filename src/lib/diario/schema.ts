@@ -38,7 +38,7 @@ const SHA256 = /^[a-f0-9]{64}$/;
 const UTC_TIMESTAMP = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})Z$/;
 const ISO_TIMESTAMP = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
 
-const TOPICS: readonly Topic[] = [
+export const TOPICS: readonly Topic[] = [
   'renda-fixa',
   'juros',
   'inflacao',
@@ -48,6 +48,7 @@ const TOPICS: readonly Topic[] = [
   'pagamentos-credito',
   'trabalho-renda',
   'consumo',
+  'fiscal',
 ];
 const MEASURED_KEYS: readonly MeasuredKey[] = ['selic', 'cdi', 'ipca12m', 'dolar'];
 const REASON_CODES: readonly ReasonCode[] = [
@@ -61,7 +62,7 @@ const REASON_CODES: readonly ReasonCode[] = [
 ];
 const EVENT_KINDS: readonly Thresholds['events'][number][] = ['copom', 'ipca', 'igp-m', 'payroll', 'fomc'];
 
-export const APPROVED_INSTRUCTION_REF = 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md';
+export const APPROVED_INSTRUCTION_REF = 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md';
 
 type Fields = Map<string, unknown>;
 

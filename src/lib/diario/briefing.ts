@@ -80,6 +80,13 @@ const TOPIC_CONTEXT: Record<Topic, EducationalTopicContext> = {
     whatToWatch:
       'Acompanhe informações oficiais e verificadas sobre consumo e preços, comparando-as com seu orçamento antes de assumir novos compromissos.',
   },
+  fiscal: {
+    subject: 'orçamento público e política fiscal',
+    whyItMatters:
+      'A política fiscal e o orçamento público influenciam a trajetória dos juros, a confiança e o ambiente de renda fixa. Entender o tema ajuda o investidor a acompanhar o contexto econômico e a revisar o planejamento com prudência, considerando objetivos, prazo e liquidez, sem transformar uma notícia sobre contas públicas em recomendação de compra ou venda.',
+    whatToWatch:
+      'Acompanhe as divulgações oficiais sobre orçamento, dívida e resultado primário e compare o contexto com seus objetivos, sem presumir efeitos automáticos sobre os seus investimentos.',
+  },
 };
 
 export function educationalTopicContext(topic: Topic): EducationalTopicContext {

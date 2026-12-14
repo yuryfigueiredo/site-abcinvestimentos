@@ -1,6 +1,6 @@
 # Diário do Investidor — Carta da Curadoria
 
-Versão da carta: 1.0.4
+Versão da carta: 1.0.5
 
 ## Nome e propósito
 
@@ -8,17 +8,17 @@ O **Diário do Investidor** é uma publicação educacional de macroeconomia e f
 
 ## Escopo tradicional
 
-O escopo é renda fixa, juros, inflação, câmbio, bolsa e fundos imobiliários, regulação, pagamentos e crédito, trabalho e renda e consumo. Cripto fica fora. O conteúdo é educacional, nunca recomendação de compra ou venda, e toda edição carrega o aviso fixo de que conteúdo educacional não é recomendação.
+O escopo é renda fixa, juros, inflação, câmbio, bolsa e fundos imobiliários, regulação, pagamentos e crédito, trabalho e renda, consumo e orçamento público e política fiscal. Cripto fica fora. O conteúdo é educacional, nunca recomendação de compra ou venda, e toda edição carrega o aviso fixo de que conteúdo educacional não é recomendação.
 
 ## Política de fontes
 
 A curadoria usa fontes oficiais do Banco Central, IBGE, CVM, Tesouro Nacional, Câmara dos Deputados e governo federal, além de uma pequena allowlist de mídia confiável. Somente feeds explicitamente habilitados e verificados entram na coleta. Toda requisição usa HTTPS, host exato e redirect manual; cada destino é revalidado antes de ser requisitado. O coletor se identifica com User-Agent transparente. Paywall, cópia do corpo da matéria e fonte sem lastro não são aceitos.
 
-A ativação verificada cobre exclusivamente os cinco feeds do Banco Central, incluindo o feed anual de normativos, o feed econômico RSS da Câmara dos Deputados e o feed Atom do The Conversation Brasil. O excerpt usa `description` ou `summary`; na ausência deles, pode usar `content` do Atom, normalizado como texto e limitado a seiscentos caracteres. O artigo nunca é requisitado. A evidência preserva autor quando o feed oferece Atom `author/name` ou RSS `dc:creator`, além do publisher e da licença HTTPS declarada na allowlist. A Câmara declara suas informações em domínio público e exige citação da fonte e da autoria quando houver.
+A ativação verificada cobre os cinco feeds do Banco Central, incluindo o feed anual de normativos, o feed econômico RSS da Câmara dos Deputados, os feeds RSS de InfoMoney, Money Times e Seu Dinheiro e o feed Atom do The Conversation Brasil. O excerpt usa `description` ou `summary`; na ausência deles, pode usar `content` do Atom, normalizado como texto e limitado a seiscentos caracteres. O artigo nunca é requisitado. A evidência preserva autor quando o feed oferece Atom `author/name` ou RSS `dc:creator`, além do publisher e da licença HTTPS declarada na allowlist. A Câmara declara suas informações em domínio público e exige citação da fonte e da autoria quando houver.
 
 O The Conversation Brasil usa CC BY-ND. Seu excerpt é evidência de citação literal, nunca insumo para paráfrase, resumo ou tradução pela IA. Até existir superfície de citação literal aprovada, essa fonte pode ser coletada, mas não pode ser a única base de notícia editorial autoral. Qualquer superfície pública futura deve apresentar juntos manchete, trecho literal, autor, publisher, link do artigo e link da licença.
 
-Notícia de veículo oficial precisa de fonte oficial suficiente. Notícia de mídia exige pelo menos dois veículos independentes. A seleção registra a evidência; a redação não busca o corpo da matéria nem inventa pauta.
+Candidato com linguagem de recomendação de compra, venda ou aplicação é descartado antes da classificação de assunto, com motivo terminal próprio no diagnóstico. Notícia de veículo oficial precisa de fonte oficial suficiente. Notícia de mídia exige pelo menos dois veículos independentes. A seleção registra a evidência; a redação não busca o corpo da matéria nem inventa pauta.
 
 ## Critério material ou morno
 

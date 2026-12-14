@@ -34,6 +34,7 @@ const VERIFIED_TOPICS = [
   'pagamentos-credito',
   'trabalho-renda',
   'consumo',
+  'fiscal',
 ];
 
 let root: string;
@@ -94,11 +95,11 @@ describe('verifyGovernance', () => {
     const snapshot = verifyGovernance(root);
 
     expect(snapshot).toMatchObject({
-      charterVersion: '1.0.4',
-      allowlistVersion: '1.3.0',
+      charterVersion: '1.0.5',
+      allowlistVersion: '1.4.0',
       bundleSha256: readJson<Approval>('approval.json').bundleSha256,
       approval: {
-        instructionRef: 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md',
+        instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
       },
       calendar: [],
     });
@@ -106,6 +107,9 @@ describe('verifyGovernance', () => {
     expect(snapshot.allowlist.filter((item) => item.enabled).map((item) => item.id)).toEqual([
       'bcb',
       'camara',
+      'infomoney',
+      'moneytimes',
+      'seudinheiro',
       'the-conversation-brasil',
     ]);
     expect(snapshot.lessons).toHaveLength(12);
@@ -171,7 +175,7 @@ describe('verifyGovernance', () => {
       approval.charterVersion = '2.0.0';
       writeJson('approval.json', approval);
     } else {
-      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.4', '## 2.0.0');
+      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.5', '## 2.0.0');
       writeFileSync(join(vault, 'changelog.md'), changelog, 'utf8');
     }
     refreshApprovalHash();
@@ -224,6 +228,7 @@ describe('verifyGovernance', () => {
     ['approvedBy', 'a'.repeat(121)],
     ['instructionRef', '../plans/2026-11-24-diario-expansao-fontes.md'],
     ['instructionRef', 'docs/superpowers/plans/2026-11-23-diario-do-investidor.md'],
+    ['instructionRef', 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md'],
   ])('invalid approval field %s with value %j fails', (field, value) => {
     const approval = readJson<Record<string, unknown>>('approval.json');
     approval[field] = value;
@@ -281,9 +286,9 @@ describe('verifyGovernance', () => {
 });
 
 describe('safe vault seed', () => {
-  it('enables exactly the verified BCB, Câmara and The Conversation feeds with their terms and license', () => {
+  it('enables exactly the verified BCB, Câmara, media and The Conversation feeds with their terms and license', () => {
     const allowlist = readJson<AllowlistFile>('allowlist.json');
-    expect(allowlist.version).toBe('1.3.0');
+    expect(allowlist.version).toBe('1.4.0');
     expect(allowlist.sources.map((item) => item.id)).toEqual([
       'bcb',
       'camara',
@@ -293,11 +298,16 @@ describe('safe vault seed', () => {
       'governo-federal',
       'valor-investe',
       'infomoney',
+      'moneytimes',
+      'seudinheiro',
       'the-conversation-brasil',
     ]);
     expect(allowlist.sources.filter((item) => item.enabled).map((item) => item.id)).toEqual([
       'bcb',
       'camara',
+      'infomoney',
+      'moneytimes',
+      'seudinheiro',
       'the-conversation-brasil',
     ]);
     expect(allowlist.sources.find((item) => item.id === 'bcb')).toEqual({
@@ -340,6 +350,39 @@ describe('safe vault seed', () => {
         topics: VERIFIED_TOPICS,
       }],
     });
+    expect(allowlist.sources.find((item) => item.id === 'infomoney')).toEqual({
+      id: 'infomoney',
+      publisher: 'InfoMoney',
+      kind: 'media',
+      termsUrl: 'https://www.infomoney.com.br/politica-de-privacidade/',
+      enabled: true,
+      feeds: [{
+        url: 'https://www.infomoney.com.br/feed/',
+        topics: VERIFIED_TOPICS,
+      }],
+    });
+    expect(allowlist.sources.find((item) => item.id === 'moneytimes')).toEqual({
+      id: 'moneytimes',
+      publisher: 'Money Times',
+      kind: 'media',
+      termsUrl: 'https://www.moneytimes.com.br/termos-de-uso/',
+      enabled: true,
+      feeds: [{
+        url: 'https://www.moneytimes.com.br/feed/',
+        topics: VERIFIED_TOPICS,
+      }],
+    });
+    expect(allowlist.sources.find((item) => item.id === 'seudinheiro')).toEqual({
+      id: 'seudinheiro',
+      publisher: 'Seu Dinheiro',
+      kind: 'media',
+      termsUrl: 'https://www.seudinheiro.com/termos-de-uso/',
+      enabled: true,
+      feeds: [{
+        url: 'https://www.seudinheiro.com/feed/',
+        topics: VERIFIED_TOPICS,
+      }],
+    });
     expect(allowlist.sources.find((item) => item.id === 'the-conversation-brasil')).toEqual({
       id: 'the-conversation-brasil',
       publisher: 'The Conversation Brasil',
@@ -352,23 +395,23 @@ describe('safe vault seed', () => {
         topics: VERIFIED_TOPICS,
       }],
     });
-    for (const id of ['ibge', 'cvm', 'tesouro-nacional', 'governo-federal', 'valor-investe', 'infomoney']) {
+    for (const id of ['ibge', 'cvm', 'tesouro-nacional', 'governo-federal', 'valor-investe']) {
       expect(allowlist.sources.find((item) => item.id === id)).toMatchObject({ enabled: false, feeds: [] });
     }
   });
 
   it('records the owner and committed plan on the activation approval', () => {
     expect(readJson<Approval>('approval.json')).toMatchObject({
-      charterVersion: '1.0.4',
+      charterVersion: '1.0.5',
       approvedBy: 'Yury Figueiredo',
-      instructionRef: 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md',
+      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
     });
     expect(readJson<Approval>('approval.json').approvedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/u);
   });
 
   it('pins the adaptive news windows and expanded taxonomy', () => {
     expect(readJson<ThresholdFile>('thresholds.json')).toMatchObject({
-      version: '1.1.0',
+      version: '1.2.0',
       newsWindowHours: 30,
       weekendNewsWindowHours: 72,
       topics: VERIFIED_TOPICS,

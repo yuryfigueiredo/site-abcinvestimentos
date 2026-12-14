@@ -56,6 +56,7 @@ const PINNED_THRESHOLDS: Pick<
     'pagamentos-credito',
     'trabalho-renda',
     'consumo',
+    'fiscal',
   ],
   events: ['copom', 'ipca', 'igp-m', 'payroll', 'fomc'],
 };

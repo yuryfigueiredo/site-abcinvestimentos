@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildDeterministicBriefing, educationalTopicContext } from '../../src/lib/diario/briefing';
 import { verifyGovernance } from '../../src/lib/diario/governance';
-import { parseCalendarEvent, parseEdition, parseEditorialBriefing } from '../../src/lib/diario/schema';
+import { TOPICS, parseCalendarEvent, parseEdition, parseEditorialBriefing } from '../../src/lib/diario/schema';
 import type { CalendarEvent, Edition } from '../../src/lib/diario/types';
 import { DATE, draft, inputs, source, vault } from './fixtures';
 
@@ -98,7 +98,7 @@ describe('buildDeterministicBriefing', () => {
     expect(briefing.whatHappened).toMatch(/infla[cç][aã]o/iu);
   });
 
-  it.each(['pagamentos-credito', 'trabalho-renda', 'consumo'] as const)(
+  it.each(TOPICS)(
     'provides safe educational context for %s',
     (topic) => {
       const context = educationalTopicContext(topic);

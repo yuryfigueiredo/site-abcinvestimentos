@@ -7,7 +7,8 @@ export type Topic =
   | 'regulacao'
   | 'pagamentos-credito'
   | 'trabalho-renda'
-  | 'consumo';
+  | 'consumo'
+  | 'fiscal';
 
 export type MeasuredKey = 'selic' | 'cdi' | 'ipca12m' | 'dolar';
 

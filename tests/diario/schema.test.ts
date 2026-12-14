@@ -568,11 +568,12 @@ describe('parseThresholds', () => {
       'pagamentos-credito',
       'trabalho-renda',
       'consumo',
+      'fiscal',
     ],
     events: ['copom', 'ipca', 'igp-m', 'payroll', 'fomc'],
   };
 
-  it('accepts the approved weekday and weekend windows with all nine topics', () => {
+  it('accepts the approved weekday and weekend windows with all ten topics', () => {
     expect(parseThresholds(approved)).toEqual(approved);
   });
 

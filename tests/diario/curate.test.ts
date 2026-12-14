@@ -946,3 +946,44 @@ describe('filtro de recomendação', () => {
     expect(result.selection.selectedSources).toEqual([]);
   });
 });
+
+describe('vocabulário de assuntos', () => {
+  it.each([
+    ['Relatório de Poupança', 'O saldo da poupança e a captação mudam no mês.', 'renda-fixa'],
+    ['Swap cambial e liquidez', 'O Banco Central realiza a operação de swap cambial nesta semana.', 'cambio'],
+    ['Orçamento de 2027 prevê déficit primário', 'O resultado primário e a meta fiscal orientam o orçamento público.', 'fiscal'],
+    ['Reforma tributária avança no Congresso', 'A reforma tributária altera impostos e a receita federal.', 'fiscal'],
+  ] as const)('classifica "%s" como %s', (title, excerpt, topic) => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', { title, excerpt })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.selection.clusters[0]?.topic).toBe(topic);
+    expect(result.diagnostics[0]).toMatchObject({ topic, reason: 'selected' });
+  });
+
+  it('mantém o câmbio à frente do fiscal quando o título empata', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Dólar sobe com tensão fiscal',
+      excerpt: 'O mercado acompanha o movimento.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.selection.clusters[0]?.topic).toBe('cambio');
+  });
+
+  it('não confunde fiscalização de regulação com assunto fiscal', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Fiscalização da CVM sobre fundos de investimento',
+      excerpt: 'A fiscalização e a regulação da CVM tratam de fundos.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.selection.clusters[0]?.topic).toBe('regulacao');
+  });
+});

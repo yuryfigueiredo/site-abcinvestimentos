@@ -36,3 +36,11 @@
 - A allowlist passa para 1.3.0 com o feed anual de normativos do Banco Central em https://www.bcb.gov.br/api/feed/app/normativos/normativos?ano=2026, limitado a pagamentos e crédito e regulação. A URL sem ano respondeu com erro e não foi aprovada.
 - Senado, CVM, IBGE, Tesouro Nacional, governo federal, Valor Investe, InfoMoney, CNN, Agência Brasil, FGV e G1 continuam fora da coleta por licença, corpo integral, ausência de feed adequado ou política de uso incompatível. A Câmara e o The Conversation permanecem nos termos já aprovados.
 - Os thresholds passam para 1.1.0; a carta e o changelog passam para 1.0.4, com novo hash e approval vinculados ao plano `docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md`.
+
+## 1.0.5 — 2026-12-14
+
+- Por ordem explícita do dono em 2026-12-14, a cobertura passa a incluir orçamento público e política fiscal, e o vocabulário de assuntos passa a reconhecer poupança e swap cambial.
+- A allowlist passa para 1.4.0 e habilita três veículos de mídia verificados em 2026-12-14, sem requisitar corpos de artigos: InfoMoney (https://www.infomoney.com.br/feed/), Money Times (https://www.moneytimes.com.br/feed/) e Seu Dinheiro (https://www.seudinheiro.com/feed/). Termos: https://www.infomoney.com.br/politica-de-privacidade/, https://www.moneytimes.com.br/termos-de-uso/ e https://www.seudinheiro.com/termos-de-uso/.
+- A curadoria passa a descartar, antes da classificação de assunto, qualquer candidato com linguagem de recomendação de compra, venda ou aplicação, registrado em `diagnostics.json` como `recommendation-excluded`.
+- IBGE, CVM, Tesouro Nacional, governo federal e Valor Investe continuam desabilitados e sem feeds: o RSS do IBGE respondeu 403 atrás de Cloudflare, os feeds de CVM e Tesouro responderam 404, o RSS de notícias do governo federal está parado desde 2024 e o Valor Investe não expõe feed.
+- Os thresholds passam para 1.2.0; a carta e o changelog passam para 1.0.5, com novo hash e approval vinculados ao plano `docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md`.

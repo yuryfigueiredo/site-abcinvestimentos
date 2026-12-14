@@ -34,7 +34,7 @@ export function thresholds(): Thresholds {
     weekendNewsWindowHours: 72,
     minMediaSources: 2,
     maxItems: 3,
-    topics: ['renda-fixa', 'juros', 'inflacao', 'cambio', 'bolsa-fiis', 'regulacao', 'pagamentos-credito', 'trabalho-renda', 'consumo'],
+    topics: ['renda-fixa', 'juros', 'inflacao', 'cambio', 'bolsa-fiis', 'regulacao', 'pagamentos-credito', 'trabalho-renda', 'consumo', 'fiscal'],
     events: ['copom', 'ipca', 'igp-m', 'payroll', 'fomc'],
   };
 }
@@ -92,7 +92,7 @@ export function vault(): Vault {
       charterVersion: '1.0.4',
       approvedAt: '2026-11-27T22:00:00Z',
       approvedBy: 'Yury Figueiredo',
-      instructionRef: 'docs/superpowers/plans/2026-11-27-diario-cobertura-simulacao.md',
+      instructionRef: 'docs/superpowers/plans/2026-12-14-diario-cobertura-fiscal-midia.md',
     },
   };
 }

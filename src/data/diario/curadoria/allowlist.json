@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "sources": [
     {
       "id": "bcb",
@@ -18,7 +18,8 @@
             "regulacao",
             "pagamentos-credito",
             "trabalho-renda",
-            "consumo"
+            "consumo",
+            "fiscal"
           ]
         },
         {
@@ -32,7 +33,8 @@
             "regulacao",
             "pagamentos-credito",
             "trabalho-renda",
-            "consumo"
+            "consumo",
+            "fiscal"
           ]
         },
         {
@@ -53,7 +55,8 @@
             "regulacao",
             "pagamentos-credito",
             "trabalho-renda",
-            "consumo"
+            "consumo",
+            "fiscal"
           ]
         },
         {
@@ -83,7 +86,8 @@
             "regulacao",
             "pagamentos-credito",
             "trabalho-renda",
-            "consumo"
+            "consumo",
+            "fiscal"
           ]
         }
       ],
@@ -128,8 +132,73 @@
       "id": "infomoney",
       "publisher": "InfoMoney",
       "kind": "media",
-      "feeds": [],
-      "enabled": false
+      "feeds": [
+        {
+          "url": "https://www.infomoney.com.br/feed/",
+          "topics": [
+            "renda-fixa",
+            "juros",
+            "inflacao",
+            "cambio",
+            "bolsa-fiis",
+            "regulacao",
+            "pagamentos-credito",
+            "trabalho-renda",
+            "consumo",
+            "fiscal"
+          ]
+        }
+      ],
+      "enabled": true,
+      "termsUrl": "https://www.infomoney.com.br/politica-de-privacidade/"
+    },
+    {
+      "id": "moneytimes",
+      "publisher": "Money Times",
+      "kind": "media",
+      "termsUrl": "https://www.moneytimes.com.br/termos-de-uso/",
+      "feeds": [
+        {
+          "url": "https://www.moneytimes.com.br/feed/",
+          "topics": [
+            "renda-fixa",
+            "juros",
+            "inflacao",
+            "cambio",
+            "bolsa-fiis",
+            "regulacao",
+            "pagamentos-credito",
+            "trabalho-renda",
+            "consumo",
+            "fiscal"
+          ]
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "seudinheiro",
+      "publisher": "Seu Dinheiro",
+      "kind": "media",
+      "termsUrl": "https://www.seudinheiro.com/termos-de-uso/",
+      "feeds": [
+        {
+          "url": "https://www.seudinheiro.com/feed/",
+          "topics": [
+            "renda-fixa",
+            "juros",
+            "inflacao",
+            "cambio",
+            "bolsa-fiis",
+            "regulacao",
+            "pagamentos-credito",
+            "trabalho-renda",
+            "consumo",
+            "fiscal"
+          ]
+        }
+      ],
+      "enabled": true
     },
     {
       "id": "the-conversation-brasil",
@@ -149,7 +218,8 @@
             "regulacao",
             "pagamentos-credito",
             "trabalho-renda",
-            "consumo"
+            "consumo",
+            "fiscal"
           ]
         }
       ],
