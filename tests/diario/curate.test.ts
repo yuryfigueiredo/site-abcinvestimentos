@@ -987,3 +987,29 @@ describe('vocabulário de assuntos', () => {
     expect(result.selection.clusters[0]?.topic).toBe('regulacao');
   });
 });
+
+describe('precisão do assunto consumo', () => {
+  it('não classifica aquisição societária como consumo', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Durigan diz que caminho para BRB não passa por compra pela Caixa ou federalização',
+      excerpt: 'O ministro reforçou que a aquisição não é uma opção para resolver a situação do banco.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.diagnostics[0]).toMatchObject({ reason: 'topic-not-allowed', topic: null });
+  });
+
+  it('mantém as compras de fim de ano no assunto consumo', () => {
+    const collected = inputs('2026-11-24');
+    collected.sources = [sourceForDate('2026-11-24', {
+      title: 'Compras de fim de ano impulsionam o varejo',
+      excerpt: 'O consumo e as compras de fim de ano crescem no varejo.',
+    })];
+
+    const result = curateCollectedInputs(collected, [], vault());
+
+    expect(result.selection.clusters[0]?.topic).toBe('consumo');
+  });
+});

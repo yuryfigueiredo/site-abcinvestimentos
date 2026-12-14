@@ -43,7 +43,7 @@ const TOPIC_TERMS: Record<Topic, RegExp> = {
   regulacao: /\b(?:regulacao|regulador|fiscalizacao|compliance|cvm|fgc|bacen)\b/iu,
   'pagamentos-credito': /\b(?:pix|meios? de pagamento|conta de pagamento|credito|financiamento|endividamento|spread|cartao|emprestimo|securitizacao|origacao de credito)\b/iu,
   'trabalho-renda': /\b(?:emprego|desemprego|ocupacao|trabalho informal|renda|salario|salario minimo|folha de pagamento|caged)\b/iu,
-  consumo: /\b(?:consumo|black friday|compras?|varejo|intencao de compra|desconto|poder de compra|confianca do consumidor)\b/iu,
+  consumo: /\b(?:consumo|black friday|compras|varejo|intencao de compra|desconto|poder de compra|confianca do consumidor)\b/iu,
   fiscal: /\b(?:fiscal|orcamento|orcamentari[ao]s?|divida publica|divida bruta|resultado primario|deficit|superavit|teto de gastos|arcabouco|tributari[ao]s?|impostos?|receita federal|contingenciamento)\b/iu,
 };
 
