@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-15",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T14:36:44.920Z",
+  "title": "Banco Central divulga Ata do Copom e Câmara pauta novo relatório da Receita do Orçamento",
+  "summary": "A edição desta terça-feira reúne duas publicações oficiais sobre juros e contas públicas. O Banco Central divulgou a Ata da última reunião do Comitê de Política Monetária, realizada nos dias oito e nove de dezembro, com acesso à íntegra do documento em português e em inglês. Na frente fiscal, a Câmara dos Deputados noticiou o novo relatório da Receita do Orçamento do próximo ciclo, que prevê acréscimo na estimativa total de arrecadação e segue para análise da Comissão Mista de Orçamento. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses repetem os registros anteriores como dados antigos, sem variação cambial que acione gatilho próprio. Esta leitura tem caráter educacional e de acompanhamento, sem constituir recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-14",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7686,
+        "observedOn": "2026-12-14",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.48600344905673193
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-ata-copom-dezembro",
+      "topic": "juros",
+      "headline": "Banco Central divulga a Ata da reunião de dezembro do Copom",
+      "summary": "O Banco Central do Brasil publicou a Ata da reunião do Comitê de Política Monetária realizada nos dias oito e nove de dezembro. A nota oficial disponibiliza o acesso à íntegra do documento em português e também à sua versão em inglês, completando o ciclo de comunicação formal após a decisão do colegiado.",
+      "whyItMatters": "A Ata do Copom é o registro detalhado dos argumentos discutidos pelo comitê ao decidir o patamar da taxa básica de juros. Para quem acompanha aplicações de renda fixa, crédito ou o custo do dinheiro na economia, o texto ajuda a entender como a autoridade monetária avalia o cenário de inflação e atividade, sem transformar a leitura em recomendação de investimento.",
+      "sourceIds": [
+        "src-4041a5579c5f4b89fc9da83c"
+      ]
+    },
+    {
+      "id": "camara-relatorio-receita-orcamento",
+      "topic": "fiscal",
+      "headline": "Novo relatório da Receita do Orçamento prevê acréscimo na arrecadação estimada",
+      "summary": "Notícia da Câmara dos Deputados informa que o novo relatório da Receita do Orçamento para o próximo exercício projeta acréscimo total na estimativa de arrecadação. De acordo com a publicação legislativa, o texto tem análise prevista pela Comissão Mista de Orçamento.",
+      "whyItMatters": "A projeção de receita orçamentária orienta o espaço fiscal disponível para despesas e metas das contas públicas ao longo do ano. Como o relatório ainda passa por apreciação na comissão temática do Congresso, trata-se de uma etapa de tramitação legislativa que merece acompanhamento antes de qualquer conclusão sobre o orçamento definitivo.",
+      "sourceIds": [
+        "src-34e651d6ef3db6c2c504c281"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-4041a5579c5f4b89fc9da83c",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC divulga Ata da 283a reunião do Copom",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21360/nota",
+      "publishedAt": "2026-12-15T11:01:15.000Z",
+      "retrievedAt": "2026-12-15T14:36:44.920Z"
+    },
+    {
+      "id": "src-34e651d6ef3db6c2c504c281",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Novo relatório da Receita do Orçamento de 2027 prevê acréscimo total de R$ 52,2 bilhões",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1329027-novo-relatorio-da-receita-do-orcamento-de-2027-preve-acrescimo-total-de-r-522-bilhoes",
+      "publishedAt": "2026-12-14T13:35:00.000Z",
+      "retrievedAt": "2026-12-15T14:36:44.920Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central do Brasil divulgou nesta manhã a Ata da reunião do Comitê de Política Monetária realizada nos dias oito e nove de dezembro, com links oficiais para a íntegra em português e para a versão em inglês. Na pauta legislativa, a Câmara dos Deputados publicou notícia sobre o novo relatório da Receita do Orçamento do próximo exercício, que projeta acréscimo total na estimativa de arrecadação e aguarda análise na Comissão Mista de Orçamento. No painel factual da edição, o CDI e o dólar registram observações atualizadas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses permanecem com os valores mais recentes disponíveis marcados como antigos.",
+    "whyItMatters": "Os dois registros oficiais conectam política monetária e planejamento fiscal, que caminham juntos na formação de expectativas do investidor. A Ata detalha o raciocínio do Copom por trás da taxa básica que serve de referência para a renda fixa e para o crédito. Já o relatório da receita orçamentária mostra como o Congresso revisa as premissas de arrecadação antes da votação final das contas públicas, lembrando que a discussão em comissão ainda é etapa preparatória. O conteúdo tem caráter exclusivamente educacional e não sugere compra, venda ou alocação de ativos.",
+    "whatToWatch": [
+      "Leia a íntegra da Ata do Copom publicada pelo Banco Central para comparar os argumentos do colegiado com o comunicado divulgado após a reunião de dezembro.",
+      "Acompanhe a análise do novo relatório da Receita na Comissão Mista de Orçamento e verifique eventuais ajustes até a aprovação final da peça orçamentária.",
+      "Observe no painel factual os valores atualizados do CDI e do dólar e compare o efeito da taxa básica vigente em simulações educacionais de renda fixa."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
