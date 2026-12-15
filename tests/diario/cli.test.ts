@@ -35,15 +35,15 @@ function writeJson(path: string, value: unknown): void {
 }
 
 function runScript(name: 'curate' | 'validate', root: string, publish = false, date = DATE): string {
-  const script = join(process.cwd(), 'node_modules/.bin/tsx');
-  const args = [join(process.cwd(), `scripts/diario/${name}.ts`), date, '--root', root];
+  const tsxCli = join(process.cwd(), 'node_modules/tsx/dist/cli.mjs');
+  const args = [tsxCli, join(process.cwd(), `scripts/diario/${name}.ts`), date, '--root', root];
   if (publish) args.push('--publish');
-  return execFileSync(script, args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  return execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
 function runScriptWithArgs(name: 'simulate' | 'validate', root: string, args: string[]): string {
-  const script = join(process.cwd(), 'node_modules/.bin/tsx');
-  return execFileSync(script, [join(process.cwd(), `scripts/diario/${name}.ts`), ...args], {
+  const tsxCli = join(process.cwd(), 'node_modules/tsx/dist/cli.mjs');
+  return execFileSync(process.execPath, [tsxCli, join(process.cwd(), `scripts/diario/${name}.ts`), ...args], {
     cwd: root,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -58,21 +58,24 @@ describe('Diário CLIs', () => {
     execFileSync('git', ['remote', 'set-url', 'origin', DIARIO_AUTOMATION_CONTRACT.remote], { cwd: root });
     // O clone herda a branch do checkout de origem e o preflight exige `main`.
     execFileSync('git', ['checkout', '--quiet', '-B', 'main'], { cwd: root });
-    const script = join(process.cwd(), 'node_modules/.bin/tsx');
+    const tsxCli = join(process.cwd(), 'node_modules/tsx/dist/cli.mjs');
     const preflight = join(process.cwd(), 'scripts/diario/preflight.ts');
 
-    const output = execFileSync(script, [preflight, '--root', root], {
+    const output = execFileSync(process.execPath, [tsxCli, preflight, '--root', root], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 
     expect(output).toContain(`Preflight do Diário aprovado: ${root}`);
-    expect(() => execFileSync(script, [preflight], {
+    const expectedError = existsSync(DIARIO_AUTOMATION_CONTRACT.root)
+      ? /Pasta de trabalho incorreta/u
+      : /Caminho inexistente ou inacessível/u;
+    expect(() => execFileSync(process.execPath, [tsxCli, preflight], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
-    })).toThrow(/Pasta de trabalho incorreta/u);
+    })).toThrow(expectedError);
   }, 15_000);
 
   it('writes deterministic selection without publishing an edition', () => {

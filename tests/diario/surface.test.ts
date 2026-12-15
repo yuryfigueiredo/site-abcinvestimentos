@@ -31,7 +31,7 @@ function buildFixture(): string {
 }
 
 function verify(root: string, args: string[] = []): ReturnType<typeof spawnSync> {
-  return spawnSync(join(ROOT, 'node_modules/.bin/tsx'), [join(ROOT, 'scripts/diario/verify-build.ts'), ...args], {
+  return spawnSync(process.execPath, [join(ROOT, 'node_modules/tsx/dist/cli.mjs'), join(ROOT, 'scripts/diario/verify-build.ts'), ...args], {
     cwd: root,
     encoding: 'utf8',
     timeout: 10_000,
