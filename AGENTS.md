@@ -30,6 +30,7 @@ Fora destas rotas, por decisão de 2026-11-16: `matt-wayfinder`, `matt-chief-of-
 ## Diário e schema
 
 - Automação do Diário: seguir `docs/diario/automation-prompt.md`, versão `diario-2026-12-14-preflight-v6`.
+- Publicação manual no PC Windows: seguir `docs/diario/manual-publish.md` (mesmo contrato editorial/técnico, sem `diario:preflight`, com `core.autocrlf false` e publicação direta após todos os portões verdes).
 - Edições usam `schemaVersion: 2`; `briefing` é obrigatório em material e proibido em morno.
 - O cofre em `src/data/diario/curadoria/` é imutável pela automação.
 - Rascunho material inválido interrompe a execução; nunca rebaixar, editar `decision.status` ou publicar incompleto.
