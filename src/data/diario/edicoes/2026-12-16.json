@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-16",
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T04:23:47.135Z",
+  "title": "Banco Central atualiza regras sobre escrituração e negociação de duplicatas escriturais",
+  "summary": "A edição desta quarta-feira destaca resolução publicada pelo Banco Central que altera a norma anterior sobre a atividade de escrituração de duplicata escritural, o sistema eletrônico gerido por entidade autorizada e as regras de registro, depósito centralizado e negociação desses títulos de crédito escriturais. No painel factual, o dólar traz observação atualizada do Banco Central, enquanto a taxa Selic, o CDI e a inflação acumulada em doze meses repetem os registros anteriores como dados antigos, sem variação cambial suficiente para acionar gatilho próprio. Esta leitura tem caráter educacional e de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-14",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7868,
+        "observedOn": "2026-12-15",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.31550116146032336
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-2"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-resolucao-duplicata-escritural",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central altera norma sobre escrituração e registro de duplicata escritural",
+      "summary": "O Banco Central do Brasil editou resolução que altera o normativo anterior dedicado à atividade de escrituração de duplicata escritural. A atualização abrange o sistema eletrônico de escrituração gerido por entidade autorizada e as disposições sobre registro, depósito centralizado e negociação desses títulos de crédito escriturais.",
+      "whyItMatters": "A duplicata escritural é um instrumento de crédito usado no financiamento de operações comerciais, e a clareza sobre seu registro e depósito centralizado reduz o risco de duplicidade ou falha operacional na negociação dos recebíveis. Para quem acompanha o mercado de crédito privado e meios de pagamento, ajustes regulatórios desse tipo ajudam a entender a infraestrutura que sustenta a segurança das operações, sem representar recomendação de investimento.",
+      "sourceIds": [
+        "src-9c8eb4dc03eb4858c1d1a784"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-9c8eb4dc03eb4858c1d1a784",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução BCB N° 622 de 15/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=622&tipo=Resolu%C3%A7%C3%A3o+BCB",
+      "publishedAt": "2026-12-15T21:01:16.000Z",
+      "retrievedAt": "2026-12-16T04:23:47.135Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central do Brasil publicou nova resolução que altera a norma responsável por disciplinar a atividade de escrituração de duplicata escritural. O ato normativo trata do sistema eletrônico de escrituração gerido por entidade autorizada a exercer essa função, além de ajustar regras ligadas ao registro, ao depósito centralizado e à negociação desses títulos de crédito escriturais. No painel factual desta edição, apenas o dólar apresenta observação nova do Banco Central, enquanto a taxa Selic, o CDI e a inflação acumulada em doze meses permanecem com os valores anteriores marcados como antigos.",
+    "whyItMatters": "Regras claras de escrituração, registro e depósito centralizado são a base operacional para que títulos de crédito comerciais circulem com rastreabilidade entre empresas, registradoras e instituições financeiras. Embora a resolução seja técnica e não altere diretamente a rentabilidade de aplicações financeiras, ela reforça o arcabouço prudencial e de infraestrutura do mercado de crédito. O conteúdo tem caráter exclusivamente educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Consulte a íntegra da resolução no portal do Banco Central para identificar quais pontos da norma anterior sobre duplicatas escriturais foram ajustados.",
+      "Observe como a infraestrutura de registro e depósito centralizado sustenta a segurança operacional de títulos de crédito e recebíveis no mercado financeiro."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
