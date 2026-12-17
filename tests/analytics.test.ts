@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isAnalyticsExcluded, trackEvent } from '../src/lib/analytics';
+import { extractCalculatorSlug, isAnalyticsExcluded, trackEvent } from '../src/lib/analytics';
 
 interface FakeWindow {
   __ABC_ANALYTICS_EXCLUDED__?: boolean;
@@ -103,5 +103,23 @@ describe('analytics helper', () => {
     vi.stubGlobal('document', { cookie: '' });
 
     expect(() => trackEvent('calculator_used', { tool: 'quanto-rende' })).not.toThrow();
+  });
+});
+
+describe('extractCalculatorSlug', () => {
+  it('extracts a single-segment calculator slug', () => {
+    expect(extractCalculatorSlug('/calculadoras/renda-fixa')).toBe('renda-fixa');
+  });
+
+  it('returns null for the bare /calculadoras/ index', () => {
+    expect(extractCalculatorSlug('/calculadoras/')).toBeNull();
+  });
+
+  it('returns null outside the calculators section', () => {
+    expect(extractCalculatorSlug('/planilha-abc')).toBeNull();
+  });
+
+  it('returns null for nested segments', () => {
+    expect(extractCalculatorSlug('/calculadoras/renda-fixa/extra')).toBeNull();
   });
 });

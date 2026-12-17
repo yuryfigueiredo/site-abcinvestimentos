@@ -245,7 +245,7 @@ const siteJsonLd = {
 
     <!-- Scripts globais de acessibilidade e fallbacks do Modern Web Guidance -->
     <script>
-      import { trackEvent } from '../lib/analytics';
+      import { extractCalculatorSlug, trackEvent } from '../lib/analytics';
 
       // 1. State-Aware Sticky Header Fallback (state-aware-sticky-headers guide)
       function getScrollParent(node: Element | null): Element | null {
@@ -387,6 +387,20 @@ const siteJsonLd = {
           trackEvent('affiliate_book_clicked', { location: window.location.pathname, label });
         }
       });
+
+      // 5. Uso real das calculadoras: primeiro input/change no conteúdo principal (uma vez por visita)
+      const calcSlug = extractCalculatorSlug(window.location.pathname);
+      const mainEl = document.getElementById('main-content');
+      if (calcSlug && mainEl) {
+        let calcTracked = false;
+        const markCalculatorUsed = () => {
+          if (calcTracked) return;
+          calcTracked = true;
+          trackEvent('calculator_used', { calculator_slug: calcSlug });
+        };
+        mainEl.addEventListener('input', markCalculatorUsed, { once: true });
+        mainEl.addEventListener('change', markCalculatorUsed, { once: true });
+      }
     </script>
 
     {adsenseEnabled && (

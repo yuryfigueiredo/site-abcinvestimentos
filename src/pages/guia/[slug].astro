@@ -18,6 +18,13 @@ interface Props {
 
 const { guide } = Astro.props;
 
+const levelBookId: Record<GuideArticle['level'], string> = {
+  A: 'homem-mais-rico-babilonia',
+  B: 'investidor-bom-senso',
+  C: 'rei-dos-dividendos',
+};
+const complementaryBook = SITE_CONFIG.books.find((b) => b.id === levelBookId[guide.level]);
+
 const publishedAt = guide.datePublished ?? SITE_PUBLISHED_AT;
 const modifiedAt = guide.dateModified ?? publishedAt;
 const publishedLabel = new Date(`${publishedAt}T12:00:00`).toLocaleDateString('pt-BR', {
@@ -161,6 +168,24 @@ const guideJsonLd = {
         </div>
         <a href="/planilha-abc" class="btn btn-secondary">Conhecer a Planilha Oficial →</a>
       </aside>
+
+      {complementaryBook && (
+        <aside class="abc-card post-sheet-box">
+          <div>
+            <span class="badge-pill">Leitura Complementar</span>
+            <h3>{complementaryBook.title} <span class="book-author">por {complementaryBook.author}</span></h3>
+            <p>{complementaryBook.whyRead}</p>
+          </div>
+          <a
+            href={complementaryBook.amazonUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="btn btn-secondary"
+          >
+            Ver na Amazon →
+          </a>
+        </aside>
+      )}
 
       <!-- Related articles from the same level (E-E-A-T internal linking) -->
       {relatedArticles.length > 0 && (

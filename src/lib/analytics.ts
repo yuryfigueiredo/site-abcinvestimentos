@@ -32,6 +32,12 @@ export function isAnalyticsExcluded(): boolean {
   return false;
 }
 
+export function extractCalculatorSlug(pathname: string): string | null {
+  if (!pathname.startsWith('/calculadoras/')) return null;
+  const slug = pathname.replace(/^\/calculadoras\/|\/$/g, '');
+  return slug && !slug.includes('/') ? slug : null;
+}
+
 export function trackEvent(eventName: AnalyticsEventName, props: AnalyticsProps = {}): void {
   if (isAnalyticsExcluded()) return;
   const win = window as unknown as {

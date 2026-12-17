@@ -126,7 +126,7 @@ const tabs = [
           </div>
 
           <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
-            Pagamento único (sem mensalidade) • Acesso vitalício às atualizações • {mainProduct.guaranteeDays} dias de garantia incondicional.
+            Pagamento único {mainProduct.price} (PIX ou Cartão via Kiwify) • Zero mensalidade • Garantia incondicional de {mainProduct.guaranteeDays} dias • Roda no Excel, Google Sheets (grátis) e LibreOffice.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ const tabs = [
             ))}
             <li style="display: flex; align-items: flex-start; gap: 0.55rem; color: var(--text-secondary);">
               <span style="color: var(--brand-blue); font-weight: 600;">✓</span>
-              <span><strong>Bônus Incluso:</strong> Arquivo preenchido com exemplo realista de família brasileira para você entender cada aba em 2 minutos.</span>
+              <span><strong>Você baixa 2 arquivos separados:</strong> Arquivo 1 — Template Oficial 100% limpo e pronto para usar (sem ter que apagar dados fictícios linha por linha). Arquivo 2 (Bônus) — Exemplo preenchido de uma família brasileira para consultar como referência.</span>
             </li>
           </ul>
 
@@ -275,6 +275,25 @@ const tabs = [
         />
       </div>
 
+      <!-- Para quem é / Para quem NÃO é -->
+      <div style="margin-top: 4rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Para quem é (e para quem não é)</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <div class="calc-panel">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-primary);">✓ Para quem é</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
+              Quem quer organizar os gastos pelo método 50/30/20 em 5 minutos por semana, montar a Reserva de Emergência e acompanhar a projeção real (com inflação) até o 1º Milhão.
+            </p>
+          </div>
+          <div class="calc-panel">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-primary);">✕ Para quem NÃO é</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
+              Quem busca integração automática com Open Finance dos bancos ou uma ferramenta para operações de day trade.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- Perguntas Frequentes -->
       <div style="margin-top: 4rem;">
         <h2 style="font-size: 1.5rem; margin-bottom: 1.25rem;">Perguntas Frequentes (FAQ)</h2>
@@ -307,7 +326,7 @@ const tabs = [
           Comece a organizar seu patrimônio ainda hoje
         </h2>
         <p style="font-size: 0.95rem; color: var(--text-secondary); max-width: 55ch; margin: 0 auto 1.5rem;">
-          Download imediato da Planilha Oficial ABC (.xlsx) com as 8 abas completas, compatível com Excel e Google Sheets.
+          Download imediato dos 2 arquivos (.xlsx): Template Oficial 100% limpo, pronto para usar, + Exemplo Preenchido bônus para consulta. Compatível com Excel e Google Sheets.
         </p>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
           <a
@@ -319,7 +338,7 @@ const tabs = [
           </a>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">
-          Pagamento seguro via Pix ou Cartão processado pela Kiwify • {mainProduct.guaranteeDays} dias de garantia incondicional
+          Pagamento único {mainProduct.price} (PIX ou Cartão via Kiwify) • Zero mensalidade • Garantia incondicional de {mainProduct.guaranteeDays} dias • Roda no Excel, Google Sheets (grátis) e LibreOffice.
         </p>
       </div>
     </div>
