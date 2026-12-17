@@ -18,12 +18,12 @@ const ERROR_TOKENS = ['#REF!', '#NAME?', '#VALUE!', '#DIV/0!', '#N/A', '#NUM!'];
 describe('Planilha ABC (.xlsx) — Auditoria Automatizada de Qualidade', () => {
   it('valida todas as 8 abas, fórmulas, resultados e ausência de erros no Template e no Exemplo', async () => {
     const files = [
-      path.resolve('produtos/Planilha-ABC-Oficial.xlsx'),
-      path.resolve('produtos/planilha-abc/Planilha-ABC-Controle-Financeiro-e-1-Milhao.xlsx'),
-      path.resolve('produtos/planilha-abc/Planilha-ABC-Exemplo-Preenchido.xlsx'),
+      { path: path.resolve('produtos/Planilha-ABC-Oficial.xlsx'), isDemo: false },
+      { path: path.resolve('produtos/planilha-abc/Planilha-ABC-Controle-Financeiro-e-1-Milhao.xlsx'), isDemo: false },
+      { path: path.resolve('produtos/planilha-abc/Planilha-ABC-Exemplo-Preenchido.xlsx'), isDemo: true },
     ];
 
-    for (const filePath of files) {
+    for (const { path: filePath, isDemo } of files) {
       const wb = new ExcelJS.Workbook();
       await wb.xlsx.readFile(filePath);
 
@@ -52,7 +52,6 @@ describe('Planilha ABC (.xlsx) — Auditoria Automatizada de Qualidade', () => {
       const wsMes = wb.getWorksheet('Painel do Mês')!;
       const recMesCell = wsMes.getCell('D4').value as ExcelJS.CellFormulaValue;
       expect(recMesCell.formula).toContain('SUMIFS');
-      expect(Number(recMesCell.result)).toBeGreaterThan(8000);
 
       // Verifica Reserva de Emergência (fórmula B5*B6 com B5 linkado à Configuração)
       const wsRes = wb.getWorksheet('Reserva de Emergência')!;
@@ -60,7 +59,6 @@ describe('Planilha ABC (.xlsx) — Auditoria Automatizada de Qualidade', () => {
       expect(custoB5.formula).toBe('Configuração!B6*Configuração!B7');
       const metaReservaCell = wsRes.getCell('B7').value as ExcelJS.CellFormulaValue;
       expect(metaReservaCell.formula).toBe('B5*B6');
-      expect(metaReservaCell.result).toBe(25500);
 
       // Verifica Validação de Dados nos Lançamentos (1.000 linhas)
       const wsLanc = wb.getWorksheet('Lançamentos')!;
@@ -78,12 +76,30 @@ describe('Planilha ABC (.xlsx) — Auditoria Automatizada de Qualidade', () => {
       const wsAno = wb.getWorksheet('Ano (12 Meses)')!;
       expect(wsAno.getRow(3).hidden).toBe(true);
 
-      // Verifica Rumo ao 1º Milhão (30 anos de projeção e conquista do 1º Milhão)
+      const wsMetas = wb.getWorksheet('Metas Financeiras')!;
       const wsMilhao = wb.getWorksheet('Rumo ao 1º Milhão')!;
-      const ano30Nominal = wsMilhao.getCell('D35').value as ExcelJS.CellFormulaValue;
-      const ano30Status = wsMilhao.getCell('H35').value as ExcelJS.CellFormulaValue;
-      expect(Number(ano30Nominal.result)).toBeGreaterThan(1000000);
-      expect(ano30Status.result).toBe('1º MILHÃO ALCANÇADO!');
+
+      if (isDemo) {
+        expect(Number(recMesCell.result)).toBeGreaterThan(8000);
+        expect(metaReservaCell.result).toBe(25500);
+        const ano30Nominal = wsMilhao.getCell('D35').value as ExcelJS.CellFormulaValue;
+        const ano30Status = wsMilhao.getCell('H35').value as ExcelJS.CellFormulaValue;
+        expect(Number(ano30Nominal.result)).toBeGreaterThan(1000000);
+        expect(ano30Status.result).toBe('1º MILHÃO ALCANÇADO!');
+      } else {
+        // Template oficial deve vir 100% limpo de lançamentos, metas e valores pessoais fictícios
+        expect(wsConfig.getCell('B6').value).toBe(0);
+        expect(wsConfig.getCell('B16').value).toBe(0);
+        for (const col of ['A', 'C', 'D', 'E', 'G']) {
+          expect(wsLanc.getCell(`${col}5`).value).toBeNull();
+        }
+        for (const col of ['A', 'B', 'C', 'D', 'E']) {
+          expect(wsMetas.getCell(`${col}5`).value).toBeNull();
+        }
+        expect(recMesCell.result ?? 0).toBe(0);
+        expect(wsRes.getCell('B8').value).toBe(0);
+        expect(wsRes.getCell('B11').value).toBe(0);
+      }
     }
   // Três .xlsx reais, célula por célula: medido em 5,7s, e o limite padrão de 5s
   // fazia a suíte inteira cair em máquina ocupada.

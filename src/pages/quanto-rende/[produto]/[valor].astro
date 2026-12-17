@@ -3,9 +3,11 @@ import { type GetStaticPathsResult, type GetStaticPathsResultKey } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import JsonLdBreadcrumb from '../../../components/JsonLdBreadcrumb.astro';
 import Byline from '../../../components/Byline.astro';
+import LeadCaptureBox from '../../../components/LeadCaptureBox.astro';
 import { PRODUCTS, AMOUNTS, calculateReturns, type QuantoRendeProduct, type QuantoRendeAmount } from '../../../data/quanto-rende';
 import { getIndicators, poupancaReferenceText } from '../../../lib/indicators';
 import { formatBRL, formatPct, formatDateBr } from '../../../lib/finance';
+import { SITE_CONFIG } from '../../../config/site';
 
 export async function getStaticPaths(): Promise<GetStaticPathsResult> {
   const paths: GetStaticPathsResultKey[] = [];
@@ -289,6 +291,34 @@ const faqSchema = {
               </dd>
             </div>
           </dl>
+        </section>
+
+        <!-- Monetização contextual: Planilha ABC + alerta de Selic -->
+        <section class="abc-grid md:abc-grid-cols-2 abc-gap-4 abc-mb-8">
+          <div class="abc-bg-white abc-border abc-rounded-lg abc-p-6" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+            <div>
+              <span class="badge-pill" style="margin-bottom: 0.75rem;">Organize seus aportes</span>
+              <h2 class="abc-text-xl abc-font-bold abc-text-gray-900 abc-mb-2" style="margin-top: 0;">
+                Quer acompanhar {amount.displayText} até o 1º Milhão?
+              </h2>
+              <p class="abc-text-sm abc-text-gray-700" style="margin: 0;">
+                Planilha ABC 50/30/20 + Reserva de Emergência + Projeção de 30 anos em Excel e Google Sheets (zero macros).
+              </p>
+            </div>
+            <div>
+              <a href="/planilha-abc" class="btn btn-primary" style="font-size: 0.9rem; padding: 0.65rem 1.25rem;">
+                Conhecer Planilha por R$ {SITE_CONFIG.product.priceLaunch.toFixed(2).replace('.', ',')} →
+              </a>
+            </div>
+          </div>
+          <LeadCaptureBox
+            source={`quanto_rende_${product.slug}`}
+            badge="Alerta Gratuito + Checklist"
+            title="Receba aviso quando a Selic mudar"
+            description="Envie seu e-mail ou WhatsApp para receber o resumo de impacto na Renda Fixa e o checklist de segurança (FGC)."
+            buttonLabel="Quero receber grátis →"
+            contextNote={`Quanto rende ${amount.displayText} em ${product.name}`}
+          />
         </section>
 
         <!-- CTA -->

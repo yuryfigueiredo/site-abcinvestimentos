@@ -245,6 +245,8 @@ const siteJsonLd = {
 
     <!-- Scripts globais de acessibilidade e fallbacks do Modern Web Guidance -->
     <script>
+      import { trackEvent } from '../lib/analytics';
+
       // 1. State-Aware Sticky Header Fallback (state-aware-sticky-headers guide)
       function getScrollParent(node: Element | null): Element | null {
         if (node == null || node === document.body || node === document.documentElement) {
@@ -366,6 +368,25 @@ const siteJsonLd = {
         return { init };
       })();
       UserInvalidFallback.init();
+
+      // 4. Delegação global de cliques de monetização (checkout Kiwify / CTA planilha / Amazon)
+      document.addEventListener('click', (event) => {
+        const anchor = (event.target as Element | null)?.closest('a');
+        const href = anchor?.getAttribute('href') ?? '';
+        if (!href) return;
+        if (href.includes('pay.kiwify.com.br')) {
+          trackEvent('checkout_kiwify_clicked', {
+            location: window.location.pathname,
+            product_id: 'planilha-abc',
+            price: 29.9,
+          });
+        } else if (href.startsWith('/planilha-abc')) {
+          trackEvent('cta_planilha_clicked', { location: window.location.pathname });
+        } else if (href.includes('amazon.com.br')) {
+          const label = (anchor?.textContent || '').trim().slice(0, 60) || 'livro';
+          trackEvent('affiliate_book_clicked', { location: window.location.pathname, label });
+        }
+      });
     </script>
 
     {adsenseEnabled && (

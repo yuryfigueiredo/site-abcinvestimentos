@@ -4,6 +4,7 @@ import ArchiveList from '../../components/diario/ArchiveList.astro';
 import DiarioByline from '../../components/diario/DiarioByline.astro';
 import EditionBody from '../../components/diario/EditionBody.astro';
 import IndicatorGrid from '../../components/diario/IndicatorGrid.astro';
+import LeadCaptureBox from '../../components/LeadCaptureBox.astro';
 import { getIndicators } from '../../lib/indicators';
 import { absUrl, breadcrumbSchema } from '../../lib/seo';
 import { latestEdition, materialEditions, readEditions } from '../../lib/diario/store';
@@ -114,6 +115,26 @@ const collectionJsonLd = {
           <div class="diario-aside__rule">
             <span class="diario-aside__rule-mark" aria-hidden="true"></span>
             <p><strong>Página datada só com substância.</strong> Dias sem novidade relevante continuam aqui, sem multiplicar URLs finas.</p>
+          </div>
+          <LeadCaptureBox
+            source="diario_investidor"
+            badge="Resumo do Mercado"
+            title="Receba o Diário quando houver novidade"
+            description="Avisamos apenas em edições materiais (sem spam e sem ruído de dias mornos)."
+            buttonLabel="Assinar grátis →"
+            contextNote="Assinatura Diário do Investidor"
+          />
+          <div style="border: 1px solid var(--border-card, rgba(127,127,127,0.3)); border-radius: 14px; padding: 1.25rem 1.35rem; background: var(--bg-card, rgba(127,127,127,0.06));">
+            <p style="margin: 0 0 0.35rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--brand-blue, #2563eb);">Ferramenta parceira</p>
+            <p style="margin: 0 0 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary, inherit);">
+              Planilha ABC 50/30/20 — R$ {SITE_CONFIG.product.priceLaunch.toFixed(2).replace('.', ',')}
+            </p>
+            <a
+              href="/planilha-abc"
+              style="display: inline-block; padding: 0.5rem 1rem; border-radius: 10px; background: var(--brand-blue, #2563eb); color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none;"
+            >
+              Conhecer a Planilha →
+            </a>
           </div>
         </aside>
       </div>

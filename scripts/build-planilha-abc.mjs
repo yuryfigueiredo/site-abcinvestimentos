@@ -94,6 +94,10 @@ async function createPlanilhaABC({ isDemo = false }) {
   wb.modified = new Date('2026-10-25T12:00:00Z');
   wb.calcProperties.fullCalcOnLoad = true;
 
+  const defaultIncome = isDemo ? 8500 : 0;
+  const defaultInitialPatrimony = isDemo ? 25000 : 0;
+  const defaultMonthlyAporte = defaultIncome * 0.2;
+
   // =========================================================================
   // ABA 1: Comece Aqui
   // =========================================================================
@@ -186,7 +190,7 @@ async function createPlanilhaABC({ isDemo = false }) {
 
   const configRows = [
     ['Ano Base do Orçamento', 2026, 'Ano de referência dos lançamentos', 'Salário / Pró-labore', 'Receita'],
-    ['Renda Líquida Mensal Alvo (R$)', 8500, 'Sua renda líquida mensal média esperada', 'Renda Extra / Freelance', 'Receita'],
+    ['Renda Líquida Mensal Alvo (R$)', defaultIncome, 'Sua renda líquida mensal média esperada', 'Renda Extra / Freelance', 'Receita'],
     ['Meta % — Custos Essenciais (50%)', 0.50, 'Moradia, mercado, saúde, transporte, contas básicas', 'Dividendos / Rendimentos', 'Receita'],
     ['Meta % — Estilo de Vida / Desejos (30%)', 0.30, 'Lazer, restaurantes, streaming, compras pessoais', 'Moradia (Aluguel/Condomínio)', 'Essencial (50%)'],
     ['Meta % — Aportes & Liberdade (20%)', 0.20, 'Investimentos mensais + Reserva de Emergência', 'Supermercado & Feira', 'Essencial (50%)'],
@@ -196,8 +200,8 @@ async function createPlanilhaABC({ isDemo = false }) {
     ['Taxa Real Anual Acima da Inflação (% a.a.)', { formula: '((1+B11)/(1+B12))-1', result: (1.12 / 1.045) - 1 }, 'Fórmula exata de Fisher: (1+Nominal)/(1+IPCA) - 1', 'Educação & Cursos', 'Essencial (50%)'],
     ['Regra de Retirada Segura Anual (SWR %)', 0.06, 'Percentual anual para cálculo de Renda Passiva Mensal', 'Restaurantes & Delivery', 'Estilo de Vida (30%)'],
     ['Meses de Segurança — Reserva de Emergência', 6, 'Recomendado: 3 (Servidor), 6 (CLT) ou 12 (Autônomo/PJ)', 'Lazer, Viagens & Passeios', 'Estilo de Vida (30%)'],
-    ['Patrimônio Inicial Já Investido (R$)', 25000, 'Quanto você já possui acumulado hoje para o 1º Milhão', 'Assinaturas & Streaming', 'Estilo de Vida (30%)'],
-    ['Aporte Mensal Planejado Rumo ao Milhão (R$)', { formula: 'B6*B9', result: 1700 }, 'Calculado automaticamente (Renda Alvo × % Aportes)', 'Compras Pessoais & Vestuário', 'Estilo de Vida (30%)'],
+    ['Patrimônio Inicial Já Investido (R$)', defaultInitialPatrimony, 'Quanto você já possui acumulado hoje para o 1º Milhão', 'Assinaturas & Streaming', 'Estilo de Vida (30%)'],
+    ['Aporte Mensal Planejado Rumo ao Milhão (R$)', { formula: 'B6*B9', result: defaultMonthlyAporte }, 'Calculado automaticamente (Renda Alvo × % Aportes)', 'Compras Pessoais & Vestuário', 'Estilo de Vida (30%)'],
     ['Meta do 1º Milhão (R$)', 1000000, 'Valor-alvo da aba Rumo ao 1º Milhão', 'Aporte Tesouro / Renda Fixa', 'Aportes (20%)'],
     ['Status da Configuração', { formula: 'IF(ROUND(B10,4)=1,"OK — 100% FECHADO","AJUSTAR % PARA SOMAR 100%")', result: 'OK — 100% FECHADO' }, 'Confirma se os 3 grupos somam exatamente 100%', 'Aporte Ações / FIIs / ETFs', 'Aportes (20%)'],
   ];
@@ -304,7 +308,7 @@ async function createPlanilhaABC({ isDemo = false }) {
 
   const rowsToPopulate = isDemo
     ? [...starterTransactions, ...demoExtraTransactions]
-    : starterTransactions;
+    : [];
 
   const totalLancRows = 1000;
   for (let i = 0; i < totalLancRows; i++) {
@@ -468,7 +472,8 @@ async function createPlanilhaABC({ isDemo = false }) {
     const rowIdx = 7 + idx;
     const r = wsMes.getRow(rowIdx);
     r.height = 24;
-    const orcado = janRec * g.pctVal;
+    const baseOrcado = Math.max(janRec, defaultIncome);
+    const orcado = baseOrcado * g.pctVal;
     const pctReal = janRec > 0 ? g.realVal / janRec : 0;
     const diff = orcado - g.realVal;
     const diag = g.isAporte
@@ -480,13 +485,13 @@ async function createPlanilhaABC({ isDemo = false }) {
         : 'ACIMA DO LIMITE';
 
     r.getCell(1).value = g.label;
-    r.getCell(2).value = { formula: `MAX($D$4,Configuração!B6)*${g.configPctCell}`, result: Math.max(janRec, 8500) * g.pctVal };
+    r.getCell(2).value = { formula: `MAX($D$4,Configuração!B6)*${g.configPctCell}`, result: orcado };
     r.getCell(3).value = {
       formula: `SUMIFS(Lançamentos!G$5:G$1004,Lançamentos!B$5:B$1004,$B$4,Lançamentos!C$5:C$1004,A${rowIdx})`,
       result: g.realVal,
     };
     r.getCell(4).value = { formula: `IF($D$4>0,C${rowIdx}/$D$4,0)`, result: pctReal };
-    r.getCell(5).value = { formula: `B${rowIdx}-C${rowIdx}`, result: Math.max(janRec, 8500) * g.pctVal - g.realVal };
+    r.getCell(5).value = { formula: `B${rowIdx}-C${rowIdx}`, result: diff };
     r.getCell(6).value = {
       formula: g.isAporte
         ? `IF(C${rowIdx}>=B${rowIdx},"META DE APORTE BATIDA!","Aporte abaixo da meta")`
@@ -506,11 +511,14 @@ async function createPlanilhaABC({ isDemo = false }) {
   const rTotMes = wsMes.getRow(10);
   rTotMes.height = 24;
   rTotMes.getCell(1).value = 'TOTAL ALOCADO NO MÊS';
-  rTotMes.getCell(2).value = { formula: 'SUM(B7:B9)', result: Math.max(janRec, 8500) };
+  rTotMes.getCell(2).value = { formula: 'SUM(B7:B9)', result: Math.max(janRec, defaultIncome) };
   rTotMes.getCell(3).value = { formula: 'SUM(C7:C9)', result: janEss + janEst + janApo };
   rTotMes.getCell(4).value = { formula: 'SUM(D7:D9)', result: janRec > 0 ? (janEss + janEst + janApo) / janRec : 0 };
-  rTotMes.getCell(5).value = { formula: 'SUM(E7:E9)', result: Math.max(janRec, 8500) - (janEss + janEst + janApo) };
-  rTotMes.getCell(6).value = { formula: 'IF(D4>=C10,"SUPERÁVIT NO MÊS","DÉFICIT NO MÊS")', result: 'SUPERÁVIT NO MÊS' };
+  rTotMes.getCell(5).value = { formula: 'SUM(E7:E9)', result: Math.max(janRec, defaultIncome) - (janEss + janEst + janApo) };
+  rTotMes.getCell(6).value = {
+    formula: 'IF(D4>=C10,"SUPERÁVIT NO MÊS","DÉFICIT NO MÊS")',
+    result: janRec >= (janEss + janEst + janApo) ? 'SUPERÁVIT NO MÊS' : 'DÉFICIT NO MÊS',
+  };
   for (let c = 1; c <= 6; c++) {
     markCalculated(rTotMes.getCell(c), c === 4 ? PERCENT_FMT : c >= 2 && c <= 5 ? CURRENCY_FMT : null, c === 1 ? 'left' : c === 6 ? 'center' : 'right', true);
   }
@@ -558,7 +566,7 @@ async function createPlanilhaABC({ isDemo = false }) {
   rAnoHeader.values = ['Grupo / Indicador', ...monthNames, 'Total Ano', 'Média Mensal'];
   styleHeaderRow(rAnoHeader);
 
-  const countActiveMonths = isDemo ? 3 : 1;
+  const countActiveMonths = isDemo ? 3 : 0;
 
   const anoGroups = ['Receita', 'Essencial (50%)', 'Estilo de Vida (30%)', 'Aportes (20%)'];
   anoGroups.forEach((grp, gIdx) => {
@@ -589,7 +597,7 @@ async function createPlanilhaABC({ isDemo = false }) {
     const cAvg = r.getCell(15);
     cAvg.value = {
       formula: `IF(COUNTIF($B$5:$M$5,">0")>0,N${rowIdx}/COUNTIF($B$5:$M$5,">0"),0)`,
-      result: annualTotal / countActiveMonths,
+      result: countActiveMonths > 0 ? annualTotal / countActiveMonths : 0,
     };
     markCalculated(cAvg, CURRENCY_FMT, 'right', false);
   });
@@ -630,7 +638,7 @@ async function createPlanilhaABC({ isDemo = false }) {
   markCalculated(rSaldoAno.getCell(14), CURRENCY_FMT, 'right', true);
   rSaldoAno.getCell(15).value = {
     formula: `IF(COUNTIF($B$5:$M$5,">0")>0,N9/COUNTIF($B$5:$M$5,">0"),0)`,
-    result: totalSaldoAnual / countActiveMonths,
+    result: countActiveMonths > 0 ? totalSaldoAnual / countActiveMonths : 0,
   };
   markCalculated(rSaldoAno.getCell(15), CURRENCY_FMT, 'right', false);
 
@@ -664,24 +672,32 @@ async function createPlanilhaABC({ isDemo = false }) {
   wsRes.getRow(4).values = ['Indicador da Reserva de Emergência', 'Valor / Resultado', 'Orientação Técnica'];
   styleHeaderRow(wsRes.getRow(4));
 
-  const custoEssencialPadrao = 4250;
+  const custoEssencialPadrao = defaultIncome * 0.50;
   const mesesSeguranca = 6;
   const metaReserva = custoEssencialPadrao * mesesSeguranca;
-  const saldoReservaAtual = isDemo ? 18500 : 12000;
+  const saldoReservaAtual = isDemo ? 18500 : 0;
   const faltaReserva = Math.max(0, metaReserva - saldoReservaAtual);
-  const aporteReserva = 1000;
-  const mesesFaltantes = Math.ceil(faltaReserva / aporteReserva);
+  const aporteReserva = isDemo ? 1000 : 0;
 
   const resRows = [
     ['Seu Custo Mensal Essencial Médio (R$)', { formula: 'Configuração!B6*Configuração!B7', result: custoEssencialPadrao }, 'Calculado automaticamente (Renda Alvo × % Essenciais da Configuração)', true, CURRENCY_FMT],
     ['Meses de Segurança Recomendados', { formula: 'Configuração!B15', result: mesesSeguranca }, 'Puxado da aba Configuração (3 = Servidor, 6 = CLT, 12 = Autônomo/PJ)', true, INT_FMT],
     ['META TOTAL DA SUA RESERVA (R$)', { formula: 'B5*B6', result: metaReserva }, 'Valor total que traz paz de espírito para sua família', true, CURRENCY_FMT],
     ['Saldo Atual Já Guardado na Reserva (R$)', saldoReservaAtual, 'Some apenas aplicações de Liquidez Diária (Tesouro Selic / CDB 100% CDI)', false, CURRENCY_FMT],
-    ['Percentual Concluído da Reserva (%)', { formula: 'IF(B7>0,MIN(1,B8/B7),0)', result: saldoReservaAtual / metaReserva }, 'Progresso rumo a 100% da sua Reserva de Emergência', true, PERCENT_FMT],
+    ['Percentual Concluído da Reserva (%)', { formula: 'IF(B7>0,MIN(1,B8/B7),0)', result: metaReserva > 0 ? Math.min(1, saldoReservaAtual / metaReserva) : 0 }, 'Progresso rumo a 100% da sua Reserva de Emergência', true, PERCENT_FMT],
     ['Valor que Ainda Falta Acumular (R$)', { formula: 'MAX(0,B7-B8)', result: faltaReserva }, 'Diferença entre a Meta Total e o Saldo Atual', true, CURRENCY_FMT],
     ['Aporte Mensal Dedicado à Reserva (R$)', aporteReserva, 'Quanto você vai destinar por mês até completar a Reserva', false, CURRENCY_FMT],
-    ['Meses Estimados para Concluir 100%', { formula: 'IF(B10<=0,0,IF(B11>0,B10/B11,0))', result: faltaReserva / aporteReserva }, 'Tempo aproximado (sem contar os juros compostos do Tesouro Selic a seu favor)', true, '0.0'],
-    ['Status da Reserva de Segurança', { formula: 'IF(B8>=B7,"RESERVA 100% COMPLETA!","EM CONSTRUÇÃO — PRIORIDADE Nº 1")', result: 'EM CONSTRUÇÃO — PRIORIDADE Nº 1' }, 'Complete a Reserva antes de investir em renda variável', true, null],
+    ['Meses Estimados para Concluir 100%', { formula: 'IF(B10<=0,0,IF(B11>0,B10/B11,0))', result: faltaReserva <= 0 ? 0 : aporteReserva > 0 ? faltaReserva / aporteReserva : 0 }, 'Tempo aproximado (sem contar os juros compostos do Tesouro Selic a seu favor)', true, '0.0'],
+    [
+      'Status da Reserva de Segurança',
+      {
+        formula: 'IF(B7<=0,"PREENCHA SUA RENDA NA ABA CONFIGURAÇÃO",IF(B8>=B7,"RESERVA 100% COMPLETA!","EM CONSTRUÇÃO — PRIORIDADE Nº 1"))',
+        result: metaReserva <= 0 ? 'PREENCHA SUA RENDA NA ABA CONFIGURAÇÃO' : saldoReservaAtual >= metaReserva ? 'RESERVA 100% COMPLETA!' : 'EM CONSTRUÇÃO — PRIORIDADE Nº 1',
+      },
+      'Complete a Reserva antes de investir em renda variável',
+      true,
+      null,
+    ],
   ];
 
   resRows.forEach((item, idx) => {
@@ -746,11 +762,13 @@ async function createPlanilhaABC({ isDemo = false }) {
     ['Pós-Graduação / Certificação', 'Média', 9000, 1500, 12],
   ];
 
+  const goalsToPopulate = isDemo ? sampleGoals : [];
+
   for (let i = 0; i < 10; i++) {
     const rowIdx = 5 + i;
     const r = wsMetas.getRow(rowIdx);
     r.height = 22;
-    const g = sampleGoals[i];
+    const g = goalsToPopulate[i];
 
     if (g) {
       const falta = Math.max(0, g[2] - g[3]);
@@ -766,11 +784,11 @@ async function createPlanilhaABC({ isDemo = false }) {
       r.getCell(7).value = { formula: `IF(C${rowIdx}>0,D${rowIdx}/C${rowIdx},0)`, result: pct };
       r.getCell(8).value = { formula: `IF(E${rowIdx}>0,F${rowIdx}/E${rowIdx},0)`, result: aporteMes };
     } else {
-      r.getCell(1).value = '';
-      r.getCell(2).value = '';
-      r.getCell(3).value = 0;
-      r.getCell(4).value = 0;
-      r.getCell(5).value = 12;
+      r.getCell(1).value = null;
+      r.getCell(2).value = null;
+      r.getCell(3).value = null;
+      r.getCell(4).value = null;
+      r.getCell(5).value = null;
       r.getCell(6).value = { formula: `MAX(0,C${rowIdx}-D${rowIdx})`, result: 0 };
       r.getCell(7).value = { formula: `IF(C${rowIdx}>0,D${rowIdx}/C${rowIdx},0)`, result: 0 };
       r.getCell(8).value = { formula: `IF(E${rowIdx}>0,F${rowIdx}/E${rowIdx},0)`, result: 0 };
@@ -820,9 +838,9 @@ async function createPlanilhaABC({ isDemo = false }) {
   const rPrem = wsMilhao.getRow(4);
   rPrem.height = 22;
   rPrem.getCell(1).value = 'Inicial:';
-  rPrem.getCell(2).value = { formula: 'Configuração!B16', result: 25000 };
+  rPrem.getCell(2).value = { formula: 'Configuração!B16', result: defaultInitialPatrimony };
   rPrem.getCell(3).value = 'Aporte Mensal:';
-  rPrem.getCell(4).value = { formula: 'Configuração!B17', result: 1700 };
+  rPrem.getCell(4).value = { formula: 'Configuração!B17', result: defaultMonthlyAporte };
   rPrem.getCell(5).value = 'Taxa Nominal a.a.:';
   rPrem.getCell(6).value = { formula: 'Configuração!B11', result: 0.12 };
   rPrem.getCell(7).value = 'Taxa Real (pós-IPCA):';
@@ -849,8 +867,8 @@ async function createPlanilhaABC({ isDemo = false }) {
   ];
   styleHeaderRow(wsMilhao.getRow(5));
 
-  const initCapital = 25000;
-  const monthlyContrib = 1700;
+  const initCapital = defaultInitialPatrimony;
+  const monthlyContrib = defaultMonthlyAporte;
   const annualContribution = monthlyContrib * 12;
   const nominalRate = 0.12;
   const realRate = (1 + nominalRate) / (1 + 0.045) - 1;

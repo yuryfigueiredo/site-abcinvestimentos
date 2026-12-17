@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadCaptureBox from '../components/LeadCaptureBox.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const product = SITE_CONFIG.product;
@@ -262,22 +263,16 @@ const tabs = [
         </div>
       </div>
 
-      <!-- Próximo Produto (Lista de Espera / Em Breve) -->
+      <!-- Próximo Produto (Lista VIP com captura real) -->
       <div style="margin-top: 3rem;">
-        <div class="calc-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
-          <div style="max-width: 64ch;">
-            <span class="badge-pill" style="margin-bottom: 0.65rem;">Em Desenvolvimento • Produto #2 da Linha PRO</span>
-            <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text-primary);">{secondaryProduct.name}</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">{secondaryProduct.subtitle}</p>
-          </div>
-          <button
-            type="button"
-            class="btn btn-outline"
-            onclick="document.getElementById('parcerias-dialog')?.showModal()"
-          >
-            Entrar na Lista VIP de Lançamento
-          </button>
-        </div>
+        <LeadCaptureBox
+          source="lista_vip_pro2"
+          badge="Em Desenvolvimento • Produto #2 da Linha PRO"
+          title={secondaryProduct.name}
+          description={`${secondaryProduct.subtitle} Deixe seu WhatsApp ou e-mail para ser avisado no lançamento com condição especial.`}
+          buttonLabel="Entrar na Lista VIP →"
+          contextNote="Lista VIP Planilha PRO #2 (Dividendos, FIIs e DARF IR)"
+        />
       </div>
 
       <!-- Perguntas Frequentes -->

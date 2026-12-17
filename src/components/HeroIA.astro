@@ -341,6 +341,7 @@ const indicators = await getIndicators();---
   initConstellation();
 
   import { processConsultantQuery } from '../lib/ai-assistant';
+  import { trackEvent } from '../lib/analytics';
 
   // Taxas ambientais do hero: lê o JSON injetado pelo Ticker (BCB SGS) e,
   // quando o evento de carregamento chegar, atualiza os números em tela.
@@ -620,6 +621,7 @@ const indicators = await getIndicators();---
       });
     }
     if (leadOverlay) {
+      trackEvent('lead_modal_shown', { trigger: 'hero_ia_followup' });
       leadOverlay.removeAttribute('hidden');
       leadOverlay.style.display = 'flex';
       leadOverlay.hidden = false;
@@ -762,6 +764,12 @@ const indicators = await getIndicators();---
         }),
         new Promise((resolve) => setTimeout(resolve, 320)),
       ]);
+
+      trackEvent('ai_question_submitted', {
+        engine: data.source === 'abc-expert-engine' ? 'local' : 'remote',
+        source: isFollowUp ? 'followup' : 'initial',
+        provider: data.source,
+      });
 
       if (iaBadgeSource) {
         if (data.source === 'cloudflare-ai') {
@@ -911,6 +919,8 @@ const indicators = await getIndicators();---
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, contact, question: pendingQuestion }),
       }).catch(() => {});
+
+      trackEvent('lead_submitted', { source: 'hero_ia' });
 
       // Fecha o modal IMEDIATAMENTE e libera a resposta
       closeLeadModal();

@@ -1,0 +1,192 @@
+---
+interface Props {
+  source: string;
+  badge?: string;
+  title: string;
+  description: string;
+  buttonLabel?: string;
+  placeholder?: string;
+  contextNote?: string;
+}
+
+const {
+  source,
+  badge,
+  title,
+  description,
+  buttonLabel = 'Quero receber →',
+  placeholder = 'Seu WhatsApp com DDD ou e-mail',
+  contextNote,
+} = Astro.props;
+---
+
+<div class="lead-capture-box" data-lead-box>
+  {badge && <span class="lead-capture-badge">{badge}</span>}
+  <h3 class="lead-capture-title">{title}</h3>
+  <p class="lead-capture-desc">{description}</p>
+  <form class="lead-capture-form" data-lead-form data-lead-source={source} data-lead-context={contextNote || title} novalidate>
+    <input
+      class="lead-capture-input"
+      type="text"
+      name="contact"
+      minlength="5"
+      required
+      placeholder={placeholder}
+      aria-label="WhatsApp com DDD ou e-mail"
+    />
+    <button type="submit" class="lead-capture-btn">{buttonLabel}</button>
+  </form>
+  <p class="lead-capture-status" role="status" hidden></p>
+  <p class="lead-capture-privacy">
+    Sem spam. Seus dados seguem nossa <a href="/privacidade">Política de Privacidade</a>.
+  </p>
+</div>
+
+<style>
+  .lead-capture-box {
+    background: var(--bg-card, rgba(127, 127, 127, 0.06));
+    border: 1px solid var(--border-card, rgba(127, 127, 127, 0.3));
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .lead-capture-badge {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--brand-blue, #2563eb);
+    border: 1px solid var(--brand-blue, #2563eb);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+  }
+  .lead-capture-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary, inherit);
+  }
+  .lead-capture-desc {
+    font-size: 0.88rem;
+    margin: 0;
+    color: var(--text-secondary, #6b7280);
+  }
+  .lead-capture-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+  .lead-capture-input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-card, rgba(127, 127, 127, 0.4));
+    background: var(--bg-input, rgba(127, 127, 127, 0.08));
+    color: var(--text-primary, inherit);
+    font-size: 0.9rem;
+  }
+  .lead-capture-btn {
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--brand-blue, #2563eb);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lead-capture-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .lead-capture-status {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .lead-capture-status.is-ok {
+    color: #16a34a;
+  }
+  .lead-capture-status.is-error {
+    color: #dc2626;
+  }
+  .lead-capture-privacy {
+    font-size: 0.75rem;
+    margin: 0;
+    color: var(--text-secondary, #6b7280);
+  }
+  .lead-capture-privacy a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  import { trackEvent } from '../lib/analytics';
+
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const source = form.dataset.leadSource || 'unknown';
+    const context = form.dataset.leadContext || '';
+    const input = form.querySelector<HTMLInputElement>('input[name="contact"]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const originalLabel = button?.textContent || 'Enviar';
+    const box = form.closest<HTMLElement>('[data-lead-box]');
+    const status = box?.querySelector<HTMLElement>('.lead-capture-status');
+
+    const setStatus = (text: string, kind: 'ok' | 'error') => {
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = text;
+      status.classList.toggle('is-ok', kind === 'ok');
+      status.classList.toggle('is-error', kind === 'error');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contact = (input?.value || '').trim();
+      if (contact.length < 5) {
+        setStatus('Digite um WhatsApp com DDD ou um e-mail válido.', 'error');
+        return;
+      }
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Enviando...';
+      }
+
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: 'Visitante',
+            contact,
+            question: `[${source}] ${context}`,
+          }),
+        });
+
+        if (response.ok) {
+          setStatus('✓ Cadastro confirmado! Avisaremos por aqui.', 'ok');
+          if (input) input.value = '';
+          trackEvent('lead_submitted', { source });
+        } else {
+          setStatus('Não foi possível concluir agora. Tente novamente em instantes.', 'error');
+        }
+      } catch {
+        setStatus('Falha de conexão ao enviar. Tente novamente em instantes.', 'error');
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
+      }
+    });
+  });
+</script>
