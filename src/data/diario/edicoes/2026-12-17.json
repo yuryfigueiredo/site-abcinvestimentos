@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-17",
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T03:58:07.835Z",
+  "title": "Banco Central divulga fluxo cambial, comunica incidente cadastral no Pix e Câmara noticia multa em combustíveis",
+  "summary": "A edição desta quinta-feira reúne três publicações oficiais sobre câmbio, segurança de pagamentos e preços de combustíveis. O Banco Central divulgou os dados de fluxo cambial mensal e do Índice de Atividade Econômica Regional referentes a outubro, além de comunicar um incidente de segurança em sistema do Ministério Público do Paraná envolvendo dados cadastrais vinculados a chaves Pix, sem exposição de senhas, saldos ou movimentações. Na pauta legislativa, a Câmara dos Deputados noticiou que a medida provisória do Desenrola prevê multas para aumento abusivo de preços e recusa injustificada de fornecimento de combustíveis. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação em doze meses repetem registros anteriores como dados antigos. Leitura educacional de acompanhamento, sem recomendação de investimento.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-15",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7691,
+        "observedOn": "2026-12-16",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.3058685283749307
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-fluxo-cambial-e-ibcr-outubro",
+      "topic": "cambio",
+      "headline": "Banco Central divulga fluxo cambial mensal e índice de atividade regional de outubro",
+      "summary": "O Banco Central do Brasil publicou o movimento de câmbio contratado e a posição de câmbio dos bancos no mercado à vista, acompanhados da divulgação do Índice de Atividade Econômica Regional referente ao mês de outubro, nas séries observada e dessazonalizada.",
+      "whyItMatters": "O fluxo cambial mostra a entrada e saída de moeda estrangeira no país, enquanto o indicador regional ajuda a acompanhar o ritmo da atividade econômica em diferentes regiões. Para quem estuda o comportamento do dólar e da economia doméstica, essas estatísticas oficiais oferecem contexto factual sem constituir previsão nem recomendação de aplicação.",
+      "sourceIds": [
+        "src-58d8866e473799c01639f376"
+      ]
+    },
+    {
+      "id": "bcb-comunicado-ocorrencia-pix-mpr",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central comunica incidente de segurança com dados cadastrais vinculados a chaves Pix",
+      "summary": "O Banco Central informou a ocorrência de acessos indevidos em sistema operado pelo Ministério Público do Estado do Paraná, envolvendo dados pessoais cadastrais ligados a chaves Pix. Segundo a nota oficial, não houve exposição de senhas, saldos financeiros, movimentações ou informações sob sigilo bancário, e os dados obtidos não permitem movimentar recursos.",
+      "whyItMatters": "Comunicados oficiais de transparência ajudam o usuário a distinguir entre vazamento de dados cadastrais e comprometimento de contas ou senhas. Ao mesmo tempo, reforçam a importância de manter atenção redobrada contra tentativas de contato fraudulento que usem informações cadastrais como pretexto.",
+      "sourceIds": [
+        "src-df04ff0c3290726d7c06b8b8"
+      ]
+    },
+    {
+      "id": "camara-mp-desenrola-multa-combustiveis",
+      "topic": "inflacao",
+      "headline": "Medida provisória prevê multa por aumento abusivo e recusa de fornecimento de combustíveis",
+      "summary": "Notícia da Câmara dos Deputados informa que a medida provisória do Desenrola estabelece penalidades financeiras para aumento abusivo de preços de combustíveis. A publicação acrescenta que a recusa injustificada de fornecimento também poderá resultar em multa.",
+      "whyItMatters": "O preço dos combustíveis tem peso direto no custo de transporte e nos índices de inflação acompanhados pelas famílias. Acompanhar o desenho das regras de fiscalização no Congresso ajuda a entender como o poder público busca coibir distorções de abastecimento e formação de preços.",
+      "sourceIds": [
+        "src-d8233465af90b5ee9cc05575"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-58d8866e473799c01639f376",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC divulga Fluxo cambial mensal e IBCR de outubro",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21361/nota",
+      "publishedAt": "2026-12-16T17:32:19.000Z",
+      "retrievedAt": "2026-12-17T03:58:07.835Z"
+    },
+    {
+      "id": "src-df04ff0c3290726d7c06b8b8",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC comunica ocorrência em entidade pública",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21362/nota",
+      "publishedAt": "2026-12-16T14:02:46.000Z",
+      "retrievedAt": "2026-12-17T03:58:07.835Z"
+    },
+    {
+      "id": "src-d8233465af90b5ee9cc05575",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "MP do Desenrola estabelece multas de até R$ 500 milhões por aumento abusivo de preços de combustíveis",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1330158-mp-do-desenrola-estabelece-multas-de-ate-r-500-milhoes-por-aumento-abusivo-de-precos-de-combustiveis",
+      "publishedAt": "2026-12-16T13:05:00.000Z",
+      "retrievedAt": "2026-12-17T03:58:07.835Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central do Brasil divulgou os números do fluxo cambial mensal, com o movimento de câmbio contratado e a posição dos bancos no mercado à vista, além do Índice de Atividade Econômica Regional referente a outubro nas séries observada e dessazonalizada. Em outro comunicado oficial, a autarquia relatou incidente de segurança em sistema do Ministério Público do Paraná envolvendo dados cadastrais ligados a chaves Pix, esclarecendo que senhas, saldos e movimentações sob sigilo bancário não foram expostos. Na Câmara dos Deputados, notícia destacou que a medida provisória do Desenrola prevê multas para aumento abusivo de preços e recusa injustificada de fornecimento de combustíveis.",
+    "whyItMatters": "As três notícias reúnem indicadores macroeconômicos, segurança operacional nos pagamentos e regras de abastecimento com impacto no cotidiano financeiro. O fluxo cambial e a atividade regional ajudam a contextualizar o ambiente de câmbio e crescimento, o comunicado sobre o Pix orienta os usuários sobre o alcance real do incidente sem comprometer saldos e a regra sobre combustíveis dialoga com a formação de preços na economia. O conteúdo tem caráter exclusivamente educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Consulte os quadros completos do fluxo cambial e da atividade regional no portal do Banco Central para acompanhar a evolução desses indicadores.",
+      "Mantenha atenção a contatos suspeitos que usem dados cadastrais após o comunicado oficial sobre chaves Pix, lembrando que senhas e saldos não foram expostos.",
+      "Acompanhe os desdobramentos da medida provisória no Congresso e a fiscalização sobre preços e fornecimento de combustíveis."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
