@@ -863,6 +863,52 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'imposto-big-techs-fiis-fiagro',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    editor: 'Yury Figueiredo',
+    level: 'C',
+    levelTitle: 'Nível C — Renda Variável & Impostos',
+    title: 'Imposto das Big Techs: o que muda para FIIs, Fiagro e você',
+    subtitle:
+      'Entenda o projeto do ajuste fiscal que taxa grandes plataformas digitais, o que entrou sobre FIIs e Fiagro na emenda do Senado e como avaliar o impacto líquido.',
+    readTime: '5 min de leitura',
+    summary:
+      'Guia prático sobre a taxação das big techs no ajuste fiscal, o que a emenda do Senado prevê para Fundos Imobiliários (FIIs) e Fiagro e como comparar o rendimento líquido na prática.',
+    relatedCalculatorSlug: 'preco-teto-acoes-fiis',
+    relatedCalculatorLabel: 'Calcular Preço Teto de Ações e FIIs',
+    sections: [
+      {
+        heading: '1. O que é o imposto das big techs no projeto de ajuste fiscal?',
+        paragraphs: [
+          'A Câmara dos Deputados concluiu a votação do projeto de ajuste fiscal que cria tributação sobre grandes empresas de tecnologia (as chamadas big techs), e o texto seguiu para sanção presidencial.',
+          'O debate ganhou força nas redes e nos buscadores porque o texto final aprovado pelos deputados manteve uma emenda do Senado que também trata da tributação, em casos específicos, de Fundos de Investimento Imobiliário (FIIs) e dos Fundos de Investimento nas Cadeias Produtivas Agroindustriais (Fiagro).',
+        ],
+        highlightBox:
+          'Ponto-chave: a aprovação na Câmara encerra a etapa legislativa no Congresso, mas o texto ainda depende de sanção (com eventuais vetos) para virar lei em vigor.',
+      },
+      {
+        heading: '2. O que muda na prática para FIIs e Fiagro?',
+        paragraphs: [
+          'Para quem investe em FIIs e Fiagro buscando renda mensal, a tributação entra diretamente na conta de rentabilidade líquida — ou seja, quanto realmente sobra no bolso depois dos impostos na comparação com Tesouro Direto, CDB, LCI e LCA.',
+          'Como a emenda prevê incidência apenas em situações específicas e o projeto ainda aguarda sanção e eventual regulamentação, o passo mais prudente é evitar decisões precipitadas antes da publicação do texto final no Diário Oficial.',
+        ],
+        bullets: [
+          'Não confunda notícia de votação com regra já aplicada na corretora: acompanhe o texto sancionado.',
+          'Compare sempre o rendimento líquido (descontando imposto e taxa de administração) em vez de olhar só o Dividend Yield bruto.',
+          'Diversificação entre classes (renda fixa pós-fixada, IPCA+ e fundos imobiliários) reduz o impacto de qualquer mudança tributária isolada.',
+        ],
+      },
+      {
+        heading: '3. Como o investidor pode se preparar sem agir no impulso?',
+        paragraphs: [
+          'Em momentos de manchetes quentes sobre impostos, o erro mais comum é girar a carteira pagando corretagem e imposto de renda sobre ganho de capital antes mesmo de a regra entrar em vigor.',
+          'Use as ferramentas do ABC Investimentos para simular o preço teto dos seus FIIs e ações considerando uma margem de segurança maior, e compare o retorno esperado com alternativas de renda fixa.',
+        ],
+      },
+    ],
+  },
 ];
 
 export const GLOSSARY_TERMS: GlossaryItem[] = [
