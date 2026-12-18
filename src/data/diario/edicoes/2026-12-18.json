@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-18",
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T03:01:27.406Z",
+  "title": "Banco Central decreta liquidação de instituição de pagamento, divulga Relatório de Política Monetária e ajusta crédito rural",
+  "summary": "A edição desta sexta-feira reúne três comunicados oficiais do Banco Central. A autarquia decretou a liquidação extrajudicial da BK Instituição de Pagamento, destacando baixa representatividade no Sistema Financeiro Nacional, ausência de captações cobertas pelo Fundo Garantidor de Créditos e violações graves e reiteradas de deveres legais e regulamentares. O Banco Central também divulgou o Relatório de Política Monetária do quarto trimestre, com apresentação técnica da Diretoria de Política Econômica, e publicou resolução do Conselho Monetário Nacional que altera regras de crédito rural para composição de dívidas e prorrogação de vencimentos. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação em doze meses seguem marcadas como dados antigos. Leitura educacional, sem recomendação de investimento.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-16",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.7256,
+        "observedOn": "2026-12-17",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.7540170910540617
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-liquidacao-extrajudicial-bk-ip",
+      "topic": "regulacao",
+      "headline": "Banco Central decreta liquidação extrajudicial da BK Instituição de Pagamento",
+      "summary": "O Banco Central decretou a liquidação extrajudicial da BK Instituição de Pagamento. Segundo a nota oficial, a entidade tem baixa representatividade no Sistema Financeiro Nacional, não possui captações cobertas pelo Fundo Garantidor de Créditos e teve o regime decretado por violações graves, reiteradas e persistentes de deveres legais e regulamentares.",
+      "whyItMatters": "A medida mostra como a supervisão bancária atua diante de descumprimentos contínuos de regras do sistema de pagamentos e reforça um ponto essencial para quem investe ou usa contas digitais: verificar se o produto escolhido conta com cobertura do Fundo Garantidor de Créditos antes de alocar recursos.",
+      "sourceIds": [
+        "src-ea197a8e918d136c8d7a5b4d"
+      ]
+    },
+    {
+      "id": "bcb-relatorio-politica-monetaria-q4",
+      "topic": "juros",
+      "headline": "Banco Central divulga Relatório de Política Monetária do quarto trimestre",
+      "summary": "O Banco Central do Brasil publicou o Relatório de Política Monetária referente ao quarto trimestre, acompanhado de entrevista coletiva e apresentação do Diretor de Política Econômica sobre o documento.",
+      "whyItMatters": "O Relatório de Política Monetária consolida a leitura trimestral da autoridade monetária sobre inflação, atividade econômica e condução dos juros. Para o investidor de renda fixa e crédito, acompanhar esses documentos ajuda a entender os condicionantes da taxa básica sem transformar a análise em previsão.",
+      "sourceIds": [
+        "src-4119ec722ec60ccc17568bf3"
+      ]
+    },
+    {
+      "id": "bcb-resolucao-cmn-credito-rural",
+      "topic": "pagamentos-credito",
+      "headline": "Resolução do Conselho Monetário Nacional ajusta regras de composição de dívidas rurais",
+      "summary": "O Banco Central divulgou resolução do Conselho Monetário Nacional que altera normas anteriores sobre a contratação, por instituições financeiras, de linha de crédito rural para composição, liquidação ou amortização de dívidas rurais, além da prorrogação de vencimentos dessas operações.",
+      "whyItMatters": "Mudanças nas condições de renegociação e prorrogação do crédito rural afetam o fluxo financeiro de produtores e das instituições que operam essas linhas, mostrando como normas prudenciais e setoriais organizam o refinanciamento de dívidas no campo.",
+      "sourceIds": [
+        "src-8ec5510f46980989d6ed801f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-ea197a8e918d136c8d7a5b4d",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "Banco Central decreta Liquidação Extrajudicial da BK Instituição de Pagamento S.A.",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21364/nota",
+      "publishedAt": "2026-12-17T11:23:32.000Z",
+      "retrievedAt": "2026-12-18T03:01:27.406Z"
+    },
+    {
+      "id": "src-4119ec722ec60ccc17568bf3",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC divulga o Relatório de Política Monetária",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21363/nota",
+      "publishedAt": "2026-12-17T11:01:11.000Z",
+      "retrievedAt": "2026-12-18T03:01:27.406Z"
+    },
+    {
+      "id": "src-8ec5510f46980989d6ed801f",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução CMN N° 5.360 de 17/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=5360&tipo=Resolu%C3%A7%C3%A3o+CMN",
+      "publishedAt": "2026-12-17T21:15:02.000Z",
+      "retrievedAt": "2026-12-18T03:01:27.406Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central do Brasil decretou a liquidação extrajudicial da BK Instituição de Pagamento, informando que a entidade possui baixa representatividade no Sistema Financeiro Nacional, não tem captações cobertas pelo Fundo Garantidor de Créditos e descumpriu de forma grave e reiterada deveres legais e regulamentares. No mesmo dia, a autarquia divulgou o Relatório de Política Monetária do quarto trimestre, com apresentação da Diretoria de Política Econômica, e publicou resolução do Conselho Monetário Nacional que altera regras sobre linhas de crédito rural para composição, liquidação, amortização e prorrogação de dívidas rurais.",
+    "whyItMatters": "Os três anúncios cobrem supervisão do sistema de pagamentos, leitura macroeconômica dos juros e regras de crédito setorial. A liquidação extrajudicial lembra a importância de checar enquadramento regulatório e cobertura do Fundo Garantidor de Créditos ao escolher onde manter recursos, enquanto o relatório trimestral aprofunda os argumentos sobre inflação e atividade que orientam a política monetária. O conteúdo é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Verifique sempre se suas aplicações e reservas contam com cobertura do Fundo Garantidor de Créditos ou enquadramento equivalente antes de investir.",
+      "Consulte o Relatório de Política Monetária no portal do Banco Central para acompanhar a avaliação trimestral sobre inflação e atividade econômica.",
+      "Acompanhe os detalhes da resolução do Conselho Monetário Nacional caso utilize ou estude linhas de crédito rural e composição de dívidas."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
