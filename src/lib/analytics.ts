@@ -38,6 +38,17 @@ export function extractCalculatorSlug(pathname: string): string | null {
   return slug && !slug.includes('/') ? slug : null;
 }
 
+// Identifica qual produto Kiwify o clique iniciou (PRO #2 ou Planilha #1) sem enviar nada além de id/preço
+export function resolveKiwifyProduct(
+  href: string,
+  productId?: string | null,
+): { product_id: 'planilha-abc' | 'planilha-pro-2'; price: number } {
+  if (productId === 'planilha-pro-2' || href.includes('NspsBTI')) {
+    return { product_id: 'planilha-pro-2', price: 39.9 };
+  }
+  return { product_id: 'planilha-abc', price: 29.9 };
+}
+
 export function trackEvent(eventName: AnalyticsEventName, props: AnalyticsProps = {}): void {
   if (isAnalyticsExcluded()) return;
   const win = window as unknown as {

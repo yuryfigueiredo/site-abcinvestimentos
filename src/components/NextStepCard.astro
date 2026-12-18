@@ -8,6 +8,10 @@ interface Props {
 
 const { calculator } = Astro.props;
 const book = SITE_CONFIG.books.find((b) => b.id === calculator.recommendedBookId) ?? SITE_CONFIG.books[0];
+const isPro2 = calculator.recommendedProduct === 'pro2';
+const priceLabel = isPro2
+  ? `R$ ${SITE_CONFIG.productPro2.priceLaunch.toFixed(2).replace('.', ',')}`
+  : `R$ ${SITE_CONFIG.product.priceLaunch.toFixed(2).replace('.', ',')}`;
 ---
 
 <aside class="next-step-wrap" aria-label="Próximo passo recomendado para o seu planejamento">
@@ -16,13 +20,22 @@ const book = SITE_CONFIG.books.find((b) => b.id === calculator.recommendedBookId
     <div class="next-card next-card-sheet">
       <div class="next-badge-row">
         <span class="badge-pill">Ferramenta Recomendada</span>
-        <span class="next-price-tag">R$ {SITE_CONFIG.product.priceLaunch.toFixed(2).replace('.', ',')}</span>
+        <span class="next-price-tag">{priceLabel}</span>
       </div>
       <h3>{calculator.nextStepTitle}</h3>
       <p>{calculator.nextStepDescription}</p>
       <ul class="next-benefits">
-        <li>✓ Excel e Google Planilhas (100% auditada, zero macros)</li>
-        <li>✓ 8 abas integradas: 50/30/20, Reserva, Metas e 1º Milhão</li>
+        {isPro2 ? (
+          <>
+            <li>✓ 6 abas: Preço Médio, Calendário de Proventos, YoC e Auxiliar DARF/IRPF</li>
+            <li>✓ 100% sem macros: Excel, Google Planilhas e LibreOffice</li>
+          </>
+        ) : (
+          <>
+            <li>✓ Excel e Google Planilhas (100% auditada, zero macros)</li>
+            <li>✓ 8 abas integradas: 50/30/20, Reserva, Metas e 1º Milhão</li>
+          </>
+        )}
       </ul>
       <div class="next-actions">
         <a href={calculator.nextStepCtaUrl} class="btn btn-primary" style="font-size: 0.85rem; padding: 0.6rem 1.25rem;">

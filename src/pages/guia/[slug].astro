@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import LeadCaptureBox from '../../components/LeadCaptureBox.astro';
 import { GUIDES, SITE_PUBLISHED_AT, type GuideArticle } from '../../data/guides';
 import { SITE_CONFIG } from '../../config/site';
 import { absUrl, breadcrumbSchema } from '../../lib/seo';
@@ -24,6 +25,10 @@ const levelBookId: Record<GuideArticle['level'], string> = {
   C: 'rei-dos-dividendos',
 };
 const complementaryBook = SITE_CONFIG.books.find((b) => b.id === levelBookId[guide.level]);
+
+// Funil da planilha: Nível C (renda variável) aponta para a PRO #2; A e B seguem com a Planilha #1.
+const isPro2Sheet = guide.level === 'C' && SITE_CONFIG.productPro2 != null;
+const sheetProduct = (isPro2Sheet ? SITE_CONFIG.productPro2 : SITE_CONFIG.product)!;
 
 const publishedAt = guide.datePublished ?? SITE_PUBLISHED_AT;
 const modifiedAt = guide.dateModified ?? publishedAt;
@@ -159,14 +164,18 @@ const guideJsonLd = {
 
       <AdSlot slotId="guide-article-bottom" />
 
-      <!-- Recomendação Discreta da Planilha Oficial no Fim do Guia -->
+      <!-- Recomendação Discreta da Planilha no Fim do Guia (PRO #2 para Nível C) -->
       <aside class="abc-card post-sheet-box">
         <div>
-          <span class="badge-pill">Organização Prática no Excel & Google Sheets</span>
-          <h3>{SITE_CONFIG.product.title}</h3>
-          <p>{SITE_CONFIG.product.subtitle}</p>
+          <span class="badge-pill">{isPro2Sheet ? 'Controle de Renda Variável sem Macros' : 'Organização Prática no Excel & Google Sheets'}</span>
+          <h3>{sheetProduct.title}</h3>
+          <p>{sheetProduct.subtitle}</p>
         </div>
-        <a href="/planilha-abc" class="btn btn-secondary">Conhecer a Planilha Oficial →</a>
+        {isPro2Sheet ? (
+          <a href="/planilha-abc#planilha-pro-2" class="btn btn-secondary">Conhecer a Planilha PRO #2 (R$ 39,90) →</a>
+        ) : (
+          <a href="/planilha-abc" class="btn btn-secondary">Conhecer a Planilha Oficial →</a>
+        )}
       </aside>
 
       {complementaryBook && (
@@ -186,6 +195,17 @@ const guideJsonLd = {
           </a>
         </aside>
       )}
+
+      <div class="post-lead-box">
+        <LeadCaptureBox
+          source={`guia_${guide.slug}`}
+          badge="Atualizações & Planilhas"
+          title="Receba alertas de mudanças no IR e na Selic"
+          description="Avisamos por e-mail ou WhatsApp apenas quando novas regras fiscais ou decisões do Copom afetarem o seu bolso."
+          buttonLabel="Receber alertas grátis →"
+          contextNote={`Guia: ${guide.title}`}
+        />
+      </div>
 
       <!-- Related articles from the same level (E-E-A-T internal linking) -->
       {relatedArticles.length > 0 && (
@@ -343,6 +363,10 @@ const guideJsonLd = {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1.25rem;
+  }
+
+  .post-lead-box {
+    margin-block-start: 1.5rem;
   }
 
   .post-sheet-box h3 {

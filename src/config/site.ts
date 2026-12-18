@@ -84,6 +84,20 @@ export const SITE_CONFIG = {
     ],
   },
 
+  // Produto #2 da Linha PRO — Renda Variável (dividendos, FIIs e apuração auxiliar)
+  productPro2: {
+    id: 'planilha-pro-2',
+    title: 'Planilha ABC PRO #2 — Dividendos, FIIs & DARF/IRPF',
+    shortTitle: 'Planilha PRO #2 — Dividendos & IRPF (.xlsx)',
+    subtitle:
+      'Controle de compras e vendas, Preço Médio Ponderado, calendário anual de dividendos/FIIs/JCP, Yield on Cost e auxiliar de DARF e Bens e Direitos (31/12) sem macros.',
+    priceLaunch: 39.9,
+    orderBumpPrice: 19.9,
+    checkoutUrl: 'https://pay.kiwify.com.br/NspsBTI',
+    coverImage: '/capa-kiwify-planilha-pro-2.jpg',
+    guaranteeDays: 7,
+  },
+
   // Configuração Oficial de Afiliados Amazon Brasil (ID aprovado do criador)
   amazonAssociateTag: AMAZON_ASSOCIATE_TAG,
   books: [

@@ -870,42 +870,60 @@ export const GUIDES: GuideArticle[] = [
     editor: 'Yury Figueiredo',
     level: 'C',
     levelTitle: 'Nível C — Renda Variável & Impostos',
-    title: 'Imposto das Big Techs: o que muda para FIIs, Fiagro e você',
+    // 53 chars + " | ABC" (6) = 59 chars (<= 60)
+    title: 'Imposto das Big Techs: IR de 5% em FIIs, Fiagro e LCI',
     subtitle:
-      'Entenda o projeto do ajuste fiscal que taxa grandes plataformas digitais, o que entrou sobre FIIs e Fiagro na emenda do Senado e como avaliar o impacto líquido.',
-    readTime: '5 min de leitura',
+      'A Lei nº 15.588/2026 (PL 6.155/2026) foi sancionada sem vetos: veja o que muda em 2027 para LCI, LCA, CRI, CRA, FIIs e Fiagros e o que segue 100% isento até 31/12/2026.',
+    readTime: '6 min de leitura',
+    // 140 chars (<= 158)
     summary:
-      'Guia prático sobre a taxação das big techs no ajuste fiscal, o que a emenda do Senado prevê para Fundos Imobiliários (FIIs) e Fiagro e como comparar o rendimento líquido na prática.',
-    relatedCalculatorSlug: 'preco-teto-acoes-fiis',
-    relatedCalculatorLabel: 'Calcular Preço Teto de Ações e FIIs',
+      'Lei 15.588/2026 sancionada: entenda o IR de 5% em novas LCI, LCA, CRI e CRA em 2027, o efeito nos FIIs e Fiagros e a isenção até 31/12/2026.',
+    relatedCalculatorSlug: 'renda-fixa',
+    relatedCalculatorLabel: 'Comparar CDB vs. LCI/LCA Líquida Agora',
     sections: [
       {
-        heading: '1. O que é o imposto das big techs no projeto de ajuste fiscal?',
+        heading: '1. Por que a "Lei das Big Techs" (Lei 15.588/2026) afeta seus investimentos?',
         paragraphs: [
-          'A Câmara dos Deputados concluiu a votação do projeto de ajuste fiscal que cria tributação sobre grandes empresas de tecnologia (as chamadas big techs), e o texto seguiu para sanção presidencial.',
-          'O debate ganhou força nas redes e nos buscadores porque o texto final aprovado pelos deputados manteve uma emenda do Senado que também trata da tributação, em casos específicos, de Fundos de Investimento Imobiliário (FIIs) e dos Fundos de Investimento nas Cadeias Produtivas Agroindustriais (Fiagro).',
+          'Sancionada sem vetos e publicada no Diário Oficial da União em 16 de dezembro de 2026, a Lei nº 15.588/2026 (originada do PL 6.155/2026) ficou conhecida como "Lei das Big Techs" por criar a Cide-Digital de 5% sobre a receita bruta de gigantes de tecnologia no Brasil e elevar a CSLL dos bancos de 20% para 25%.',
+          'Junto com essas medidas do pacote fiscal, o texto sancionado alterou a tributação de títulos incentivados do setor imobiliário e do agronegócio: LCI, LCA, CRI, CRA e LIG emitidos a partir de 2027 deixam de ter alíquota zero e passam a sofrer retenção definitiva de 5% de Imposto de Renda sobre os rendimentos.',
         ],
         highlightBox:
-          'Ponto-chave: a aprovação na Câmara encerra a etapa legislativa no Congresso, mas o texto ainda depende de sanção (com eventuais vetos) para virar lei em vigor.',
+          'Resumo rápido da Lei 15.588/2026: o texto já é lei sancionada. O IR de 5% vale apenas para novas emissões a partir de 01/01/2027. Todo o estoque emitido e integralizado até 31/12/2026 continua 100% isento até o vencimento.',
       },
       {
-        heading: '2. O que muda na prática para FIIs e Fiagro?',
+        heading: '2. Os dividendos de FIIs e Fiagros passaram a pagar Imposto de Renda?',
         paragraphs: [
-          'Para quem investe em FIIs e Fiagro buscando renda mensal, a tributação entra diretamente na conta de rentabilidade líquida — ou seja, quanto realmente sobra no bolso depois dos impostos na comparação com Tesouro Direto, CDB, LCI e LCA.',
-          'Como a emenda prevê incidência apenas em situações específicas e o projeto ainda aguarda sanção e eventual regulamentação, o passo mais prudente é evitar decisões precipitadas antes da publicação do texto final no Diário Oficial.',
+          'Não na distribuição ao cotista pessoa física. Os rendimentos mensais pagos pelos Fundos Imobiliários (FIIs) e Fiagros diretamente na conta do investidor continuam isentos de Imposto de Renda, desde que o fundo cumpra as regras legais já conhecidas (cotas negociadas em bolsa, mínimo de 100 cotistas e limites de concentração).',
+          'A mudança ocorre um degrau antes, dentro da carteira dos chamados "fundos de papel": quando um FII ou Fiagro comprar novos CRIs, CRAs, LCIs ou LCAs emitidos a partir de 1º de janeiro de 2027, o rendimento desses novos papéis sofrerá a retenção de 5% na fonte dentro do próprio fundo. Já os FIIs de tijolo (renda de aluguéis) e os papéis antigos já presentes na carteira dos fundos até 31/12/2026 não sofrem essa cobrança.',
         ],
         bullets: [
-          'Não confunda notícia de votação com regra já aplicada na corretora: acompanhe o texto sancionado.',
-          'Compare sempre o rendimento líquido (descontando imposto e taxa de administração) em vez de olhar só o Dividend Yield bruto.',
-          'Diversificação entre classes (renda fixa pós-fixada, IPCA+ e fundos imobiliários) reduz o impacto de qualquer mudança tributária isolada.',
+          'Dividendo na conta do cotista PF (FII e Fiagro): continua isento de IR.',
+          'Estoque antigo (CRI, CRA, LCI e LCA emitidos e integralizados até 31/12/2026): 100% isento até o vencimento, inclusive se negociado no mercado secundário.',
+          'Novas emissões a partir de 01/01/2027 (LCI, LCA, CRI, CRA e LIG): IR definitivo de 5% na fonte sobre o rendimento, tanto para pessoa física quanto dentro da carteira de FIIs e Fiagros.',
+          'Continuam com isenção de 0% mesmo em 2027: debêntures incentivadas de infraestrutura, poupança, Letras Hipotecárias (LH), CPR financeira, CDCA, CDA e WA.',
         ],
       },
       {
-        heading: '3. Como o investidor pode se preparar sem agir no impulso?',
+        heading: '3. Matemática prática: LCI/LCA com 5% de IR ainda ganha do CDB em 2027?',
         paragraphs: [
-          'Em momentos de manchetes quentes sobre impostos, o erro mais comum é girar a carteira pagando corretagem e imposto de renda sobre ganho de capital antes mesmo de a regra entrar em vigor.',
-          'Use as ferramentas do ABC Investimentos para simular o preço teto dos seus FIIs e ações considerando uma margem de segurança maior, e compare o retorno esperado com alternativas de renda fixa.',
+          'Mesmo nas novas emissões de 2027 tributadas em 5%, LCI e LCA continuam com vantagem tributária relevante frente à tabela regressiva dos CDBs (que cobra de 22,5% a 15% sobre o lucro). Para comparar sem erro, multiplique a taxa da nova LCI/LCA por 0,95 e divida por (1 − alíquota de IR do CDB no mesmo prazo).',
+          'Veja quanto um CDB precisará pagar do CDI em 2027 apenas para empatar com uma nova LCI/LCA de 90% do CDI (retorno líquido de 85,5% do CDI após os 5% de IR):',
         ],
+        bullets: [
+          'Prazo até 180 dias (IR CDB 22,5%): LCI 90% (com 5% de IR) empata com um CDB de 110,3% do CDI.',
+          'Prazo de 181 a 360 dias (IR CDB 20,0%): LCI 90% empata com um CDB de 106,9% do CDI.',
+          'Prazo de 361 a 720 dias (IR CDB 17,5%): LCI 90% empata com um CDB de 103,6% do CDI.',
+          'Prazo acima de 720 dias (IR CDB 15,0%): LCI 90% empata com um CDB de 100,6% do CDI (contra 105,9% nas emissões isentas até 2026).',
+        ],
+      },
+      {
+        heading: '4. Como ajustar sua carteira sem girar patrimônio à toa',
+        paragraphs: [
+          'O maior erro diante de mudanças tributárias é vender FIIs, Fiagros ou títulos antigos no impulso. Vender cotas com lucro no mercado secundário gera cobrança imediata de 20% de Imposto de Renda via DARF sobre o ganho de capital — um custo muito maior do que o efeito gradual de 5% apenas sobre novos papéis comprados pelos fundos a partir de 2027.',
+          'Se você já possui LCIs, LCAs, CRIs ou CRAs emitidos até 31/12/2026, lembre-se de que a isenção integral deles está garantida por lei até o vencimento. Para novos aportes em FIIs de papel em 2027, basta exigir uma margem de segurança levemente maior no preço-teto (usando nossa Calculadora de Preço-Teto) e manter o controle rigoroso do seu Preço Médio e proventos para a declaração anual do IRPF.',
+        ],
+        highlightBox:
+          'Atenção ao IRPF: vendas de cotas de FIIs e Fiagros com lucro não têm isenção de R$ 20 mil/mês e pagam 20% via DARF. Organize preço médio, proventos isentos e vendas antes de mexer na carteira.',
       },
     ],
   },

@@ -40,3 +40,12 @@ Fora destas rotas, por decisão de 2026-11-16: `matt-wayfinder`, `matt-chief-of-
 - Chaves são por repositório (regra do GitHub) e ficam em `~/.ssh/` no Mac com alias `Host github.com-<apelido>` + `IdentitiesOnly yes`.
 - Chaves de leitura se chamam `mac-servidor A1278 (so leitura)`. Chave de **escrita** só com aprovação explícita dele — cada uma é um credencial nova de escrita nos repos dele.
 - Os sites `Site-acalmo` e `site-leli-figueiredo` são públicos: os clones existentes usam HTTPS e não dependem de credencial.
+
+## Economia de tokens e workflow de 2 agentes
+
+- **Separação Planner × Executor**: o modelo forte (Planner) decide arquitetura, escreve spec objetiva em `docs/superpowers/plans/` com caminhos, símbolos e checklist de conferência, e revisa a entrega via `git diff`. O modelo econômico (Executor) lê a spec, edita, roda os portões (testes/build) e para no gate de aprovação.
+- **Contexto vivo em disco**: antes de redescobrir o repositório do zero, ler `.agents/product-marketing.md` e o plano ativo em `docs/superpowers/plans/`.
+- **Busca cirúrgica**: em repos com `.codegraph/`, preferir `codegraph explore "<símbolo ou pergunta>"` antes de grep ou leitura ampla de arquivos; rodar `codegraph index` somente após mudanças estruturais relevantes.
+- **Leitura fatiada e revisão por diff**: ler apenas os intervalos de linhas necessários (evitar leitura integral de arquivos grandes) e revisar entregas do segundo agente pelo `git diff`.
+- **Compressão de terminal (RTK)**: quando `rtk` estiver disponível no ambiente, preferir `rtk git status`, `rtk git diff`, `rtk vitest` e equivalentes para enxugar saídas longas sem perder erros nem stack traces.
+- **Higiene de contexto**: usar `/compact` ou iniciar conversa nova ao trocar de fase ou tarefa para não carregar histórico morto.

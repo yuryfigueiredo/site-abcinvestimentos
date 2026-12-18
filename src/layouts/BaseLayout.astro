@@ -245,7 +245,7 @@ const siteJsonLd = {
 
     <!-- Scripts globais de acessibilidade e fallbacks do Modern Web Guidance -->
     <script>
-      import { extractCalculatorSlug, trackEvent } from '../lib/analytics';
+      import { extractCalculatorSlug, resolveKiwifyProduct, trackEvent } from '../lib/analytics';
 
       // 1. State-Aware Sticky Header Fallback (state-aware-sticky-headers guide)
       function getScrollParent(node: Element | null): Element | null {
@@ -377,8 +377,7 @@ const siteJsonLd = {
         if (href.includes('pay.kiwify.com.br')) {
           trackEvent('checkout_kiwify_clicked', {
             location: window.location.pathname,
-            product_id: 'planilha-abc',
-            price: 29.9,
+            ...resolveKiwifyProduct(href, anchor?.getAttribute('data-product-id')),
           });
         } else if (href.startsWith('/planilha-abc')) {
           trackEvent('cta_planilha_clicked', { location: window.location.pathname });

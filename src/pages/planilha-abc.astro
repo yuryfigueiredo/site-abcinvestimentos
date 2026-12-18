@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LeadCaptureBox from '../components/LeadCaptureBox.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const product = SITE_CONFIG.product;
+const pro2 = SITE_CONFIG.productPro2;
+const pro2Price = `R$ ${pro2.priceLaunch.toFixed(2).replace('.', ',')}`;
 const mainProduct = {
   price: `R$ ${product.priceLaunch.toFixed(2).replace('.', ',')}`,
   originalPrice: `R$ ${product.priceOriginal.toFixed(2).replace('.', ',')}`,
@@ -16,10 +17,6 @@ const mainProduct = {
     'Cálculo de Patrimônio Nominal vs. Patrimônio Real descontando a inflação (IPCA)',
     'Células de cálculo protegidas contra exclusão acidental (destraváveis sem senha)',
   ],
-};
-const secondaryProduct = {
-  name: 'Planilha PRO #2 — Rastreador de Dividendos, FIIs & Apuração de DARF IR',
-  subtitle: 'Controle de preço médio ajustado, calendário mensal de proventos isentos vs. tributados (Lei 15.270/2025) e cálculo auxiliar para a Declaração Anual do IRPF.',
 };
 
 const tabs = [
@@ -263,17 +260,61 @@ const tabs = [
         </div>
       </div>
 
-      <!-- Próximo Produto (Lista VIP com captura real) -->
-      <div style="margin-top: 3rem;">
-        <LeadCaptureBox
-          source="lista_vip_pro2"
-          badge="Em Desenvolvimento • Produto #2 da Linha PRO"
-          title={secondaryProduct.name}
-          description={`${secondaryProduct.subtitle} Deixe seu WhatsApp ou e-mail para ser avisado no lançamento com condição especial.`}
-          buttonLabel="Entrar na Lista VIP →"
-          contextNote="Lista VIP Planilha PRO #2 (Dividendos, FIIs e DARF IR)"
-        />
-      </div>
+      <!-- Vitrine do Produto #2 da Linha PRO -->
+      <section id="planilha-pro-2" style="margin-top: 3rem; scroll-margin-top: 5rem;">
+        <div class="calc-panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; align-items: start;">
+          <div>
+            <span class="badge-pill">Disponível Agora • Produto #2 da Linha PRO</span>
+            <a
+              href={pro2.checkoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-product-id="planilha-pro-2"
+              aria-label={`Ver a capa da ${pro2.title} e adquirir com acesso imediato`}
+              style="display: block; margin-top: 0.85rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); transition: transform 0.25s ease, box-shadow 0.25s ease;"
+            >
+              <img
+                src={pro2.coverImage}
+                alt={`Capa da ${pro2.title}`}
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+                style="display: block; width: 100%; height: auto;"
+              />
+            </a>
+          </div>
+          <div>
+            <h2 style="font-size: 1.45rem; margin: 0 0 0.5rem;">{pro2.title}</h2>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0 0 1rem;">{pro2.subtitle}</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.55rem; font-size: 0.88rem;">
+              <li>✓ <strong>Compras &amp; Vendas</strong> — 500 linhas com listas suspensas e valor total automático</li>
+              <li>✓ <strong>Carteira &amp; Preço Médio Ponderado</strong> — posição, resultado e participação calculados</li>
+              <li>✓ <strong>Proventos (FIIs, Dividendos e JCP)</strong> — regime tributário por lista suspensa (Lei 15.270/2025)</li>
+              <li>✓ <strong>Calendário &amp; Renda Passiva + YoC</strong> — matriz Jan–Dez automática e meta de renda mensal</li>
+              <li>✓ <strong>Auxiliar DARF &amp; Bens e Direitos 31/12</strong> — estimativa auxiliar com faixa de isenção e lucro informado</li>
+              <li>✓ <strong>2 arquivos separados:</strong> Template 100% limpo + Exemplo preenchido</li>
+            </ul>
+            <p style="font-size: 1.35rem; font-weight: 700; color: var(--brand-blue); margin: 0 0 0.5rem;">{pro2Price}</p>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 1.1rem; padding: 0.75rem 1rem; border-radius: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border-subtle);">
+              💡 <strong>Dica de economia:</strong> ao adquirir a Planilha #1 (50/30/20) acima, você pode adicionar a PRO #2 no checkout como Order Bump por apenas <strong>+R$ {pro2.orderBumpPrice.toFixed(2).replace('.', ',')}</strong>.
+            </p>
+            <a
+              href={pro2.checkoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-product-id="planilha-pro-2"
+              class="btn btn-primary"
+              style="display: inline-block;"
+            >
+              Adquirir Planilha PRO #2 por {pro2Price} →
+            </a>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem;">
+              Pagamento único {pro2Price} (PIX ou Cartão via Kiwify) • Zero mensalidade • {pro2.guaranteeDays} dias de garantia • Excel, Google Sheets e LibreOffice.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <!-- Para quem é / Para quem NÃO é -->
       <div style="margin-top: 4rem;">

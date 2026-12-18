@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { extractCalculatorSlug, isAnalyticsExcluded, trackEvent } from '../src/lib/analytics';
+import { extractCalculatorSlug, isAnalyticsExcluded, resolveKiwifyProduct, trackEvent } from '../src/lib/analytics';
 
 interface FakeWindow {
   __ABC_ANALYTICS_EXCLUDED__?: boolean;
@@ -121,5 +121,32 @@ describe('extractCalculatorSlug', () => {
 
   it('returns null for nested segments', () => {
     expect(extractCalculatorSlug('/calculadoras/renda-fixa/extra')).toBeNull();
+  });
+});
+
+describe('resolveKiwifyProduct', () => {
+  it('identifies PRO #2 by the NspsBTI checkout slug', () => {
+    expect(resolveKiwifyProduct('https://pay.kiwify.com.br/NspsBTI')).toEqual({
+      product_id: 'planilha-pro-2',
+      price: 39.9,
+    });
+  });
+
+  it('identifies PRO #2 by the data-product-id attribute', () => {
+    expect(resolveKiwifyProduct('https://pay.kiwify.com.br/qualquer', 'planilha-pro-2')).toEqual({
+      product_id: 'planilha-pro-2',
+      price: 39.9,
+    });
+  });
+
+  it('keeps the Planilha #1 default for other Kiwify links', () => {
+    expect(resolveKiwifyProduct('https://pay.kiwify.com.br/GrHxxXx')).toEqual({
+      product_id: 'planilha-abc',
+      price: 29.9,
+    });
+    expect(resolveKiwifyProduct('https://pay.kiwify.com.br/GrHxxXx', 'planilha-abc')).toEqual({
+      product_id: 'planilha-abc',
+      price: 29.9,
+    });
   });
 });

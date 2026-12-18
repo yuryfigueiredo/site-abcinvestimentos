@@ -13,6 +13,7 @@ export interface CalculatorMeta {
   nextStepCtaLabel: string;
   nextStepCtaUrl: string;
   recommendedBookId: string;
+  recommendedProduct?: 'main' | 'pro2';
   faqs: { question: string; answer: string }[];
 }
 
@@ -66,9 +67,9 @@ export const CALCULATORS: CalculatorMeta[] = [
     recommendedBookId: 'investidor-bom-senso',
     faqs: [
       {
-        question: 'LCI e LCA continuam isentas de Imposto de Renda em 2026?',
+        question: 'LCI e LCA continuam isentas de Imposto de Renda após a Lei 15.588/2026?',
         answer:
-          'Sim! A Medida Provisória 1.303/2025 perdeu a validade sem aprovação, mantendo a isenção integral de IR para Pessoa Física em LCI, LCA, CRI, CRA e debêntures incentivadas, além da tabela regressiva tradicional (22,5% a 15%) para CDBs e Tesouro.',
+          'Depende da data de emissão! Pela Lei nº 15.588/2026 (sancionada em dez/2026), todas as LCIs, LCAs, CRIs e CRAs emitidos e integralizados até 31/12/2026 continuam 100% isentos de IR até o vencimento. Já os novos títulos emitidos a partir de 01/01/2027 passam a ter retenção definitiva de 5% de IR na fonte (debêntures incentivadas seguem com 0%).',
       },
       {
         question: 'Como saber se uma LCI de 90% do CDI ganha de um CDB de 105% do CDI?',
@@ -88,12 +89,13 @@ export const CALCULATORS: CalculatorMeta[] = [
     subtitle: 'Descubra quanto patrimônio você precisa para receber a renda mensal dos seus sonhos.',
     seoDescription:
       'Calcule o patrimônio para viver de dividendos de Ações e FIIs, simule o efeito bola de neve reinvestindo proventos e veja as regras da Lei 15.270/2025.',
-    nextStepTitle: 'Acelere sua bola de neve poupando mais todos os meses',
+    nextStepTitle: 'Automatize o acompanhamento dos seus proventos na Planilha PRO #2',
     nextStepDescription:
-      'Quanto maior o seu aporte mensal, mais rápido você atinge a independência financeira. Veja como estruturar seu orçamento e metas na Planilha Oficial ABC.',
-    nextStepCtaLabel: 'Conhecer a Planilha Oficial ABC',
-    nextStepCtaUrl: '/planilha-abc',
+      'Registre compras, dividendos e JCP, acompanhe o Preço Médio Ponderado, o Yield on Cost e a renda passiva mês a mês — sem macros, no Excel ou Google Planilhas.',
+    nextStepCtaLabel: 'Conhecer a Planilha PRO #2 (R$ 39,90)',
+    nextStepCtaUrl: '/planilha-abc#planilha-pro-2',
     recommendedBookId: 'rei-dos-dividendos',
+    recommendedProduct: 'pro2',
     faqs: [
       {
         question: 'Os dividendos de FIIs e Ações pagam imposto em 2026?',
@@ -173,12 +175,13 @@ export const CALCULATORS: CalculatorMeta[] = [
     subtitle: 'Calcule o Preço-Teto de Décio Bazin (6%), o Valor Intrínseco de Graham e o Magic Number de FIIs.',
     seoDescription:
       'Calcule o Preço-Teto de Décio Bazin, o Valor Intrínseco de Graham e o Número Mágico de FIIs (quantas cotas compram +1 cota todo mês).',
-    nextStepTitle: 'Domine a mentalidade dos maiores investidores de dividendos',
+    nextStepTitle: 'Calcule o preço médio real da sua carteira de dividendos',
     nextStepDescription:
-      'Organize seus aportes mensais com a Planilha Oficial ABC e estude as obras originais de Décio Bazin, Benjamin Graham e Luiz Barsi.',
-    nextStepCtaLabel: 'Conhecer a Planilha ABC & Biblioteca',
-    nextStepCtaUrl: '/planilha-abc',
+      'Lance cada compra e venda e deixe a Planilha PRO #2 calcular o Preço Médio Ponderado, o calendário de proventos e o auxiliar de DARF e Bens e Direitos.',
+    nextStepCtaLabel: 'Conhecer a Planilha PRO #2 (R$ 39,90)',
+    nextStepCtaUrl: '/planilha-abc#planilha-pro-2',
     recommendedBookId: 'faca-fortuna-acoes',
+    recommendedProduct: 'pro2',
     faqs: [
       {
         question: 'O que é o Número Mágico (Magic Number) nos Fundos Imobiliários?',
