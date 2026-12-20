@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-20",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T15:41:16.418Z",
+  "title": "Domingo sem fatos novos relevantes mantém os indicadores repetidos no painel",
+  "summary": "A edição deste domingo fecha sem novas notícias em destaque nem fatos inéditos em relação às publicações recentes. Com os mercados fechados no fim de semana, o painel factual repete as observações mais recentes disponíveis para a taxa Selic, o CDI, a inflação acumulada em doze meses e o dólar, todas sinalizadas como dados antigos e sem variação cambial calculada hoje. Sem pauta nova para aprofundamento, a edição segue de forma enxuta e mantém o caráter estritamente educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-17",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6807,
+        "observedOn": "2026-12-18",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "morno",
+    "reasonCodes": [
+      "no-substantive-delta"
+    ],
+    "newsClusterIds": []
+  },
+  "items": [],
+  "sources": [],
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
