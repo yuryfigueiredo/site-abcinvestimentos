@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-21",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T03:26:13.761Z",
+  "title": "Imposto de renda na renda fixa: por que comparar títulos pelo rendimento líquido faz diferença",
+  "summary": "Com o debate sobre impostos em evidência, a edição desta segunda-feira destaca o ponto que mais afeta quem compara aplicações de renda fixa no dia a dia: o impacto do imposto de renda no retorno final. A lição semanal aprovada explica por que não basta olhar apenas a taxa bruta anunciada, já que CDB e Tesouro Direto têm incidência de imposto sobre o lucro, enquanto LCI e LCA são isentos para pessoa física. Avaliar a taxa líquida junto do prazo de vencimento e da liquidez ajuda a fazer comparações mais realistas sem agir por impulso. No painel factual, a taxa Selic, o CDI, a inflação acumulada em doze meses e o dólar repetem as observações mais recentes disponíveis, todas sinalizadas como dados antigos e sem variação cambial calculada hoje. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-17",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6807,
+        "observedOn": "2026-12-18",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "monday-lesson"
+    ],
+    "newsClusterIds": [],
+    "lessonId": "licao-taxa-liquida"
+  },
+  "items": [],
+  "sources": [],
+  "lesson": {
+    "id": "licao-taxa-liquida",
+    "title": "Compare títulos pelo rendimento líquido",
+    "body": "CDB e Tesouro Direto têm imposto de renda sobre o lucro, enquanto LCI e LCA são isentos para pessoa física. Para comparar títulos, considere a taxa líquida e o prazo, não apenas a taxa bruta.",
+    "guideSlug": "cdb-vs-lci-lca-tesouro-como-comparar"
+  },
+  "briefing": {
+    "whatHappened": "A curadoria selecionou a lição aprovada \"Compare títulos pelo rendimento líquido\" para a cadência semanal. O conteúdo é educacional e foi escolhido pelo cofre para um dia sem notícias, evento ou gatilho cambial. CDB e Tesouro Direto têm imposto de renda sobre o lucro, enquanto LCI e LCA são isentos para pessoa física. Para comparar títulos, considere a taxa líquida e o prazo, não apenas a taxa bruta. A leitura não altera a decisão determinística nem apresenta os conceitos como indicação de compra ou venda.",
+    "whyItMatters": "Uma lição aprovada oferece contexto para organizar decisões financeiras com mais critério. O conteúdo educacional aproxima conceitos do planejamento cotidiano, mas não substitui a análise individual de objetivos, prazo, liquidez e tolerância a risco. Releia o material relacionado e use o estudo como apoio, sem tratá-lo como promessa de resultado ou recomendação de investimento.",
+    "whatToWatch": [
+      "Releia a lição desta edição e relacione seus conceitos com o seu planejamento, considerando objetivos, prazo, liquidez e tolerância a risco.",
+      "Use o guia relacionado para aprofundar o estudo e compare informações antes de tomar decisões, sem tratar o conteúdo educacional como recomendação."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
