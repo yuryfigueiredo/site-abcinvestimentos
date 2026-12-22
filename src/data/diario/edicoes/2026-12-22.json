@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-22",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T04:21:21.292Z",
+  "title": "Medida provisória prevê empréstimo ao Banco de Brasília e proteção a depósitos judiciais",
+  "summary": "A edição desta terça-feira destaca notícia oficial da Câmara dos Deputados sobre medida provisória que prevê linha de empréstimo ao Banco de Brasília e medidas de proteção a depósitos judiciais. O texto estabelece regras para transferir obrigações da instituição financeira a uma empresa pública do Distrito Federal, etapa legislativa que ainda segue sob acompanhamento no Congresso. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses permanecem com os registros anteriores marcados como dados antigos, sem variação cambial que acione gatilho próprio. Leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-18",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6759,
+        "observedOn": "2026-12-21",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.08449662893656541
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1"
+    ]
+  },
+  "items": [
+    {
+      "id": "camara-mp-emprestimo-brb-depositos-judiciais",
+      "topic": "pagamentos-credito",
+      "headline": "Medida provisória prevê apoio financeiro ao Banco de Brasília e regras para depósitos judiciais",
+      "summary": "Publicação oficial da Câmara dos Deputados informa que uma medida provisória prevê empréstimo ao Banco de Brasília e mecanismos de proteção a depósitos judiciais. De acordo com o resumo oficial, o texto também define regras para transferir obrigações do banco a uma empresa pública do Distrito Federal.",
+      "whyItMatters": "A preservação de depósitos judiciais e a organização de obrigações de bancos públicos interessam a quem acompanha solidez institucional, risco fiscal local e funcionamento do sistema financeiro. Por se tratar de medida provisória, o texto ainda percorre o rito legislativo no Congresso, o que exige acompanhar sua tramitação antes de considerar efeitos definitivos.",
+      "sourceIds": [
+        "src-2327a97871a28db691cab16f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-2327a97871a28db691cab16f",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Medida Provisória prevê empréstimo de R$ 3 bilhões ao Banco de Brasília e proteção a depósitos judiciais",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1331796-medida-provisoria-preve-emprestimo-de-r-3-bilhoes-ao-banco-de-brasilia-e-protecao-a-depositos-judiciais",
+      "publishedAt": "2026-12-21T13:32:00.000Z",
+      "retrievedAt": "2026-12-22T04:21:21.292Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Câmara dos Deputados noticiou medida provisória que prevê operação de empréstimo ao Banco de Brasília e regras voltadas à proteção de depósitos judiciais. Segundo a divulgação oficial, o texto estabelece critérios para transferir obrigações da instituição financeira a uma empresa pública do Distrito Federal. No painel factual desta edição, o CDI e o dólar apresentam observações atualizadas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses seguem repetidas com os registros anteriores marcados como dados antigos.",
+    "whyItMatters": "Medidas provisórias direcionadas a instituições financeiras públicas ajudam a entender como o poder público trata riscos de liquidez, governança e proteção de recursos vinculados a processos judiciais. Como o instrumento ainda depende de apreciação no Congresso Nacional para se tornar lei definitiva, a leitura útil é acompanhar as etapas legislativas sem tratar a notícia como recomendação de compra, venda ou aplicação financeira.",
+    "whatToWatch": [
+      "Acompanhe a tramitação da medida provisória na Câmara e no Senado para verificar eventuais ajustes no texto e nas condições de transferência de obrigações.",
+      "Observe no painel factual as novas medições de CDI e dólar e revise o papel da diversificação e da segurança institucional em aplicações de renda fixa."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
