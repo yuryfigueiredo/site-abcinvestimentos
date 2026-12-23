@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-23",
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T03:07:08.482Z",
+  "title": "Banco Central comunica incidente com chaves Pix na Neon Pagamentos e lança nova página de cotação de moedas",
+  "summary": "A edição desta quarta-feira destaca dois comunicados oficiais do Banco Central com forte interesse prático. No principal alerta de segurança, o Banco Central informou a ocorrência de incidente com dados pessoais vinculados a chaves Pix sob a guarda e responsabilidade da Neon Pagamentos, esclarecendo que não foram expostos dados sensíveis como senhas, saldos ou movimentações sob sigilo bancário, e que as informações obtidas são cadastrais e não permitem movimentar recursos. Na frente de câmbio, o Banco Central estreou uma nova interface para a página de cotação de moedas, mantendo por enquanto o endereço usado para baixar o boletim, mas alertando que esses links mudarão futuramente com aviso prévio. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-21",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6635,
+        "observedOn": "2026-12-22",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.2184675558061349
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-incidente-chaves-pix-neon-pagamentos",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central comunica incidente de segurança com chaves Pix na Neon Pagamentos",
+      "summary": "Em nota oficial de transparência, o Banco Central comunicou a ocorrência de incidente de segurança com dados pessoais vinculados a chaves Pix sob a guarda e responsabilidade da Neon Pagamentos, causado por falhas pontuais em sistemas da instituição. Segundo o comunicado, não houve exposição de senhas, saldos, informações de movimentações em contas transacionais ou outros dados sob sigilo bancário, pois as informações obtidas são cadastrais e não permitem movimentação de recursos.",
+      "whyItMatters": "Quando um incidente de dados cadastrais ganha repercussão, a dúvida imediata de quem usa o Pix é se a conta e o saldo foram afetados. O comunicado oficial esclarece que não há acesso direto aos recursos, mas reforça um cuidado prático: desconfiar de mensagens, ligações ou cobranças que usem dados cadastrais verdadeiros para tentar aplicar golpes de engenharia social.",
+      "sourceIds": [
+        "src-d5d80e9f844bc0d35dbedd2f"
+      ]
+    },
+    {
+      "id": "bcb-nova-pagina-cotacao-de-moedas",
+      "topic": "cambio",
+      "headline": "Banco Central altera interface da página de cotação de moedas e alerta sobre futuros links",
+      "summary": "O Banco Central do Brasil atualizou a interface da página de cotação de moedas, mantendo por enquanto o endereço anterior usado para baixar o boletim de moedas. Na nota, a coordenação da mesa de operações de moedas alertou que os endereços também serão alterados no futuro, com divulgação prévia nos canais oficiais para evitar interrupção na coleta de dados e problemas operacionais.",
+      "whyItMatters": "A página de cotação de moedas do Banco Central é referência diária para empresas, analistas, planilhas e investidores que acompanham o dólar e outras divisas. Saber que o layout mudou agora e que o link de download mudará depois evita que rotinas e consultas manuais quebrem de surpresa quando a migração for concluída.",
+      "sourceIds": [
+        "src-5528f0281f1db5e5203abb03"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-5528f0281f1db5e5203abb03",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC tem nova página de cotação de moedas",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21370/noticia",
+      "publishedAt": "2026-12-22T17:37:37.000Z",
+      "retrievedAt": "2026-12-23T03:07:08.482Z"
+    },
+    {
+      "id": "src-d5d80e9f844bc0d35dbedd2f",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC comunica ocorrência em instituição",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21372/nota",
+      "publishedAt": "2026-12-22T21:29:39.000Z",
+      "retrievedAt": "2026-12-23T03:07:08.482Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central divulgou dois comunicados oficiais de utilidade prática para quem usa serviços financeiros e acompanha câmbio. No primeiro, relatou incidente de segurança com dados pessoais cadastrais vinculados a chaves Pix sob a responsabilidade da Neon Pagamentos, deixando claro que senhas, saldos e movimentações bancárias não foram expostos e que os dados obtidos não permitem movimentar recursos. No segundo, apresentou a nova interface da página de cotação de moedas, mantendo por ora o endereço do boletim, mas avisando que os links também mudarão futuramente com comunicação antecipada.",
+    "whyItMatters": "Incidentes cadastrais ligados a chaves Pix exigem leitura calma para separar o que foi realmente exposto do que permanece protegido pelo sigilo bancário, além de atenção extra contra tentativas de golpe usando dados pessoais. Já a atualização da página de cotação de moedas impacta quem consulta ou automatiza a leitura oficial do dólar e de outras divisas. Ambas as informações são estritamente educacionais e não representam recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Redobre a atenção a ligações, mensagens ou e-mails suspeitos que citem seus dados pessoais após o alerta oficial sobre chaves Pix na Neon Pagamentos.",
+      "Nunca compartilhe senhas, códigos de validação ou faça transferências fora dos canais oficiais da sua instituição financeira.",
+      "Se você consulta o boletim de cotação de moedas do Banco Central, acompanhe os canais oficiais para atualizar seus links quando a futura migração ocorrer."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
