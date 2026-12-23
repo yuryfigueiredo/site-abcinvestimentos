@@ -1,0 +1,69 @@
+name: Diário do Investidor — Fallback (Hive AI)
+
+on:
+  schedule:
+    # 02:30 BRT (05:30 UTC) todos os dias
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-fallback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if today's edition already exists
+        id: check
+        run: |
+          TODAY=$(TZ='America/Sao_Paulo' date +%F)
+          echo "date=$TODAY" >> "$GITHUB_OUTPUT"
+          if [ -f "src/data/diario/edicoes/${TODAY}.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Edição ${TODAY} já publicada. Nenhuma chamada à Hive AI será feita."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Edição ${TODAY} não encontrada. Iniciando fallback via Hive AI..."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.exists == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.check.outputs.exists == 'false'
+        run: npm ci
+
+      - name: Collect & Curate
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          npm run diario:collect -- "${{ steps.check.outputs.date }}"
+          npm run diario:curate -- "${{ steps.check.outputs.date }}"
+
+      - name: Generate draft with Hive AI (DeepSeek-V4.1-Flash-1214)
+        if: steps.check.outputs.exists == 'false'
+        env:
+          HIVE_AI_API_KEY: ${{ secrets.HIVE_AI_API_KEY }}
+        run: npx tsx scripts/diario/generate-hive.ts "${{ steps.check.outputs.date }}"
+
+      - name: Validate, Publish & Verify Build
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          npm run diario:validate -- "${{ steps.check.outputs.date }}" --publish
+          npm run diario:verify-build
+
+      - name: Commit & Push edition
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          DATE="${{ steps.check.outputs.date }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "src/data/diario/edicoes/${DATE}.json"
+          git commit -m "chore(diario): publica edicao ${DATE} via fallback"
+          git push
