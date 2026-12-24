@@ -73,6 +73,10 @@ import { CALCULATORS } from '../data/calculators';
       </div>
     </div>
 
+  </div>
+
+  <div class="footer-colophon">
+    <div class="container">
     <!-- Affiliate / partnership disclaimer (E-E-A-T transparency signal) -->
     <div class="footer-affiliate-disclaimer">
       <p>
@@ -89,6 +93,7 @@ import { CALCULATORS } from '../data/calculators';
       <p class="footer-copy">
         © {new Date().getFullYear()} {SITE_CONFIG.domain} — Todos os direitos reservados.
       </p>
+    </div>
     </div>
   </div>
 </footer>
@@ -183,38 +188,44 @@ import { CALCULATORS } from '../data/calculators';
     color: var(--azul);
   }
 
+  .footer-colophon {
+    background: var(--ink);
+    margin-top: 2.5rem;
+    padding-block: 1.75rem;
+  }
+
   .footer-affiliate-disclaimer {
-    padding-top: 1.5rem;
+    padding-top: 0;
     padding-bottom: 0.5rem;
     font-size: 0.78rem;
-    color: var(--ink-60);
+    color: #a8a29e;
     line-height: 1.55;
     max-width: 640px;
   }
 
   .footer-affiliate-disclaimer a {
-    color: var(--ink-60);
+    color: #d6d3d1;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .footer-affiliate-disclaimer a:hover {
-    color: var(--azul);
+    color: var(--paper-trama);
   }
 
   .footer-legal-box {
     padding-top: 2rem;
     font-size: 0.8rem;
-    color: var(--ink-60);
+    color: #a8a29e;
     line-height: 1.6;
   }
 
   .footer-legal-box strong {
-    color: var(--ink);
+    color: var(--paper-trama);
   }
 
   .footer-copy {
     margin-top: 1rem;
-    color: var(--ink-60);
+    color: #a8a29e;
   }
 </style>

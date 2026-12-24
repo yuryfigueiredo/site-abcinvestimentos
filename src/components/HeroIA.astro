@@ -25,9 +25,9 @@ const indicators = await getIndicators();---
   <div class="container hero-container">
     <!-- Headline de Alto Impacto -->
     <div class="hero-headline">
-      <h1 class="hero-title">
+      <h2 class="hero-title">
         Pesquise, compare e simule seus investimentos na mesma plataforma
-      </h1>
+      </h2>
       <p class="hero-subtitle">
         Calculadoras gratuitas, inteligência com dados oficiais do Banco Central e sem economês.
       </p>
@@ -1182,8 +1182,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-authority-tag,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-authority-tag {
-    background: #e0f2fe;
-    border-color: #bae6fd;
+    background: var(--paper-trama);
+    border-color: var(--regua);
     box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
   }
 
@@ -1201,7 +1201,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-tag-title,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-tag-title {
-    color: #0369a1;
+    color: var(--azul-noite);
   }
 
   .ia-tag-sep {
@@ -1282,8 +1282,8 @@ const indicators = await getIndicators();---
   .search-submit-btn {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color: #ffffff;
+    background: var(--azul);
+    color: var(--paper);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 9999px;
     height: 52px;
@@ -1334,7 +1334,7 @@ const indicators = await getIndicators();---
   }
 
   .search-submit-btn:hover {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    background: var(--azul-noite);
     border-color: rgba(255, 255, 255, 0.45);
     box-shadow: 0 6px 22px rgba(56, 189, 248, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.4);
     scale: 1.025;
@@ -1462,8 +1462,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal {
-    background: #ffffff;
-    border-color: #e2e8f0;
+    background: var(--paper);
+    border-color: var(--regua);
     box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(14, 165, 233, 0.15);
   }
 
@@ -1562,8 +1562,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-badge-live,
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-badge-live {
-    color: #0369a1;
-    background: #e0f2fe;
+    color: var(--azul-noite);
+    background: var(--paper-trama);
     border-color: #7dd3fc;
   }
 
@@ -1618,19 +1618,19 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.ia-section-card),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.ia-section-card) {
-    background: #f8fafc;
-    border-color: #e2e8f0;
+    background: var(--paper-trama);
+    border-color: var(--regua);
   }
 
   .ia-response-modal :global(.ia-card-diagnostic) {
-    border-left: 3.5px solid #0ea5e9;
+    border-left: 3.5px solid var(--azul);
     background: linear-gradient(90deg, rgba(14, 165, 233, 0.08) 0%, rgba(15, 23, 42, 0.35) 100%);
   }
 
   :root[data-theme="light"] .ia-response-modal :global(.ia-card-diagnostic),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.ia-card-diagnostic) {
-    background: linear-gradient(90deg, #f0f9ff 0%, #f8fafc 100%);
-    border-left-color: #0284c7;
+    background: linear-gradient(90deg, var(--paper) 0%, var(--paper-trama) 100%);
+    border-left-color: var(--azul);
   }
 
   .ia-response-modal :global(.ia-card-simulation) {
@@ -1640,7 +1640,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.ia-card-simulation),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.ia-card-simulation) {
-    background: linear-gradient(90deg, #ecfdf5 0%, #f8fafc 100%);
+    background: linear-gradient(90deg, #ecfdf5 0%, var(--paper-trama) 100%);
     border-left-color: #059669;
   }
 
@@ -1651,7 +1651,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.ia-card-warning),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.ia-card-warning) {
-    background: linear-gradient(90deg, #fffbeb 0%, #f8fafc 100%);
+    background: linear-gradient(90deg, #fffbeb 0%, var(--paper-trama) 100%);
     border-left-color: #d97706;
   }
 
@@ -1675,8 +1675,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.ia-card-diagnostic .ia-card-badge),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.ia-card-diagnostic .ia-card-badge) {
-    color: #0369a1;
-    background: #e0f2fe;
+    color: var(--azul-noite);
+    background: var(--paper-trama);
   }
 
   .ia-response-modal :global(.ia-card-simulation .ia-card-badge) {
@@ -1805,7 +1805,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.loading-badge),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.loading-badge) {
-    background: #e0f2fe;
+    background: var(--paper-trama);
     border-color: #7dd3fc;
   }
 
@@ -1813,7 +1813,7 @@ const indicators = await getIndicators();---
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #0ea5e9;
+    background: var(--azul);
     box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7);
     animation: pulseRing 1.8s infinite cubic-bezier(0.66, 0, 0, 1);
   }
@@ -1840,7 +1840,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.loading-badge-text),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.loading-badge-text) {
-    color: #0284c7;
+    color: var(--azul);
   }
 
   .ia-response-modal :global(.loading-content) {
@@ -1880,8 +1880,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.loading-steps),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.loading-steps) {
-    background: #f8fafc;
-    border-color: #e2e8f0;
+    background: var(--paper-trama);
+    border-color: var(--regua);
   }
 
   @container (min-width: 520px) {
@@ -1914,7 +1914,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.loading-step.step-pulse),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.loading-step.step-pulse) {
-    color: #0284c7;
+    color: var(--azul);
   }
 
   .ia-response-modal :global(.step-spinner) {
@@ -1952,7 +1952,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(progress.ia-loading-progress),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(progress.ia-loading-progress) {
-    background: #e2e8f0;
+    background: var(--regua);
   }
 
   .ia-response-modal :global(progress.ia-loading-progress:indeterminate::-webkit-progress-bar) {
@@ -1960,12 +1960,12 @@ const indicators = await getIndicators();---
   }
 
   .ia-response-modal :global(progress.ia-loading-progress:indeterminate::-webkit-progress-value) {
-    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    background: var(--azul);
     border-radius: 9999px;
   }
 
   .ia-response-modal :global(progress.ia-loading-progress:indeterminate::-moz-progress-bar) {
-    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    background: var(--azul);
     border-radius: 9999px;
   }
 
@@ -2018,25 +2018,25 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-response-modal :global(.btn-ia-action),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.btn-ia-action) {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-    border-color: #bae6fd;
-    color: #0369a1;
+    background: linear-gradient(135deg, var(--paper) 0%, var(--paper-trama) 100%);
+    border-color: var(--regua);
+    color: var(--azul-noite);
     box-shadow: 0 2px 6px rgba(14, 165, 233, 0.08);
   }
 
   .ia-response-modal :global(.btn-ia-action:hover) {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(3, 105, 161, 0.18) 100%);
     border-color: var(--brand-blue);
-    color: #ffffff;
+    color: var(--paper);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px -2px rgba(14, 165, 233, 0.4);
   }
 
   :root[data-theme="light"] .ia-response-modal :global(.btn-ia-action:hover),
   :root:has(> head > meta[name="color-scheme"][content="light"]) .ia-response-modal :global(.btn-ia-action:hover) {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    border-color: #0284c7;
-    color: #ffffff;
+    background: var(--azul);
+    border-color: var(--azul);
+    color: var(--paper);
     box-shadow: 0 8px 18px -2px rgba(2, 132, 199, 0.35);
   }
 
@@ -2049,7 +2049,7 @@ const indicators = await getIndicators();---
 
   .ia-response-modal :global(.btn-ia-action:hover .btn-arrow) {
     transform: translateX(4px);
-    color: #ffffff;
+    color: var(--paper);
   }
 
   /* Size-Aware Styling via Container Queries (Modern Web Guidance) */
@@ -2080,8 +2080,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-chat-thread :global(.chat-turn-user),
   html[data-theme="light"] .ia-chat-thread :global(.chat-turn-user) {
-    background: #f0f9ff;
-    border-color: #bae6fd;
+    background: var(--paper);
+    border-color: var(--regua);
   }
 
   .ia-chat-thread :global(.user-turn-badge) {
@@ -2111,8 +2111,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .ia-chat-thread :global(.chat-turn-assistant),
   html[data-theme="light"] .ia-chat-thread :global(.chat-turn-assistant) {
-    background: #ffffff;
-    border-color: #e2e8f0;
+    background: var(--paper);
+    border-color: var(--regua);
   }
 
   .ia-chat-thread :global(.assistant-turn-head) {
@@ -2164,7 +2164,7 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .chat-followup-capsule,
   html[data-theme="light"] .chat-followup-capsule {
-    background: #f8fafc;
+    background: var(--paper-trama);
     border-color: #cbd5e1;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
@@ -2199,8 +2199,8 @@ const indicators = await getIndicators();---
   }
 
   .chat-followup-btn {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color: #ffffff;
+    background: var(--azul);
+    color: var(--paper);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 9999px;
     height: 42px;
@@ -2216,7 +2216,7 @@ const indicators = await getIndicators();---
   }
 
   .chat-followup-btn:hover {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    background: var(--azul-noite);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
   }
@@ -2325,8 +2325,8 @@ const indicators = await getIndicators();---
 
   :root[data-theme="light"] .lead-capture-card,
   html[data-theme="light"] .lead-capture-card {
-    background: #ffffff;
-    border-color: #bae6fd;
+    background: var(--paper);
+    border-color: var(--regua);
     box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.12);
   }
 
@@ -2398,8 +2398,8 @@ const indicators = await getIndicators();---
   .lead-form-btn {
     width: 100%;
     height: 48px;
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color: #ffffff;
+    background: var(--azul);
+    color: var(--paper);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
     font-size: 0.92rem;
@@ -2415,7 +2415,7 @@ const indicators = await getIndicators();---
   }
 
   .lead-form-btn:hover {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    background: var(--azul-noite);
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
   }

@@ -5,6 +5,26 @@ import FinanceIcon from '../components/icons/FinanceIcon.astro';
 import { CALCULATORS } from '../data/calculators';
 import { GUIDES, GLOSSARY_TERMS } from '../data/guides';
 import { SITE_CONFIG } from '../config/site';
+import { getIndicators } from '../lib/indicators';
+import { latestEdition, readEditions } from '../lib/diario/store';
+
+const editions = readEditions();
+const latest = latestEdition(editions);
+const capaMaterial = latest.decision.status === 'material';
+const capaDateLong = new Date(`${latest.date}T12:00:00`).toLocaleDateString('pt-BR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const d = await getIndicators();
+const capaIndicadores = [
+  { label: 'Selic', value: `${d.selic.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.a.` },
+  { label: 'CDI', value: `${d.cdi.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.a.` },
+  { label: 'IPCA 12m', value: `${d.ipca12m.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` },
+  { label: 'Dólar', value: `R$ ${d.dolar.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+  { label: 'Poupança', value: `${d.poupanca.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% + TR` },
+];
 
 const COVER_GRADIENTS: Record<string, string> = {
   'psicologia-financeira': 'linear-gradient(135deg, #0f766e, #134e4a)',
@@ -85,6 +105,44 @@ const bookCovers = await fetchBookCovers();
 ---
 
 <BaseLayout>
+  <!-- 0. Capa de jornal: a edição do dia abre a home como manchete -->
+  <section class="capa" aria-label="Capa do Diário do Investidor de hoje">
+    <div class="capa-inner">
+      <p class="capa-dateline">
+        <span class="capa-dateline-rule" aria-hidden="true"></span>
+        <span>{capaDateLong} · edição do dia</span>
+        <span class="capa-dateline-rule" aria-hidden="true"></span>
+      </p>
+      {capaMaterial ? (
+        <>
+          <a class="capa-manchete-link" href={`/diario-do-investidor/${latest.date}/`}>
+            <h1 class="capa-manchete">{latest.title}</h1>
+          </a>
+          <p class="capa-dek">{latest.summary}</p>
+        </>
+      ) : (
+        <>
+          <h1 class="capa-manchete">Um dia de mercado quieto na capa de hoje</h1>
+          <p class="capa-dek">
+            Nenhuma mudança material nas taxas oficiais. Ainda assim, os números do dia e o que fazer
+            com cada tipo de dinheiro parado.
+          </p>
+        </>
+      )}
+      <p class="capa-byline">Por Yury Figueiredo · Diário do Investidor</p>
+      <hr class="capa-filete" />
+      <ul class="capa-indicadores">
+        {capaIndicadores.map((ind) => (
+          <li class="capa-ind-card">
+            <span class="capa-ind-label">{ind.label}</span>
+            <span class="capa-ind-value">{ind.value}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="capa-link" href="/diario-do-investidor/">Ver o Diário completo →</a>
+    </div>
+  </section>
+
   <!-- 1. Hero Principal: Consultor IA + 4 Ferramentas + Métricas (Estilo Mais Retorno) -->
   <HeroIA />
 
@@ -298,6 +356,139 @@ const bookCovers = await fetchBookCovers();
 </BaseLayout>
 
 <style>
+  /* Capa de jornal (Lote B) */
+  .capa {
+    padding-top: 2.5rem;
+  }
+
+  .capa-inner {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .capa-dateline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--ink-60);
+    font-size: 0.82rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .capa-dateline-rule {
+    flex: 1;
+    max-width: 220px;
+    height: 1px;
+    background: var(--regua);
+  }
+
+  .capa-manchete-link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .capa-manchete {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5.2vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 1.1rem;
+    transition: color 0.15s ease;
+  }
+
+  .capa-manchete-link:hover .capa-manchete {
+    color: var(--azul);
+  }
+
+  .capa-dek {
+    color: var(--ink-60);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 56ch;
+    margin: 0 0 1rem;
+  }
+
+  .capa-byline {
+    color: var(--ink-60);
+    font-size: 0.8rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .capa-filete {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 0 0 1.5rem;
+  }
+
+  .capa-indicadores {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+  }
+
+  .capa-ind-card {
+    background: var(--paper-trama);
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .capa-ind-label {
+    color: var(--ink-60);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .capa-ind-value {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .capa-link {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    color: var(--azul);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .capa-link:hover {
+    color: var(--azul-noite);
+  }
+
+  @media (max-width: 900px) {
+    .capa-indicadores {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .capa-indicadores {
+      grid-template-columns: 1fr;
+    }
+
+    .capa-dateline-rule {
+      max-width: 48px;
+    }
+  }
+
   /* Hero Social Proof */
   .hero-social-proof {
     text-align: center;
