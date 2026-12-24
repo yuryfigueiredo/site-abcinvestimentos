@@ -96,20 +96,21 @@ const articleJsonLd = {
         <p class="diario-article__summary">{edition.summary}</p>
       </header>
 
+      <section class="diario-article__strip">
+        <IndicatorGrid
+          title="Snapshot desta edição"
+          rows={indicatorRows}
+          dollarChangePct={edition.snapshot.dollarChangePct}
+          showBcbSource={true}
+          note="Estes valores pertencem à edição e não mudam quando o hub recebe dados novos."
+        />
+      </section>
+
       <div class="diario-article__grid">
-        <div class="abc-card diario-article__body">
+        <div class="diario-article__body">
           <EditionBody edition={edition} variant="article" showSummary={false} />
-        </div>
-        <aside class="diario-article__aside">
-          <IndicatorGrid
-            title="Snapshot desta edição"
-            rows={indicatorRows}
-            dollarChangePct={edition.snapshot.dollarChangePct}
-            showBcbSource={true}
-            note="Estes valores pertencem à edição e não mudam quando o hub recebe dados novos."
-          />
           <a class="diario-article__back" href="/diario-do-investidor/">← Voltar ao hub vivo</a>
-        </aside>
+        </div>
       </div>
     </div>
   </article>
@@ -148,6 +149,11 @@ const articleJsonLd = {
     text-transform: uppercase;
   }
 
+  .diario-article__meta time {
+    color: var(--azul);
+    font-weight: 700;
+  }
+
   .diario-article__header h1 {
     max-inline-size: 22ch;
     margin-block: 0.8rem 0.9rem;
@@ -166,23 +172,23 @@ const articleJsonLd = {
     text-wrap: pretty;
   }
 
-  .diario-article__aside :global(.indicator-panel h2) {
+  .diario-article__strip :global(.indicator-panel h2) {
     text-wrap: balance;
   }
 
-  .diario-article__aside :global(.indicator-row dd strong),
-  .diario-article__aside :global(.indicator-panel__variation strong),
-  .diario-article__aside :global(.indicator-row dd span),
-  .diario-article__aside :global(.indicator-row dd time) {
+  .diario-article__strip :global(.indicator-row dd strong),
+  .diario-article__strip :global(.indicator-panel__variation strong),
+  .diario-article__strip :global(.indicator-row dd span),
+  .diario-article__strip :global(.indicator-row dd time) {
     font-variant-numeric: tabular-nums;
   }
 
-  .diario-article__aside :global(.indicator-row__origin),
-  .diario-article__aside :global(.indicator-row dd span),
-  .diario-article__aside :global(.indicator-row dd time),
-  .diario-article__aside :global(.indicator-panel__variation span),
-  .diario-article__aside :global(.indicator-panel__note),
-  .diario-article__aside :global(.indicator-panel__source) {
+  .diario-article__strip :global(.indicator-row__origin),
+  .diario-article__strip :global(.indicator-row dd span),
+  .diario-article__strip :global(.indicator-row dd time),
+  .diario-article__strip :global(.indicator-panel__variation span),
+  .diario-article__strip :global(.indicator-panel__note),
+  .diario-article__strip :global(.indicator-panel__source) {
     font-size: 0.88rem;
     line-height: 1.6;
   }
@@ -193,28 +199,37 @@ const articleJsonLd = {
     outline-offset: 3px;
   }
 
+  .diario-article__strip {
+    margin-block-end: 2.5rem;
+  }
+
   .diario-article__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
   }
 
   .diario-article__body {
     min-inline-size: 0;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    border-inline-start: 3px solid var(--brand-blue);
+    max-inline-size: 68ch;
   }
 
-  .diario-article__aside {
-    display: grid;
-    gap: 1rem;
-    position: sticky;
-    top: 6.5rem;
+  .diario-article__body :global(p) {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .diario-article__body :global(h2),
+  .diario-article__body :global(h3) {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   .diario-article__back {
     display: inline-block;
+    min-block-size: 44px;
+    margin-block-start: 2.5rem;
     padding: 0.85rem 1rem;
     border: 1px solid var(--border-card);
     color: var(--text-secondary);
@@ -229,17 +244,6 @@ const articleJsonLd = {
     color: var(--brand-blue);
   }
 
-  @media (max-width: 900px) {
-    .diario-article__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .diario-article__aside {
-      position: static;
-      grid-row: 1;
-    }
-  }
-
   @media (max-width: 480px) {
     .diario-article {
       padding-block: 1.5rem 3rem;
@@ -251,10 +255,6 @@ const articleJsonLd = {
 
     .diario-article__summary {
       font-size: 1.08rem;
-    }
-
-    .diario-article__body {
-      padding: 1.1rem;
     }
   }
 </style>

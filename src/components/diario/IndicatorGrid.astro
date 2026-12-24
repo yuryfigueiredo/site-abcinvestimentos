@@ -76,7 +76,10 @@ function isIsoDate(value: string): boolean {
   {dollarChangePct !== null && dollarChangePct !== undefined && Number.isFinite(dollarChangePct) && (
     <div class="indicator-panel__variation">
       <span>Variação do dólar / PTAX</span>
-      <strong>{formatPct(dollarChangePct)}</strong>
+      <strong class={dollarChangePct > 0 ? 'is-alta' : dollarChangePct < 0 ? 'is-baixa' : 'is-flat'}>
+        <span class="indicator-panel__arrow" aria-hidden="true">{dollarChangePct > 0 ? '▲' : dollarChangePct < 0 ? '▼' : '—'}</span>
+        {formatPct(dollarChangePct)}
+      </strong>
       <span>em relação à observação anterior</span>
     </div>
   )}
@@ -92,10 +95,9 @@ function isIsoDate(value: string): boolean {
 <style>
   .indicator-panel {
     padding: 1.35rem;
-    border: 1px solid var(--border-card);
-    border-radius: 1rem;
-    background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
-    box-shadow: var(--card-shadow);
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
   }
 
   .indicator-panel__head {
@@ -119,19 +121,19 @@ function isIsoDate(value: string): boolean {
 
   .indicator-list {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
   }
 
   .indicator-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .indicator-row:last-child {
-    border-block-end: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
+    background: var(--paper-trama);
   }
 
   .indicator-row dt,
@@ -141,7 +143,7 @@ function isIsoDate(value: string): boolean {
   }
 
   .indicator-row dd {
-    text-align: right;
+    text-align: start;
   }
 
   .indicator-row__label {
@@ -173,8 +175,9 @@ function isIsoDate(value: string): boolean {
     gap: 0.3rem;
     margin-block-start: 1rem;
     padding: 1rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
+    background: var(--paper-trama);
   }
 
   .indicator-panel__variation span {
@@ -187,6 +190,24 @@ function isIsoDate(value: string): boolean {
     font-family: var(--font-mono);
     font-size: 1.2rem;
     letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .indicator-panel__arrow {
+    font-size: 0.85em;
+    margin-inline-end: 0.35em;
+  }
+
+  .indicator-panel__variation .is-alta {
+    color: var(--alta);
+  }
+
+  .indicator-panel__variation .is-baixa {
+    color: var(--baixa);
+  }
+
+  .indicator-panel__variation .is-flat {
+    color: var(--ink-60);
   }
 
   .indicator-panel__empty,
