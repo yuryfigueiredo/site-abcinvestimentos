@@ -327,7 +327,7 @@ const guideJsonLd = {
 
   .post-highlight {
     padding: 1rem 1.2rem;
-    border-radius: 0.8rem;
+    border-radius: var(--radius-md);
     background: color-mix(in oklab, var(--brand-emerald) 12%, var(--bg-elevated));
     border-inline-start: 4px solid var(--brand-emerald);
     font-size: 0.94rem;
@@ -336,7 +336,7 @@ const guideJsonLd = {
   .post-tool-cta {
     margin-block-start: 2rem;
     padding: 1.4rem;
-    border-radius: 0.95rem;
+    border-radius: var(--radius-md);
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     display: flex;
@@ -398,7 +398,7 @@ const guideJsonLd = {
   .post-expert-tip {
     margin-block: 1.5rem 2rem;
     padding: 1rem 1.2rem;
-    border-radius: 0.8rem;
+    border-radius: var(--radius-md);
     background: color-mix(in oklab, var(--brand-blue) 8%, var(--bg-elevated));
     border-inline-start: 4px solid var(--brand-blue);
     font-size: 0.94rem;
@@ -437,7 +437,7 @@ const guideJsonLd = {
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.2rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-md);
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     text-decoration: none;
@@ -446,7 +446,7 @@ const guideJsonLd = {
 
   .related-card:hover {
     border-color: var(--brand-blue);
-    box-shadow: 0 2px 12px rgba(2, 132, 199, 0.08);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--azul) 8%, transparent);
   }
 
   .related-card h3 {
