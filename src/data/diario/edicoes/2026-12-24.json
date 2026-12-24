@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-24",
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T04:16:14.195Z",
+  "title": "Câmara divulga retrospectiva econômica, avança benefício tributário no Norte e Banco Central atualiza regras do SCR",
+  "summary": "A edição desta quinta-feira reúne três publicações oficiais sobre política fiscal, tributação regional e informações de crédito. A Câmara dos Deputados apresentou um balanço econômico do ano reunindo o acordo entre Mercosul e União Europeia, o ajuste fiscal, o programa Gás do Povo e a nova etapa do Desenrola, além de leis e projetos sobre microempreendedores individuais e combustíveis. Em outra frente legislativa, uma comissão aprovou proposta que estende o benefício tributário de áreas de livre comércio a todos os estados do Norte, texto que segue em análise na Casa. No sistema financeiro, o Banco Central editou instrução normativa que atualiza o leiaute e as instruções de preenchimento do documento de Dados de Risco de Crédito do Sistema de Informações de Créditos. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a taxa Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-22",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6568,
+        "observedOn": "2026-12-23",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.11830140372561795
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "camara-retrospectiva-economica-ajuste-fiscal",
+      "topic": "fiscal",
+      "headline": "Retrospectiva da Câmara destaca ajuste fiscal, acordo Mercosul e União Europeia e Desenrola",
+      "summary": "Publicação oficial da Câmara dos Deputados reuniu o balanço econômico do ano legislativo, destacando a aprovação do acordo entre Mercosul e União Europeia, o projeto de ajuste fiscal, o programa Gás do Povo e a nova etapa do Desenrola. O levantamento também cita medidas e projetos sobre microempreendedores individuais, seguro à exportação, cacau no chocolate, farmácias em supermercados, reciclagem e combustíveis.",
+      "whyItMatters": "Revisar o pacote de medidas econômicas aprovadas no ano ajuda o investidor e o consumidor a enxergar o quadro geral de regras fiscais, comércio exterior e crédito ao consumo, separando temas já concluídos de pautas que ainda dependem de regulamentação ou sanção.",
+      "sourceIds": [
+        "src-d707f0c7287dcdfce0db6ea2"
+      ]
+    },
+    {
+      "id": "camara-beneficio-tributario-estados-norte",
+      "topic": "fiscal",
+      "headline": "Comissão aprova benefício tributário de áreas de livre comércio para todos os estados do Norte",
+      "summary": "Notícia oficial da Câmara dos Deputados informa que uma comissão aprovou projeto que estende o benefício tributário concedido às áreas de livre comércio para todos os estados da região Norte. De acordo com a publicação, a proposta segue em análise na Câmara.",
+      "whyItMatters": "Incentivos tributários regionais interferem no custo de operação de empresas, na competitividade local e na arrecadação pública. Por estar ainda em análise de comissão e não virar lei de imediato, o ponto relevante é acompanhar a tramitação e eventuais alterações no texto antes de projetar efeitos.",
+      "sourceIds": [
+        "src-6f7e228c24f3ea6ec330c07c"
+      ]
+    },
+    {
+      "id": "bcb-instrucao-normativa-scr-risco-credito",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central atualiza leiaute e instruções de preenchimento do registro de risco de crédito",
+      "summary": "O Banco Central editou instrução normativa que altera as instruções de preenchimento, o leiaute e as orientações de programas públicos do documento de Dados de Risco de Crédito enviado ao Sistema de Informações de Créditos, o SCR, previsto em norma anterior da autarquia.",
+      "whyItMatters": "O Sistema de Informações de Créditos é a base oficial usada pela supervisão financeira e pelas instituições para avaliar exposição e risco de crédito na economia. Ajustes técnicos no leiaute não mudam produtos de investimento diretamente, mas preservam a qualidade dos dados que sustentam a estabilidade do mercado de crédito.",
+      "sourceIds": [
+        "src-275881acdbc7333ff8e135a0"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-275881acdbc7333ff8e135a0",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Instrução Normativa BCB N° 800 de 23/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=800&tipo=Instru%C3%A7%C3%A3o+Normativa+BCB",
+      "publishedAt": "2026-12-23T19:46:50.000Z",
+      "retrievedAt": "2026-12-24T04:16:14.195Z"
+    },
+    {
+      "id": "src-6f7e228c24f3ea6ec330c07c",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Comissão aprova projeto que estende benefício tributário de áreas de livre comércio a todos os estados do Norte",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1332441-comissao-aprova-projeto-que-estende-beneficio-tributario-de-areas-de-livre-comercio-a-todos-os-estados-do-norte",
+      "publishedAt": "2026-12-23T18:31:00.000Z",
+      "retrievedAt": "2026-12-24T04:16:14.195Z"
+    },
+    {
+      "id": "src-d707f0c7287dcdfce0db6ea2",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Retrospectiva 2026: Câmara aprova acordo Mercosul-UE, ajuste fiscal, Gás do Povo e Desenrola 3.0",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1332186-retrospectiva-2026-camara-aprova-acordo-mercosul-ue-ajuste-fiscal-gas-do-povo-e-desenrola-3-0",
+      "publishedAt": "2026-12-23T13:13:00.000Z",
+      "retrievedAt": "2026-12-24T04:16:14.195Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Câmara dos Deputados divulgou retrospectiva econômica destacando a aprovação do acordo entre Mercosul e União Europeia, do ajuste fiscal, do programa Gás do Povo e da nova etapa do Desenrola, além de leis e projetos envolvendo microempreendedores individuais, exportações e combustíveis. Em paralelo, uma comissão da Casa aprovou projeto que estende o benefício tributário de áreas de livre comércio a todos os estados do Norte, proposta que segue em tramitação. No âmbito regulatório, o Banco Central publicou instrução normativa atualizando instruções e leiaute do documento de Dados de Risco de Crédito do Sistema de Informações de Créditos.",
+    "whyItMatters": "As três publicações oferecem um panorama de encerramento de ano sobre política fiscal, incentivos tributários e qualidade da informação de crédito. O balanço legislativo mostra o volume de temas econômicos que passaram pela Câmara, a proposta regional reforça a atenção sobre arrecadação e incentivos em tramitação e a atualização do Banco Central fortalece o monitoramento de risco no sistema financeiro. O conteúdo é estritamente educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Releia a retrospectiva econômica da Câmara para separar quais medidas já viraram lei e quais ainda seguem em tramitação ou sanção.",
+      "Acompanhe o avanço do projeto de benefício tributário para os estados do Norte nas próximas etapas legislativas.",
+      "Observe no painel factual os valores atualizados do CDI e do dólar em comparação às leituras anteriores da renda fixa."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.6",
+    "allowlistVersion": "1.4.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
