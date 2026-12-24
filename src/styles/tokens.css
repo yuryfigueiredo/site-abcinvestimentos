@@ -1,0 +1,39 @@
+/* ==========================================================================
+   ABC Investimentos — Sistema Editorial (Jornal Financeiro)
+   Fonte de verdade dos tokens: docs/superpowers/specs/2026-12-24-redesign-editorial-design.md
+   ========================================================================== */
+
+:root {
+  /* Paleta canônica */
+  --paper: #FBF7EF;        /* fundo do site */
+  --paper-trama: #F3EBDD;  /* cards, faixas, zebra */
+  --ink: #1C1917;          /* tinta: texto e faixas invertidas */
+  --ink-60: #57534E;       /* texto secundário (≥4.5:1 sobre paper) */
+  --regua: #E3DAC8;        /* bordas, filetes, divisores */
+  --azul: #0A6690;         /* CTA e links */
+  --azul-noite: #084E6F;   /* hover de CTA/link */
+  --alta: #1F7A4C;         /* variação positiva */
+  --baixa: #B3261E;        /* variação negativa (sempre com sinal/ícone) */
+  --dourado: #A9852F;      /* exclusivo para produto pago */
+
+  /* Tipografia */
+  --font-display: 'Spectral', 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala espacial 4/8 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Raios e elevação */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-raised: 0 6px 18px -8px rgba(28, 25, 23, 0.18);
+}

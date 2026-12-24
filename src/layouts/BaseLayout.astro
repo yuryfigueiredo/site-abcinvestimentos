@@ -87,16 +87,16 @@ const siteJsonLd = {
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme="dark" itemscope itemtype="https://schema.org/WebSite">
+<html lang="pt-BR" data-theme="light" itemscope itemtype="https://schema.org/WebSite">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Meta color-scheme & Script inline anti-FOUC para sincronização perfeita de tema -->
-    <meta name="color-scheme" content="dark" />
+    <!-- Meta color-scheme & Script inline anti-FOUC: padrão papel; dark só para quem escolheu -->
+    <meta name="color-scheme" content="light" />
     <script is:inline>
       try {
         const savedScheme = localStorage.getItem('color-scheme');
-        const resolved = savedScheme === 'light' ? 'light' : 'dark';
+        const resolved = savedScheme === 'dark' ? 'dark' : 'light';
         document.querySelector('meta[name="color-scheme"]').content = resolved;
         document.documentElement.dataset.theme = resolved;
       } catch (e) {}
@@ -217,10 +217,10 @@ const siteJsonLd = {
     <!-- Dados Estruturados: Organização & WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
 
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <!-- Google Fonts: Spectral (títulos) · IBM Plex Sans (corpo) · Inter (fallback) · JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
     <!-- O Google lê BMP/GIF/ICO/PNG/JPEG/PPM/TIFF e ignora SVG; um data: URI não tem
          URL para o Googlebot-Image buscar. O raster é o sinal que chega ao Search, o
