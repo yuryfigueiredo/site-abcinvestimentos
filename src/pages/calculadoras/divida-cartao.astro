@@ -302,14 +302,14 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
           ? `
         <tr>
           <th scope="row">Mês ${row.mes}</th>
-          <td colspan="4" style="color: #10b981; font-weight: 700; text-align: center;">Dívida quitada</td>
+          <td colspan="4" style="color: var(--alta); font-weight: 700; text-align: center;">Dívida quitada</td>
         </tr>
       `
           : `
         <tr>
           <th scope="row">Mês ${row.mes}</th>
           <td>${formatBRL(row.saldoDevedor)}</td>
-          <td style="color: #ef4444; font-weight: 700;">+ ${formatBRL(row.jurosMes)}</td>
+          <td style="color: var(--baixa); font-weight: 700;">+ ${formatBRL(row.jurosMes)}</td>
           <td>${formatBRL(row.pagamentoMinimo)}</td>
           <td style="font-weight: 700;">${formatBRL(row.saldoAposPagamento)}</td>
         </tr>
@@ -324,7 +324,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
     totalRow.innerHTML = `
       <th scope="row">Total em 12 meses</th>
       <td>—</td>
-      <td style="color: #ef4444;">+ ${formatBRL(custoJuros)}</td>
+      <td style="color: var(--baixa);">+ ${formatBRL(custoJuros)}</td>
       <td>${formatBRL(totalPago)}</td>
       <td>${formatBRL(saldoFinal)}</td>
     `;
@@ -418,7 +418,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
 
   .dc-info-box strong {
     display: block;
-    color: #ef4444;
+    color: var(--baixa);
     font-size: 0.88rem;
     margin-bottom: 0.35rem;
   }
@@ -477,7 +477,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
   }
 
   .comparison-value--bad {
-    color: #ef4444;
+    color: var(--baixa);
   }
 
   .comparison-divider {
@@ -512,7 +512,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
 
   .comparison-result-value {
     font-size: 1.1rem;
-    color: #ef4444;
+    color: var(--baixa);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
@@ -524,7 +524,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
     background: rgba(16, 185, 129, 0.08);
     border: 1px solid rgba(16, 185, 129, 0.25);
     font-size: 0.8rem;
-    color: #10b981;
+    color: var(--alta);
     line-height: 1.5;
   }
 
@@ -547,8 +547,8 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
   }
 
   .kpi-highlight {
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.06), var(--bg-surface));
-    border-color: rgba(2, 132, 199, 0.28);
+    background: linear-gradient(145deg, var(--paper), var(--bg-surface));
+    border-color: var(--azul);
   }
 
   .kpi-label {
@@ -558,7 +558,7 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
   }
 
   .kpi-value {
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }

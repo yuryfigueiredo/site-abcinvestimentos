@@ -301,7 +301,7 @@ const indicators = await getIndicators();
     gap: 0.25rem;
   }
   .kpi-highlight {
-    border-color: rgba(2, 132, 199, 0.28);
+    border-color: var(--azul);
   }
   .kpi-label {
     font-size: 0.78rem;
@@ -309,8 +309,9 @@ const indicators = await getIndicators();
     font-weight: 600;
   }
   .kpi-value {
-    font-size: 1.38rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   .kpi-emerald .kpi-value {
     color: var(--text-primary);
@@ -339,7 +340,7 @@ const indicators = await getIndicators();
   }
   .progress-fill {
     block-size: 100%;
-    background: linear-gradient(90deg, #10b981, #34d399);
+    background: var(--alta);
     transition: width 0.25s ease;
   }
   .profile-note {

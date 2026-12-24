@@ -407,10 +407,10 @@ const indicators = await getIndicators();
   .kpi-highlight {
     background: linear-gradient(
       145deg,
-      rgba(56, 189, 248, 0.06),
+      var(--paper),
       var(--bg-surface)
     );
-    border-color: rgba(2, 132, 199, 0.28);
+    border-color: var(--azul);
   }
 
   .kpi-label {
@@ -420,7 +420,7 @@ const indicators = await getIndicators();
   }
 
   .kpi-value {
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
@@ -477,7 +477,7 @@ const indicators = await getIndicators();
   }
 
   .comp-fill-invested {
-    background: #3b82f6;
+    background: var(--azul);
     transition: width 0.2s ease;
   }
 

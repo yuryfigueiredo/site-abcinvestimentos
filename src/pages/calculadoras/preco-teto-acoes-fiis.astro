@@ -198,7 +198,7 @@ const calc = CALCULATORS.find((c) => c.slug === 'preco-teto-acoes-fiis')!;
     gap: 0.25rem;
   }
   .kpi-highlight {
-    border-color: rgba(2, 132, 199, 0.28);
+    border-color: var(--azul);
   }
   .kpi-label {
     font-size: 0.78rem;
@@ -206,8 +206,9 @@ const calc = CALCULATORS.find((c) => c.slug === 'preco-teto-acoes-fiis')!;
     font-weight: 600;
   }
   .kpi-value {
-    font-size: 1.38rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   .kpi-emerald .kpi-value {
     color: var(--text-primary);

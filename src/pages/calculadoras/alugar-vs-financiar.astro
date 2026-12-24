@@ -249,7 +249,7 @@ const calc = CALCULATORS.find((c) => c.slug === 'alugar-vs-financiar')!;
     gap: 0.9rem;
     padding: 1.2rem;
     border-radius: 0.95rem;
-    border: 1px solid rgba(2, 132, 199, 0.28);
+    border: 1px solid var(--azul);
     background: var(--bg-elevated);
     margin-block-end: 1.25rem;
   }
@@ -281,8 +281,9 @@ const calc = CALCULATORS.find((c) => c.slug === 'alugar-vs-financiar')!;
     font-weight: 600;
   }
   .kpi-value {
-    font-size: 1.25rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   .kpi-emerald .kpi-value {
     color: var(--text-primary);

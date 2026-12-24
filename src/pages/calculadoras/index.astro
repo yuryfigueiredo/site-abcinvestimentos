@@ -50,16 +50,16 @@ const pageDescription = `Simule juros compostos, CDB vs. LCI, dividendos, reserv
           {CALCULATORS.map((calc) => (
             <a
               href={`/calculadoras/${calc.slug}`}
-              class="abc-block abc-bg-white abc-border abc-border-gray-200 abc-rounded-lg abc-p-6 hover:abc-border-abc-blue hover:abc-shadow-md abc-transition"
+              class="calc-card"
             >
               <span class="badge-pill">{calc.badge}</span>
-              <div class="abc-text-xl abc-font-semibold abc-text-gray-900 abc-mt-4 abc-mb-2">
+              <div class="calc-card__title">
                 {calc.shortTitle}
               </div>
-              <p class="abc-text-sm abc-text-gray-600 abc-leading-relaxed">
+              <p class="calc-card__desc">
                 {calc.subtitle}
               </p>
-              <div class="abc-text-sm abc-text-abc-blue abc-mt-4">Abrir simulador →</div>
+              <div class="calc-card__cta">Abrir simulador →</div>
             </a>
           ))}
         </div>
@@ -77,12 +77,12 @@ const pageDescription = `Simule juros compostos, CDB vs. LCI, dividendos, reserv
             popularAmounts.map((amount) => (
               <a
                 href={`/quanto-rende/${product.slug}/${amount.slug}`}
-                class="abc-block abc-bg-white abc-border abc-border-gray-200 abc-rounded-lg abc-p-4 hover:abc-border-abc-blue abc-transition"
+                class="calc-card calc-card--compact"
               >
-                <div class="abc-font-semibold abc-text-gray-900">
+                <div class="calc-card__title calc-card__title--sm">
                   Quanto rende {amount.displayText} em {product.name}
                 </div>
-                <div class="abc-text-sm abc-text-green-600 abc-font-semibold abc-mt-2">
+                <div class="calc-card__value">
                   {formatBRL(calculateReturns(amount.value, product, indicators, 12).netReturn, 0)} líquidos em 12 meses
                 </div>
               </a>
@@ -132,3 +132,58 @@ const pageDescription = `Simule juros compostos, CDB vs. LCI, dividendos, reserv
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .calc-card {
+    display: block;
+    padding: 1.5rem;
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
+    background: var(--paper-trama);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .calc-card:hover {
+    border-color: var(--azul);
+  }
+
+  .calc-card__title {
+    margin-block: 1rem 0.5rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .calc-card__desc {
+    margin: 0;
+    color: var(--ink-60);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .calc-card__cta {
+    margin-block-start: 1rem;
+    color: var(--azul);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .calc-card--compact {
+    padding: 1rem 1.1rem;
+  }
+
+  .calc-card__title--sm {
+    margin-block: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .calc-card__value {
+    color: var(--alta);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
