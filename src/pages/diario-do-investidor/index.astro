@@ -131,7 +131,7 @@ const collectionJsonLd = {
             </p>
             <a
               href="/planilha-abc"
-              style="display: inline-block; padding: 0.5rem 1rem; border-radius: 10px; background: var(--brand-blue, #2563eb); color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none;"
+              style="display: inline-block; padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: var(--azul); color: var(--paper); font-size: 0.88rem; font-weight: 600; text-decoration: none;"
             >
               Conhecer a Planilha →
             </a>
@@ -241,7 +241,9 @@ const collectionJsonLd = {
   .edition-card {
     min-inline-size: 0;
     padding: clamp(1.25rem, 3vw, 2rem);
-    border-inline-start: 3px solid var(--brand-blue);
+    background: var(--paper-trama);
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
   }
 
   .edition-card__header {
@@ -259,11 +261,20 @@ const collectionJsonLd = {
     text-transform: uppercase;
   }
 
+  .edition-card__meta time {
+    color: var(--azul);
+    font-weight: 700;
+  }
+
   .edition-card__status {
     padding: 0.2rem 0.45rem;
-    border: 1px solid var(--border-hover);
+    background: var(--paper);
+    border: 1px solid var(--regua);
+    border-radius: var(--radius-sm);
     color: var(--text-secondary);
     font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
   .edition-card__status[data-status='material'] {
