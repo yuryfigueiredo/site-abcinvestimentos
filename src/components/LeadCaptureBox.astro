@@ -58,8 +58,8 @@ const {
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: var(--brand-blue, #2563eb);
-    border: 1px solid var(--brand-blue, #2563eb);
+    color: var(--azul);
+    border: 1px solid var(--azul);
     border-radius: 999px;
     padding: 0.2rem 0.6rem;
   }
@@ -72,7 +72,7 @@ const {
   .lead-capture-desc {
     font-size: 0.88rem;
     margin: 0;
-    color: var(--text-secondary, #6b7280);
+    color: var(--ink-60);
   }
   .lead-capture-form {
     display: flex;
@@ -84,18 +84,18 @@ const {
     flex: 1 1 12rem;
     min-width: 0;
     padding: 0.6rem 0.8rem;
-    border-radius: 10px;
-    border: 1px solid var(--border-card, rgba(127, 127, 127, 0.4));
-    background: var(--bg-input, rgba(127, 127, 127, 0.08));
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--regua);
+    background: var(--paper);
     color: var(--text-primary, inherit);
     font-size: 0.9rem;
   }
   .lead-capture-btn {
     padding: 0.6rem 1.1rem;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     border: none;
-    background: var(--brand-blue, #2563eb);
-    color: #fff;
+    background: var(--azul);
+    color: var(--paper);
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
@@ -109,15 +109,15 @@ const {
     margin: 0;
   }
   .lead-capture-status.is-ok {
-    color: #16a34a;
+    color: var(--alta);
   }
   .lead-capture-status.is-error {
-    color: #dc2626;
+    color: var(--baixa);
   }
   .lead-capture-privacy {
     font-size: 0.75rem;
     margin: 0;
-    color: var(--text-secondary, #6b7280);
+    color: var(--ink-60);
   }
   .lead-capture-privacy a {
     color: inherit;

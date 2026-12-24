@@ -117,7 +117,7 @@ const tabs = [
           </div>
 
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-            <a href={mainProduct.checkoutUrl} class="btn btn-primary" style="padding: 0.9rem 1.6rem; font-size: 1rem;">
+            <a href={mainProduct.checkoutUrl} class="btn btn-pro" style="padding: 0.9rem 1.6rem; font-size: 1rem;">
               Adquirir Planilha Completa por {mainProduct.price} →
             </a>
           </div>
@@ -128,7 +128,7 @@ const tabs = [
         </div>
 
         <!-- Card de Preview Interativo / Resumo da Oferta -->
-        <div class="calc-panel" style="border-color: var(--border-card); background: var(--glass-elevated);">
+        <div class="calc-panel" style="border-color: var(--border-card); background: var(--paper-trama);">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-subtle);">
             <div>
               <span class="badge-pill">Versão 2026.1</span>
@@ -143,7 +143,7 @@ const tabs = [
           <a
             href={mainProduct.checkoutUrl}
             aria-label="Ver a capa da Planilha ABC e adquirir com acesso imediato"
-            style="display: block; margin-bottom: 1.25rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); transition: transform 0.25s ease, box-shadow 0.25s ease;"
+            style="display: block; margin-bottom: 1.25rem; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); transition: transform 0.25s ease, box-shadow 0.25s ease;"
           >
             <img
               src="/capa-kiwify-planilha-abc.jpg"
@@ -271,7 +271,7 @@ const tabs = [
               rel="noopener noreferrer"
               data-product-id="planilha-pro-2"
               aria-label={`Ver a capa da ${pro2.title} e adquirir com acesso imediato`}
-              style="display: block; margin-top: 0.85rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); transition: transform 0.25s ease, box-shadow 0.25s ease;"
+              style="display: block; margin-top: 0.85rem; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); transition: transform 0.25s ease, box-shadow 0.25s ease;"
             >
               <img
                 src={pro2.coverImage}
@@ -296,7 +296,7 @@ const tabs = [
               <li>✓ <strong>2 arquivos separados:</strong> Template 100% limpo + Exemplo preenchido</li>
             </ul>
             <p style="font-size: 1.35rem; font-weight: 700; color: var(--brand-blue); margin: 0 0 0.5rem;">{pro2Price}</p>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 1.1rem; padding: 0.75rem 1rem; border-radius: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border-subtle);">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0 0 1.1rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border-subtle);">
               💡 <strong>Dica de economia:</strong> ao adquirir a Planilha #1 (50/30/20) acima, você pode adicionar a PRO #2 no checkout como Order Bump por apenas <strong>+R$ {pro2.orderBumpPrice.toFixed(2).replace('.', ',')}</strong>.
             </p>
             <a
@@ -304,7 +304,7 @@ const tabs = [
               target="_blank"
               rel="noopener noreferrer"
               data-product-id="planilha-pro-2"
-              class="btn btn-primary"
+              class="btn btn-pro"
               style="display: inline-block;"
             >
               Adquirir Planilha PRO #2 por {pro2Price} →
@@ -372,7 +372,7 @@ const tabs = [
         <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem;">
           <a
             href={mainProduct.checkoutUrl}
-            class="btn btn-primary"
+            class="btn btn-pro"
             style="padding: 0.95rem 2rem; font-size: 1.05rem;"
           >
             Adquirir Planilha Completa por {mainProduct.price} →
