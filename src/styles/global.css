@@ -126,6 +126,21 @@ html[data-theme="dark"] {
   --card-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
   --header-bg: rgba(10, 15, 29, 0.84);
   --header-stuck-bg: rgba(10, 15, 29, 0.95);
+
+  /* Tokens editoriais canônicos: sem isto, componentes que pintam var(--ink)
+     ou var(--paper-trama) direto ficam invisíveis no tema escuro opt-in.
+     --azul/--azul-noite ficam em azul-médio que passa 4.5:1 nos dois papéis
+     (texto sobre canvas escuro e fundo sob texto branco). */
+  --paper: #0a0f1d;
+  --paper-trama: #101729;
+  --ink: #f5f1e8;
+  --ink-60: #a8a29e;
+  --regua: #26314d;
+  --azul: #2e9bd6;
+  --azul-noite: #1e86c0;
+  --alta: #34d399;
+  --baixa: #f87171;
+  --dourado: #8a6a24;
 }
 
 /* Modo Claro Explícito — igual ao padrão papel (mantido para o toggle salvo) */

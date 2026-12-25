@@ -124,7 +124,7 @@ const pageDescription = `Simule juros compostos, CDB vs. LCI, dividendos, reserv
           <a href="/planilha-abc" class="abc-bg-white abc-text-abc-blue abc-px-6 abc-py-3 abc-rounded-lg abc-font-semibold hover:abc-bg-gray-100 abc-transition">
             Conhecer a Planilha ABC
           </a>
-          <a href="/guia" class="abc-px-6 abc-py-3 abc-rounded-lg abc-font-semibold abc-border abc-border-gray-200 abc-text-white hover:abc-bg-gray-100 abc-transition">
+          <a href="/guia" class="cta-ghost abc-px-6 abc-py-3 abc-rounded-lg abc-font-semibold">
             Ler o Guia do Investidor
           </a>
         </div>
@@ -185,5 +185,19 @@ const pageDescription = `Simule juros compostos, CDB vs. LCI, dividendos, reserv
     font-size: 0.9rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Banda azul = superfície de tinta fixa (padrão do Header): o texto claro
+     não pode seguir a virada de tema, senão escurece sobre o azul no dark. */
+  .cta-ghost {
+    color: #fbf7ef;
+    border: 1px solid color-mix(in srgb, #fbf7ef 55%, transparent);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .cta-ghost:hover {
+    color: #fbf7ef;
+    background: color-mix(in srgb, #fbf7ef 14%, transparent);
   }
 </style>

@@ -2330,6 +2330,13 @@ const indicators = await getIndicators();---
     box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.12);
   }
 
+  :root[data-theme="light"] .lead-sparkle-badge,
+  html[data-theme="light"] .lead-sparkle-badge {
+    color: var(--azul-noite);
+    background: var(--paper-trama);
+    border: 1px solid var(--regua);
+  }
+
   .lead-sparkle-badge {
     display: inline-flex;
     align-items: center;
