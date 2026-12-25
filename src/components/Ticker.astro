@@ -496,7 +496,12 @@ const dolarChars = splitNumberChars(d.dolar);
 
 <style>
   .ticker-bar {
-    background: var(--ink);
+    /* Painel Solari escuro nos dois temas: --ink/--paper trocam de papel no
+       tema escuro e inverteriam a faixa (banda creme, dígito preto na placa). */
+    --ticker-board: #1c1917;
+    --ticker-ink: #fbf7ef;
+    --ticker-ink-soft: #f3ebdd;
+    background: var(--ticker-board);
     color: #a8a29e;
     border-bottom: 1px solid rgba(251, 247, 239, 0.1);
     font-size: 0.76rem;
@@ -572,7 +577,7 @@ const dolarChars = splitNumberChars(d.dolar);
 
   .badge-prefix {
     font-weight: 700;
-    color: var(--paper-trama);
+    color: var(--ticker-ink-soft);
     text-transform: uppercase;
     font-size: 0.66rem;
     letter-spacing: 0.05em;
@@ -599,7 +604,7 @@ const dolarChars = splitNumberChars(d.dolar);
   }
 
   a.ticker-pill:hover .ticker-label {
-    color: var(--paper-trama);
+    color: var(--ticker-ink-soft);
   }
 
   .ticker-label {
@@ -613,7 +618,7 @@ const dolarChars = splitNumberChars(d.dolar);
     display: inline-flex;
     align-items: center;
     gap: 0.26rem;
-    color: var(--paper);
+    color: var(--ticker-ink);
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.80rem;
     font-weight: 600;
@@ -668,7 +673,7 @@ const dolarChars = splitNumberChars(d.dolar);
     align-items: center;
     justify-content: center;
     line-height: 1;
-    color: var(--paper);
+    color: var(--ticker-ink);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform-origin: 50% 50%;
@@ -777,7 +782,7 @@ const dolarChars = splitNumberChars(d.dolar);
 
     .ticker-val::after {
       content: attr(data-prefix) attr(data-value) attr(data-suffix);
-      color: var(--paper);
+      color: var(--ticker-ink);
       font-family: var(--font-mono, 'JetBrains Mono', monospace);
       font-size: 0.82rem;
       font-weight: 600;

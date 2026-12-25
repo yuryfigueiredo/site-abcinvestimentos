@@ -17,7 +17,7 @@ const PALETA_CANONICA: Record<string, string> = {
   '--regua': '#E3DAC8',
   '--azul': '#0A6690',
   '--azul-noite': '#084E6F',
-  '--alta': '#1F7A4C',
+  '--alta': '#1C6E45',
   '--baixa': '#B3261E',
   '--dourado': '#A9852F',
 };

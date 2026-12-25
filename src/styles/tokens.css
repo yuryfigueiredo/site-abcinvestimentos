@@ -12,7 +12,8 @@
   --regua: #E3DAC8;        /* bordas, filetes, divisores */
   --azul: #0A6690;         /* CTA e links */
   --azul-noite: #084E6F;   /* hover de CTA/link */
-  --alta: #1F7A4C;         /* variação positiva */
+  --azul-board-ink: #fbf7ef; /* tinta sobre a chapa azul: fixa nos dois temas */
+  --alta: #1C6E45;         /* variação positiva (AA como tinta sobre a trama) */
   --baixa: #B3261E;        /* variação negativa (sempre com sinal/ícone) */
   --dourado: #A9852F;      /* exclusivo para produto pago */
 

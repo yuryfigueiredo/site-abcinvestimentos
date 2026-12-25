@@ -138,8 +138,8 @@ import { CALCULATORS } from '../data/calculators';
   .footer-mark {
     padding: 0.25rem 0.5rem;
     border-radius: 6px;
-    background: var(--azul);
-    color: var(--paper);
+    background: var(--azul-board);
+    color: var(--azul-board-ink);
     font-weight: 900;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -189,7 +189,13 @@ import { CALCULATORS } from '../data/calculators';
   }
 
   .footer-colophon {
-    background: var(--ink);
+    /* --ink vira creme no tema escuro e os cinzas fixos de dentro cairiam a
+       1.3:1 sobre a faixa. A faixa é escura nos dois temas, então tem tinta própria. */
+    --colophon-board: #1c1917;
+    --colophon-ink: #f3ebdd;
+    --colophon-ink-soft: #a8a29e;
+    background: var(--colophon-board);
+    color: var(--colophon-ink);
     margin-top: 2.5rem;
     padding-block: 1.75rem;
   }
@@ -198,7 +204,7 @@ import { CALCULATORS } from '../data/calculators';
     padding-top: 0;
     padding-bottom: 0.5rem;
     font-size: 0.78rem;
-    color: #a8a29e;
+    color: var(--colophon-ink-soft);
     line-height: 1.55;
     max-width: 640px;
   }
@@ -210,22 +216,22 @@ import { CALCULATORS } from '../data/calculators';
   }
 
   .footer-affiliate-disclaimer a:hover {
-    color: var(--paper-trama);
+    color: var(--colophon-ink);
   }
 
   .footer-legal-box {
     padding-top: 2rem;
     font-size: 0.8rem;
-    color: #a8a29e;
+    color: var(--colophon-ink-soft);
     line-height: 1.6;
   }
 
   .footer-legal-box strong {
-    color: var(--paper-trama);
+    color: var(--colophon-ink);
   }
 
   .footer-copy {
     margin-top: 1rem;
-    color: #a8a29e;
+    color: var(--colophon-ink-soft);
   }
 </style>

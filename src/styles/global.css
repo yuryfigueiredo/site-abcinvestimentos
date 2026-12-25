@@ -70,6 +70,8 @@
   --brand-primary: var(--azul);
   --brand-hover: var(--azul-noite);
   --brand-positive: var(--alta);
+  --azul-board: var(--azul);
+  --azul-board-noite: var(--azul-noite);
 
   --danger: var(--baixa);
   --danger-bg: #fbefec;
@@ -82,6 +84,8 @@
   --card-shadow: var(--shadow-card);
   --header-bg: rgba(251, 247, 239, 0.9);
   --header-stuck-bg: rgba(251, 247, 239, 0.97);
+  /* O azul do chip não é o brand-blue: no claro a placa de 20% comia o AA. */
+  --nav-diario-ink: var(--azul-noite);
 
   --brand-emerald: var(--ink);
   --brand-emerald-subtle: var(--paper-trama);
@@ -124,8 +128,13 @@ html[data-theme="dark"] {
   --pill-border: rgba(255, 255, 255, 0.1);
   --pill-text: #cbd5e1;
   --card-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
-  --header-bg: rgba(10, 15, 29, 0.84);
+  /* Nem o @container scroll-state nem a classe .is-stuck pegam sem JS, nem
+     antes do primeiro callback do observer: aí o pixel atrás do chip é o
+     conteúdo rolando, e com 0.84 o #38bdf8 lavava para 3.96:1 sob cartão branco.
+     Os dois estados do escuro têm o mesmo alpha por isso. */
+  --header-bg: rgba(10, 15, 29, 0.95);
   --header-stuck-bg: rgba(10, 15, 29, 0.95);
+  --nav-diario-ink: #38bdf8;
 
   /* Tokens editoriais canônicos: sem isto, componentes que pintam var(--ink)
      ou var(--paper-trama) direto ficam invisíveis no tema escuro opt-in.
@@ -138,9 +147,15 @@ html[data-theme="dark"] {
   --regua: #26314d;
   --azul: #2e9bd6;
   --azul-noite: #1e86c0;
+  /* --azul de texto clareia no escuro; a chapa sob porcelana tem de ficar
+     funda. No #2e9bd6 o texto claro caia a 2.9:1. Chapa = pixel do claro. */
+  --azul-board: #0a6690;
+  --azul-board-noite: #084e6f;
   --alta: #34d399;
   --baixa: #f87171;
-  --dourado: #8a6a24;
+  /* Chapa do produto pago sob tinta clara: #8a6a24 dava 4.47:1 e #7a5c1e
+     afastava demais da tela. --brand-gold não tem consumidor, só botão. */
+  --dourado: #82631f;
 }
 
 /* Modo Claro Explícito — igual ao padrão papel (mantido para o toggle salvo) */
@@ -165,6 +180,8 @@ html[data-theme="light"] {
   --brand-primary: var(--azul);
   --brand-hover: var(--azul-noite);
   --brand-positive: var(--alta);
+  --azul-board: var(--azul);
+  --azul-board-noite: var(--azul-noite);
 
   --danger: var(--baixa);
   --danger-bg: #fbefec;
@@ -177,6 +194,8 @@ html[data-theme="light"] {
   --card-shadow: var(--shadow-card);
   --header-bg: rgba(251, 247, 239, 0.9);
   --header-stuck-bg: rgba(251, 247, 239, 0.97);
+  /* O azul do chip não é o brand-blue: no claro a placa de 20% comia o AA. */
+  --nav-diario-ink: var(--azul-noite);
 
   scrollbar-color: var(--regua) var(--paper);
 }
@@ -396,7 +415,7 @@ button, input, select, textarea {
 }
 
 .btn-pro:hover {
-  background: color-mix(in srgb, var(--dourado) 88%, var(--ink));
+  background: color-mix(in srgb, var(--dourado) 95%, #000000);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -655,6 +674,7 @@ button, input, select, textarea {
 .data-table,
 .abc-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.88rem;
@@ -684,23 +704,25 @@ button, input, select, textarea {
 
 .data-table th,
 .abc-table th {
-  padding: 0.9rem 1.15rem;
+  padding: 0.8rem 0.7rem;
   font-size: 0.76rem;
   font-weight: 700;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-card);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .data-table td,
 .abc-table td {
-  padding: 0.85rem 1.15rem;
+  padding: 0.75rem 0.7rem;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.88rem;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -725,6 +747,88 @@ button, input, select, textarea {
 .data-table tr:last-child td,
 .abc-table tr:last-child td {
   border-bottom: none;
+}
+
+/* Na janela estreita cinco placas de moeda não cabem lado a lado: o número se
+   partiria no meio. Cada linha vira cartão e o rótulo da coluna vem das
+   --label-N declaradas no próprio <table>. Mesma faixa do portão mobile de 640px. */
+@media (max-width: 40rem) {
+  .data-table,
+  .abc-table {
+    table-layout: auto;
+  }
+
+  .data-table thead,
+  .abc-table thead {
+    display: none;
+  }
+
+  .data-table tbody tr,
+  .abc-table tbody tr {
+    display: block;
+    padding: 0.4rem 0 0.5rem;
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  .data-table tbody tr:last-child,
+  .abc-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td,
+  .abc-table td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 1.15rem;
+    border-bottom: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table td::before,
+  .abc-table td::before {
+    content: '';
+    flex: 0 1 auto;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .data-table td:nth-child(2)::before,
+  .abc-table td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+
+  .data-table td:nth-child(3)::before,
+  .abc-table td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+
+  .data-table td:nth-child(4)::before,
+  .abc-table td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+
+  .data-table td:nth-child(5)::before,
+  .abc-table td:nth-child(5)::before {
+    content: var(--label-5);
+  }
+
+  .data-table td:first-child,
+  .abc-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .data-table td:first-child::before,
+  .abc-table td:first-child::before {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -839,25 +943,6 @@ button, input, select, textarea {
     min-width: 0;
   }
 
-  /* Tabelas largas rolam dentro da moldura; o aviso evita que o usuário pense
-     que as colunas que faltam simplesmente não existem. */
-  .table-wrapper .abc-table caption::after {
-    content: "Deslize para o lado para ver todas as colunas →";
-    display: block;
-    margin-block-start: 0.3rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--text-muted);
-  }
-
-  .data-table th,
-  .abc-table th,
-  .data-table td,
-  .abc-table td {
-    padding-inline: 0.85rem;
-  }
 
   .data-table td,
   .abc-table td {
@@ -961,7 +1046,14 @@ ul.abc-grid {
 .abc-bg-white { background-color: var(--bg-card); }
 .abc-bg-gray-50 { background-color: var(--bg-elevated); }
 .abc-bg-gray-100 { background-color: var(--bg-elevated); }
-.abc-bg-abc-blue { background-color: var(--brand-primary); }
+/* A chapa azul é fixa nos dois temas, então a tinta por cima também tem de ser:
+   h1..h4 têm regra própria de cor, o branco do utilitário não herdava e sobrava
+   tinta quase preta sobre o azul (2.76:1). */
+.abc-bg-abc-blue { background-color: var(--azul-board); color: var(--azul-board-ink); }
+.abc-bg-abc-blue h1,
+.abc-bg-abc-blue h2,
+.abc-bg-abc-blue h3,
+.abc-bg-abc-blue h4 { color: var(--azul-board-ink); }
 .abc-bg-blue-50 { background-color: var(--bg-surface); background-color: color-mix(in srgb, var(--brand-blue) 10%, var(--bg-surface)); }
 .abc-bg-green-50 { background-color: var(--bg-surface); background-color: color-mix(in srgb, var(--brand-positive) 10%, var(--bg-surface)); }
 
