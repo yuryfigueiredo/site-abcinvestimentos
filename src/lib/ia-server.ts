@@ -157,7 +157,7 @@ function buildEducationalFallbackAnswer(question: string, selic = 13.75, cdi = 1
   }
 
   return {
-    answer: `**Análise Educativa (Cenário Brasil — Selic ${selic.toFixed(2)}% | CDI ${cdi.toFixed(2)}% | IPCA ${ipca.toFixed(2)}%):**\n\nPara tomar uma boa decisão financeira, siga a ordem dos **3 passos do método ABC**:\n1. **Passo A (Segurança):** Monte sua Reserva de Emergência em liquidez diária (Tesouro Selic ou CDB 100% CDI).\n2. **Passo B (Multiplicação):** Aproveite os juros compostos em títulos isentos (LCI/LCA) ou atrelados à inflação (Tesouro IPCA+) para proteger seu poder de compra.\n3. **Passo C (Renda Passiva):** Reinvista os proventos mensalmente para acelerar o efeito bola de neve rumo ao 1º milhão.`,
+    answer: `**Análise Educativa (Cenário Brasil — Selic ${selic.toFixed(2)}% | CDI ${cdi.toFixed(2)}% | IPCA ${ipca.toFixed(2)}%):**\n\nPara tomar uma boa decisão financeira, siga a ordem dos **3 níveis do método ABC**:\n1. **Nível A (Segurança):** Monte sua Reserva de Emergência em liquidez diária (Tesouro Selic ou CDB 100% CDI).\n2. **Nível B (Multiplicação):** Aproveite os juros compostos em títulos isentos (LCI/LCA) ou atrelados à inflação (Tesouro IPCA+) para proteger seu poder de compra.\n3. **Nível C (Renda Passiva):** Reinvista os proventos mensalmente para acelerar o efeito bola de neve rumo ao 1º milhão.`,
     suggestedTool: {
       label: 'Simular evolução na Calculadora do 1º Milhão',
       url: '/calculadoras/juros-compostos?inicial=5000&mensal=1000&anos=15',

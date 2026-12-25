@@ -791,10 +791,10 @@ A decisão não é apenas financeira, envolve aspectos emocionais de segurança 
   const answer = `**Diagnóstico Direto:**
 No cenário macroeconômico atual com **Selic a ${formatPct(selic)} a.a.** e **CDI a ${formatPct(cdi)} a.a.**, o investidor brasileiro tem uma oportunidade histórica na renda fixa conservadora com liquidez diária, permitindo acumular patrimônio sem correr riscos desnecessários.
 
-**Plano Prático em 3 Etapas para Alocar seu Capital:**
-1. **Passo 1 (Segurança Imediata):** Monte sua Reserva de Emergência (3 a 6 meses do seu custo de vida) em **Tesouro Selic** ou **CDB 100% do CDI** de liquidez diária.
-2. **Passo 2 (Ganho Real contra a Inflação):** Aloque 30% a 50% dos seus aportes em títulos atrelados ao **Tesouro IPCA+** para travar um ganho real líquido acima da inflação oficial (${formatPct(ipca12m)}).
-3. **Passo 3 (Geração de Renda Passiva):** Conforme sua base de segurança crescer, inicie posições graduais em **Fundos Imobiliários (FIIs)** e ações pagadoras de dividendos para receber proventos mensais isentos.
+**Plano Prático em 3 Níveis para Alocar seu Capital:**
+1. **Nível A (Alicerce & Reserva):** Monte sua Reserva de Emergência (3 a 6 meses do seu custo de vida) em **Tesouro Selic** ou **CDB 100% do CDI** de liquidez diária.
+2. **Nível B (Renda Fixa Inteligente):** Aloque 30% a 50% dos seus aportes em títulos atrelados ao **Tesouro IPCA+** para travar um ganho real líquido acima da inflação oficial (${formatPct(ipca12m)}).
+3. **Nível C (Renda Passiva):** Conforme sua base de segurança crescer, inicie posições graduais em **Fundos Imobiliários (FIIs)** e ações pagadoras de dividendos para receber proventos mensais isentos.
 
 **Ponto de Atenção Prático:**
 Evite concentrar patrimônio em um único banco ou produto financeiro. Aplique a **Regra 50/30/20** no seu orçamento mensal para garantir que pelo menos 20% da sua renda líquida seja aportada com disciplina todo mês.`;
@@ -836,6 +836,7 @@ export interface ChatHistoryItem {
 const SYSTEM_PROMPT =
   'Você é o consultor educativo do portal ABC Investimentos (abcinvestimentos.com.br). ' +
   'Responda em português do Brasil, didático e objetivo, com no máximo 150 palavras. ' +
+  'Ao descrever o método ABC use sempre Nível A, Nível B e Nível C; não chame de passo 1, passo 2 ou passo 3. ' +
   'Formato obrigatório: no máximo 3 blocos curtos (parágrafos ou até 5 tópicos com marcador). ' +
   'Entregue a resposta COMPLETA dentro desse limite: não abra listas, seções ou negrito que não vá fechar ' +
   'e termine sempre com uma frase final completa. Se o tema render mais detalhes, resuma o essencial ' +
