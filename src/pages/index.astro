@@ -1,30 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroIA from '../components/HeroIA.astro';
+import LeadCaptureBox from '../components/LeadCaptureBox.astro';
 import FinanceIcon from '../components/icons/FinanceIcon.astro';
 import { CALCULATORS } from '../data/calculators';
 import { GUIDES, GLOSSARY_TERMS } from '../data/guides';
 import { SITE_CONFIG } from '../config/site';
-import { getIndicators } from '../lib/indicators';
+import { buildEditionCover } from '../lib/diario/cover';
 import { latestEdition, readEditions } from '../lib/diario/store';
 
 const editions = readEditions();
 const latest = latestEdition(editions);
-const capaMaterial = latest.decision.status === 'material';
-const capaDateLong = new Date(`${latest.date}T12:00:00`).toLocaleDateString('pt-BR', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
-const d = await getIndicators();
-const capaIndicadores = [
-  { label: 'Selic', value: `${d.selic.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.a.` },
-  { label: 'CDI', value: `${d.cdi.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.a.` },
-  { label: 'IPCA 12m', value: `${d.ipca12m.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` },
-  { label: 'Dólar', value: `R$ ${d.dolar.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
-  { label: 'Poupança', value: `${d.poupanca.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% + TR` },
-];
+const cover = buildEditionCover(latest);
+
+// A ficha de jornal precisa do número grande e do afixo quieto em caixas
+// tipográficas diferentes. cover.ts entrega a string pronta ("13,75%",
+// "R$ 5,66") porque também alimenta o HeroIA, então a partida acontece aqui,
+// no consumo, e não no contrato de dados.
+function partirValor(valor: string) {
+  const m = valor.match(/^([^0-9]*)([\d.,\s]+)([^0-9]*)$/);
+  return m
+    ? { antes: m[1].trim(), numero: m[2].trim(), depois: m[3].trim() }
+    : { antes: '', numero: valor, depois: '' };
+}
 
 const COVER_GRADIENTS: Record<string, string> = {
   'psicologia-financeira': 'linear-gradient(135deg, #0f766e, #134e4a)',
@@ -105,50 +103,49 @@ const bookCovers = await fetchBookCovers();
 ---
 
 <BaseLayout>
-  <!-- 0. Capa de jornal: a edição do dia abre a home como manchete -->
-  <section class="capa" aria-label="Capa do Diário do Investidor de hoje">
+  <!-- 0. Capa de jornal: a edição mais recente abre a home como manchete -->
+  <section class="capa" aria-label={`Capa do Diário do Investidor de ${latest.date}`}>
     <div class="capa-inner">
       <p class="capa-dateline">
         <span class="capa-dateline-rule" aria-hidden="true"></span>
-        <span>{capaDateLong} · edição do dia</span>
+        <span>{cover.dateLong} · edição do dia</span>
         <span class="capa-dateline-rule" aria-hidden="true"></span>
       </p>
-      {capaMaterial ? (
-        <>
-          <a class="capa-manchete-link" href={`/diario-do-investidor/${latest.date}/`}>
-            <h1 class="capa-manchete">{latest.title}</h1>
-          </a>
-          <p class="capa-dek">{latest.summary}</p>
-        </>
-      ) : (
-        <>
-          <h1 class="capa-manchete">Um dia de mercado quieto na capa de hoje</h1>
-          <p class="capa-dek">
-            Nenhuma mudança material nas taxas oficiais. Ainda assim, os números do dia e o que fazer
-            com cada tipo de dinheiro parado.
-          </p>
-        </>
-      )}
+      <a class="capa-manchete-link" href={`/diario-do-investidor/${latest.date}/`}>
+        <h1 class="capa-manchete">{cover.title}</h1>
+      </a>
+      <p class="capa-dek">{cover.summary}</p>
       <p class="capa-byline">Por Yury Figueiredo · Diário do Investidor</p>
       <hr class="capa-filete" />
       <ul class="capa-indicadores">
-        {capaIndicadores.map((ind) => (
-          <li class="capa-ind-card">
-            <span class="capa-ind-label">{ind.label}</span>
-            <span class="capa-ind-value">{ind.value}</span>
-          </li>
-        ))}
+        {cover.indicators.map((ind) => {
+          const v = partirValor(ind.value);
+          return (
+            <li class="capa-ind-card">
+              <span class="capa-ind-label">{ind.label}</span>
+              <span class="capa-ind-row">
+                {v.antes && <span class="capa-ind-affix">{v.antes}</span>}
+                <span class="capa-ind-value">{v.numero}</span>
+                {v.depois && <span class="capa-ind-affix">{v.depois}</span>}
+                {ind.key === 'dolar' && cover.dollarChangePct !== null && (
+                  <span class:list={['capa-ind-change', cover.dollarChangePct < 0 ? 'is-down' : 'is-up']}>
+                    {cover.dollarChangePct < 0 ? '▼' : '▲'} {Math.abs(cover.dollarChangePct).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
+                  </span>
+                )}
+              </span>
+              <span class="capa-ind-date">
+                {ind.stale ? 'última leitura em' : 'atualizado em'} {ind.observedOn}
+              </span>
+            </li>
+          );
+        })}
       </ul>
-      <a class="capa-link" href="/diario-do-investidor/">Ver o Diário completo →</a>
+
+      <a class="capa-link" href={`/diario-do-investidor/${latest.date}/`}>Ver o Diário completo →</a>
     </div>
   </section>
 
-  <!-- 1. Hero Principal: Consultor IA + 4 Ferramentas + Métricas (Estilo Mais Retorno) -->
-  <HeroIA />
-
-  <div class="hero-social-proof">
-    <span class="social-proof-text">Sem cadastro e sem e-mail — taxas oficiais do Banco Central</span>
-  </div>
+  <HeroIA editionDate={latest.date} suggestions={cover.suggestions} indicators={cover.indicators} />
 
   <!-- 2. Catálogo de Todas as Ferramentas Gratuitas -->
   <section class="section" id="ferramentas">
@@ -266,9 +263,9 @@ const bookCovers = await fetchBookCovers();
         {(['A', 'B', 'C'] as const).map((lvl) => {
           const levelGuides = GUIDES.filter((g) => g.level === lvl);
           const titles = {
-            A: 'Passo A — Reserva & Poupança',
-            B: 'Passo B — Renda Fixa & Inflação',
-            C: 'Passo C — Dividendos & FIIs',
+            A: 'Reserva & Poupança',
+            B: 'Renda Fixa & Inflação',
+            C: 'Dividendos & FIIs',
           };
           return (
             <div class="level-card">
@@ -343,7 +340,20 @@ const bookCovers = await fetchBookCovers();
     </div>
   </section>
 
-  <!-- 6. Conformidade Legal & Ausência de Vínculo -->
+  <!-- 6. Resumo diário por e-mail -->
+  <section class="section" style="padding-top: 1rem; padding-bottom: 2rem;">
+    <div class="container">
+      <LeadCaptureBox
+        source="home-diario"
+        title="Receba o resumo do dia no seu e-mail"
+        description="Toda manhã, os números que movem seu dinheiro — sem ruído."
+        buttonLabel="Quero receber"
+        placeholder="Seu melhor e-mail"
+      />
+    </div>
+  </section>
+
+  <!-- 7. Conformidade Legal & Ausência de Vínculo -->
   <section class="section" style="padding-top: 1rem; padding-bottom: 3.5rem;">
     <div class="container">
       <div class="disclaimer-panel">
@@ -359,6 +369,7 @@ const bookCovers = await fetchBookCovers();
   /* Capa de jornal (Lote B) */
   .capa {
     padding-top: 2.5rem;
+    padding-bottom: 3rem;
   }
 
   .capa-inner {
@@ -406,9 +417,9 @@ const bookCovers = await fetchBookCovers();
 
   .capa-dek {
     color: var(--ink-60);
-    font-size: 1.05rem;
-    line-height: 1.6;
-    max-width: 56ch;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 78ch;
     margin: 0 0 1rem;
   }
 
@@ -421,26 +432,31 @@ const bookCovers = await fetchBookCovers();
   .capa-filete {
     border: 0;
     border-top: 2px solid var(--ink);
-    margin: 0 0 1.5rem;
+    /* O respiro entre a régua e os rótulos mora no card: assim o
+       filete vertical das colunas nasce da régua em vez de flutuar abaixo. */
+    margin: 0;
   }
 
   .capa-indicadores {
     list-style: none;
     padding: 0;
-    margin: 0 0 1.25rem;
+    margin: 0 0 2rem;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.9rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  /* Ficha de jornal: sem caixa, sem fundo. Quem separa as colunas é o filete,
+     e o filete de cima já é o .capa-filete de 2px que fecha o cabeçalho. */
   .capa-ind-card {
-    background: var(--paper-trama);
-    border: 1px solid var(--regua);
-    border-radius: var(--radius-sm);
-    padding: 0.85rem 1rem;
+    padding-top: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.5rem;
+  }
+
+  .capa-ind-card + .capa-ind-card {
+    border-left: 1px solid var(--regua);
+    padding-left: 1.6rem;
   }
 
   .capa-ind-label {
@@ -451,12 +467,50 @@ const bookCovers = await fetchBookCovers();
     letter-spacing: 0.06em;
   }
 
+  .capa-ind-row {
+    display: flex;
+    align-items: baseline;
+    /* 3px: a unidade pertence ao número, não é um item aparte. */
+    gap: 0.19rem;
+  }
+
   .capa-ind-value {
     font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.7rem;
+    line-height: 1.05;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
+  }
+
+  .capa-ind-affix {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--ink-60);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .capa-ind-change {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.81rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .capa-ind-change.is-down {
+    color: var(--baixa);
+  }
+
+  .capa-ind-change.is-up {
+    color: var(--alta);
+  }
+
+  .capa-ind-date {
+    margin-top: auto;
+    color: var(--ink-60);
+    font-size: 0.7rem;
   }
 
   .capa-link {
@@ -475,13 +529,31 @@ const bookCovers = await fetchBookCovers();
 
   @media (max-width: 900px) {
     .capa-indicadores {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0;
+    }
+
+    /* Duas colunas: o filete acompanha a coluna da direita, não o vizinho. */
+    .capa-ind-card + .capa-ind-card {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .capa-ind-card:nth-child(even) {
+      border-left: 1px solid var(--regua);
+      padding-left: 1.6rem;
     }
   }
 
   @media (max-width: 480px) {
     .capa-indicadores {
       grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+
+    .capa-ind-card:nth-child(even) {
+      border-left: 0;
+      padding-left: 0;
     }
 
     .capa-dateline-rule {

@@ -1,104 +1,73 @@
 ---
-import { CALCULATORS } from '../data/calculators';
 import FinanceIcon from './icons/FinanceIcon.astro';
-import { getIndicators } from '../lib/indicators';
-import { formatPct } from '../lib/finance';
 
-const topFour = CALCULATORS.filter((c) => c.isTopFour);
-const freeToolsCount = CALCULATORS.length;
-const indicators = await getIndicators();---
+interface Props {
+  editionDate: string;
+  suggestions: string[];
+  indicators: Array<{ key: string; label: string; value: string }>;
+}
 
-<section class="hero-section" id="consultor-ia">
-  <!-- Canvas de Constelação Orbital (Estilo Mais Retorno) -->
+const { editionDate, suggestions, indicators } = Astro.props;
+const editionDateLong = new Date(`${editionDate}T12:00:00Z`).toLocaleDateString('pt-BR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const ambientIndicators = indicators.filter((indicator) => indicator.key !== 'dolar');
+---
+
+<section class="hero-section" id="consultor-ia" data-edition-date={editionDate} aria-labelledby="capa-ia-title">
   <canvas id="hero-constellation-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-
-  <!-- Tags Flutuantes de Mercado no Espaço Cósmico (taxas do BCB já no HTML; o script renova quando o Ticker traz dados novos) -->
   <div class="ambient-tags-layer" aria-hidden="true">
-    <span class="ambient-tag tag-pos-1"><span class="tag-dot"></span><span id="ambient-selic">Selic {formatPct(indicators.selic)}</span></span>
-    <span class="ambient-tag tag-pos-2"><span class="tag-dot"></span>Isenção IR • LCI/LCA</span>
-    <span class="ambient-tag tag-pos-3"><span class="tag-dot"></span><span id="ambient-cdi">CDI {formatPct(indicators.cdi)}</span></span>
-    <span class="ambient-tag tag-pos-4"><span class="tag-dot"></span>Liquidez Diária</span>
-    <span class="ambient-tag tag-pos-5"><span class="tag-dot"></span><span id="ambient-ipca">IPCA {formatPct(indicators.ipca12m)}</span></span>
-    <span class="ambient-tag tag-pos-6"><span class="tag-dot"></span>Renda Passiva</span>
+    {ambientIndicators.map((indicator) => (
+      <span class="ambient-tag"><span class="tag-dot"></span>{indicator.label} {indicator.value}</span>
+    ))}
+    <span class="ambient-tag"><span class="tag-dot"></span>Isenção IR • LCI/LCA</span>
+    <span class="ambient-tag"><span class="tag-dot"></span>Liquidez diária</span>
   </div>
 
   <div class="container hero-container">
-    <!-- Headline de Alto Impacto -->
     <div class="hero-headline">
-      <h2 class="hero-title">
-        Pesquise, compare e simule seus investimentos na mesma plataforma
-      </h2>
+      <div class="ia-authority-tag">
+        <span class="ia-spark-lead" aria-hidden="true">✦</span>
+        <strong class="ia-tag-title">IA especializada em finanças</strong>
+      </div>
+      <h2 class="hero-title" id="capa-ia-title">Pergunte à nossa IA sobre o dia de hoje</h2>
       <p class="hero-subtitle">
-        Calculadoras gratuitas, inteligência com dados oficiais do Banco Central e sem economês.
+        Ela lê a edição de {editionDateLong} e explica o que muda para o seu dinheiro — com os números
+        oficiais do Banco Central e a calculadora para simular.
       </p>
     </div>
 
-    <!-- Barra de Busca / Consultor IA em Cápsula (Padrão 68px Mais Retorno) -->
     <div class="search-capsule-wrapper">
-      <!-- Badge de Autoridade da IA Especialista Proprietária -->
-      <div class="ia-authority-tag" aria-label="Tecnologia Especializada">
-        <span class="ia-spark-lead">✨</span>
-        <strong class="ia-tag-title">IA Especialista ABC</strong>
-        <span class="ia-tag-sep">•</span>
-        <span class="ia-tag-desc">Treinada para o investidor brasileiro com taxas do Banco Central e regras 2026</span>
-      </div>
-
       <form id="hero-ia-form" class="search-capsule" role="search">
-        <label for="hero-ia-input" class="sr-only">Digite sua dúvida ou simulação</label>
-        <div class="search-icon-wrap" aria-hidden="true">
-          <FinanceIcon name="search" size={22} />
-        </div>
+        <label for="hero-ia-input" class="sr-only">Pergunte sobre a edição de hoje</label>
+        <div class="search-icon-wrap" aria-hidden="true"><FinanceIcon name="search" size={22} /></div>
         <span class="search-divider" aria-hidden="true"></span>
         <input
           type="text"
           id="hero-ia-input"
           class="search-input"
-          placeholder="Pergunte sobre CDB, FIIs, Selic ou simule..."
+          placeholder="O que a edição de hoje muda para mim?"
           maxlength="300"
           inputmode="search"
           required
         />
-        <button type="submit" id="hero-ia-submit" class="search-submit-btn" aria-label="Consultar nossa IA Especialista">
+        <button type="submit" id="hero-ia-submit" class="search-submit-btn" aria-label="Enviar pergunta para a IA">
           <FinanceIcon name="sparkles" size={17} />
-          <span>Consultar IA Especialista</span>
+          <span>Consultar IA</span>
         </button>
       </form>
-      <label class="ia-consent-label">
-        <span>Ao pesquisar, você concorda com o uso desta conversa para treinar e melhorar a IA do ABC Investimentos.</span>
-        <a href="/privacidade">Saiba mais</a>
-      </label>
-      <p class="ia-daily-limit-hint" id="ia-daily-limit-hint">
-        3 consultas gratuitas de IA por dia — os {freeToolsCount} simuladores continuam 100% ilimitados
-      </p>
-
-      <!-- Chips de Teste em 1 Clique (Cápsulas de Vidro Escuro) -->
-      <div class="search-chips-row">
-        <span class="chips-label">Atalhos rápidos:</span>
-        <button
-          type="button"
-          class="search-chip"
-          data-ia-prompt="Vale mais a pena CDB de 105% do CDI ou LCI de 92% isenta para 1 ano?"
-        >
-          CDB 105% vs LCI 92%
-        </button>
-        <button
-          type="button"
-          class="search-chip"
-          data-ia-prompt="Quanto preciso ter investido para receber R$ 3.000 por mês de dividendos?"
-        >
-          Meta R$ 3.000/mês Dividendos
-        </button>
-        <button
-          type="button"
-          class="search-chip"
-          data-ia-prompt="Sou CLT com custo fixo de R$ 4.000. Onde guardar minha Reserva de Emergência?"
-        >
-          Reserva de Emergência Ideal
-        </button>
+      <p class="ia-daily-limit-hint">3 consultas gratuitas por dia · simuladores ilimitados</p>
+      <div class="search-chips-row" aria-label="Sugestões de perguntas">
+        {suggestions.map((suggestion) => (
+          <button type="button" class="search-chip" data-ia-prompt={suggestion}>{suggestion}</button>
+        ))}
       </div>
 
-      <!-- Resposta Inteligente da IA ao Vivo (Estilo Google AI Overview + Continuação de Assunto) -->
-      <div id="hero-ia-response" class="ia-response-modal" hidden aria-live="polite">
+  <!-- Resposta da IA e continuação da conversa -->
+  <div id="hero-ia-response" class="ia-response-modal" hidden aria-live="polite">
         <div class="ia-response-head">
           <div class="ia-response-title">
             <FinanceIcon name="bot" size={18} />
@@ -140,14 +109,15 @@ const indicators = await getIndicators();---
           </form>
         </div>
 
-        <!-- Gate / Modal de Captura de Lead na Segunda Pergunta -->
+        <!-- Gate de lead após as três consultas gratuitas -->
         <div class="lead-capture-overlay" id="lead-capture-overlay" hidden style="display: none;">
           <div class="lead-capture-card" role="dialog" aria-modal="true" aria-labelledby="lead-card-title">
             <div class="lead-card-header">
-              <span class="lead-sparkle-badge">✨ Consultor Exclusivo ABC</span>
+              <span class="lead-sparkle-badge">IA Especialista ABC</span>
               <h3 class="lead-card-title" id="lead-card-title">Continue sua consultoria personalizada</h3>
               <p class="lead-card-desc">
-                Você concluiu sua 1ª consulta gratuita! Para continuar esta conversa com nossa IA Especialista e receber o resumo das simulações, informe seu Nome e WhatsApp (ou E-mail):
+                Você usou suas 3 consultas gratuitas de hoje. Para continuar esta conversa e receber o
+                resumo das simulações, informe seu nome e WhatsApp (ou e-mail).
               </p>
             </div>
 
@@ -182,189 +152,90 @@ const indicators = await getIndicators();---
               </button>
 
               <p class="lead-security-note">
-                🔒 Seus dados estão 100% seguros. Não enviamos spam nem compartilhamos com terceiros.
+                Seus dados seguem nossa Política de Privacidade. Não enviamos spam nem compartilhamos com terceiros.
               </p>
             </form>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- "Escolha por onde começar" — Os 4 Cards Idênticos ao Mais Retorno -->
-    <div class="start-section">
-      <p class="start-label">Escolha por onde começar</p>
-
-      <div class="tools-grid-4">
-        {topFour.map((tool) => (
-          <a href={`/calculadoras/${tool.slug}`} class="tool-card-mr" title={`Acessar ${tool.title}`}>
-            <div class="tool-card-top">
-              <span class="tool-card-icon-wrap">
-                <FinanceIcon name={tool.icon} size={22} />
-              </span>
-              <span class="tool-card-badge">{tool.badge}</span>
-            </div>
-            <div class="tool-card-info">
-              <h3 class="tool-card-title">{tool.shortTitle}</h3>
-              <p class="tool-card-desc">{tool.subtitle}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- Faixa de Métricas & Prova Social (Abaixo dos Cards) -->
-    <div class="metrics-bar">
-      <div class="metric-item">
-        <strong class="metric-number">100%</strong>
-        <span class="metric-label">Gratuito e sem cadastro</span>
-      </div>
-      <div class="metric-divider"></div>
-      <div class="metric-item">
-        <strong class="metric-number">BCB / SGS</strong>
-        <span class="metric-label">Taxas oficiais do Banco Central</span>
-      </div>
-      <div class="metric-divider"></div>
-      <div class="metric-item">
-        <strong class="metric-number">2026</strong>
-        <span class="metric-label">Tributação e regras vigentes</span>
-      </div>
-      <div class="metric-divider"></div>
-      <div class="metric-item">
-        <strong class="metric-number">6 Simuladores</strong>
-        <span class="metric-label">Do zero ao 1º Milhão</span>
-      </div>
-    </div>
   </div>
 </section>
 
 <script>
-  // 1. Script de Animação da Constelação Orbital no Canvas (Estilo Mais Retorno)
+  import { processConsultantQuery } from '../lib/ai-assistant';
+  import { trackEvent } from '../lib/analytics';
+
   function initConstellation() {
     const canvas = document.getElementById('hero-constellation-canvas') as HTMLCanvasElement | null;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let width = 0;
     let height = 0;
-    let animationFrameId: number;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    interface Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-      alpha: number;
-      pulseSpeed: number;
-    }
-
-    let particles: Particle[] = [];
-
-    function resize() {
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      width = canvas.width = rect.width * (window.devicePixelRatio || 1);
-      height = canvas.height = rect.height * (window.devicePixelRatio || 1);
-      createParticles();
-    }
+    let animationFrameId = 0;
+    let particles: Array<{ x: number; y: number; vx: number; vy: number; radius: number; alpha: number }> = [];
 
     function createParticles() {
-      particles = [];
-      const count = Math.floor(Math.min(50, (width * height) / 25000));
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          radius: Math.random() * 1.8 + 1.2,
-          alpha: Math.random() * 0.6 + 0.2,
-          pulseSpeed: Math.random() * 0.02 + 0.01,
-        });
-      }
+      const count = Math.floor(Math.min(46, (width * height) / 26000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.5 + 1,
+        alpha: Math.random() * 0.45 + 0.2,
+      }));
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      width = canvas.width = rect.width * ratio;
+      height = canvas.height = rect.height * ratio;
+      createParticles();
+      cancelAnimationFrame(animationFrameId);
+      draw();
     }
 
     function draw() {
-      if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-
-      // Traços conectivos
       const maxDist = 140 * (window.devicePixelRatio || 1);
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxDist) {
-            const lineAlpha = (1 - dist / maxDist) * 0.18;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha})`;
-            ctx.lineWidth = 1 * (window.devicePixelRatio || 1);
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
+          const distance = Math.hypot(dx, dy);
+          if (distance >= maxDist) continue;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - distance / maxDist) * 0.18})`;
+          ctx.lineWidth = window.devicePixelRatio || 1;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
         }
       }
-
-      // Desenhar nós
-      for (const p of particles) {
+      for (const particle of particles) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * (window.devicePixelRatio || 1), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha})`;
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.4)';
-        ctx.shadowBlur = 8;
+        ctx.arc(particle.x, particle.y, particle.radius * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${particle.alpha})`;
         ctx.fill();
-
-        if (!prefersReducedMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-          p.alpha += Math.sin(Date.now() * p.pulseSpeed * 0.05) * 0.01;
-        }
+        if (motionQuery.matches) continue;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > height) particle.vy *= -1;
       }
-
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(draw);
-      }
+      if (!motionQuery.matches) animationFrameId = requestAnimationFrame(draw);
     }
 
+    motionQuery.addEventListener('change', resize);
     window.addEventListener('resize', resize);
     resize();
-    draw();
   }
 
   initConstellation();
-
-  import { processConsultantQuery } from '../lib/ai-assistant';
-  import { trackEvent } from '../lib/analytics';
-
-  // Taxas ambientais do hero: lê o JSON injetado pelo Ticker (BCB SGS) e,
-  // quando o evento de carregamento chegar, atualiza os números em tela.
-  // Enquanto não houver dado ao vivo, os placeholders "—%" ficam visíveis.
-  function formatPtPct(value: number): string {
-    return `${value.toFixed(2).replace('.', ',')}%`;
-  }
-
-  function updateAmbientTags() {
-    const ind = (window as any).__ABC_INDICATORS__;
-    const setText = (id: string, text: string) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    };
-    if (ind && typeof ind.selic === 'number' && typeof ind.cdi === 'number' && typeof ind.ipca12m === 'number') {
-      setText('ambient-selic', `Selic ${formatPtPct(ind.selic)}`);
-      setText('ambient-cdi', `CDI ${formatPtPct(ind.cdi)}`);
-      setText('ambient-ipca', `IPCA ${formatPtPct(ind.ipca12m)}`);
-    }
-  }
-
-  updateAmbientTags();
-  window.addEventListener('abc:indicators-loaded', updateAmbientTags);
 
   function renderBlockLines(lines: string[]): string {
     const htmlParts: string[] = [];
@@ -998,7 +869,18 @@ const indicators = await getIndicators();---
     padding-top: 4.5rem;
     padding-bottom: 4rem;
     overflow: hidden;
+    /* Os dois radiais nascem em intensidade cheia na borda (at 50% 0%), então a
+       seção começava num degrau de cor contra o canvas. O primeiro layer é o
+       canvas puro desvanecido nas duas pontas: sem ele, qualquer mudança de
+       --bg-canvas reabre a emenda. */
     background:
+      linear-gradient(
+        to bottom,
+        var(--bg-canvas) 0%,
+        transparent 18%,
+        transparent 82%,
+        var(--bg-canvas) 100%
+      ),
       radial-gradient(
         ellipse 72% 62% at 50% 34%,
         rgba(32, 68, 134, 0.58) 0%,
@@ -1017,6 +899,13 @@ const indicators = await getIndicators();---
   :global(html[data-theme="light"]) .hero-section,
   :global(:root[data-theme="light"]) .hero-section {
     background:
+      linear-gradient(
+        to bottom,
+        var(--bg-canvas) 0%,
+        transparent 18%,
+        transparent 82%,
+        var(--bg-canvas) 100%
+      ),
       radial-gradient(
         ellipse 75% 60% at 50% 30%,
         rgba(186, 230, 253, 0.55) 0%,
@@ -1041,6 +930,10 @@ const indicators = await getIndicators();---
     pointer-events: none;
     z-index: 1;
     opacity: 0.65;
+    /* inset:0 corta as estrelas vivas na borda da seção, então o degradê do
+       fundo não é suficiente: a constelação tem que se apagar no mesmo ritmo. */
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
   }
 
   /* Tags de Mercado Flutuantes no Espaço (Estilo Mais Retorno) */
@@ -1085,6 +978,19 @@ const indicators = await getIndicators();---
   .tag-pos-4 { top: 52%; right: 5%; }
   .tag-pos-5 { top: 78%; left: 10%; }
   .tag-pos-6 { top: 82%; right: 11%; }
+
+  .ambient-tag:nth-child(1) { top: 12%; left: 8%; }
+  .ambient-tag:nth-child(2) { top: 22%; right: 9%; }
+  .ambient-tag:nth-child(3) { top: 48%; left: 4%; }
+  .ambient-tag:nth-child(4) { top: 52%; right: 5%; }
+  .ambient-tag:nth-child(5) { top: 78%; left: 10%; }
+  .ambient-tag:nth-child(6) { top: 82%; right: 11%; }
+  .ambient-tag:nth-child(n + 4) { animation: ambientFloat 7s ease-in-out infinite alternate; }
+  .ambient-tag:nth-child(n + 5) { animation-delay: -3s; }
+
+  @keyframes ambientFloat {
+    to { translate: 0 -10px; }
+  }
 
   @media (max-width: 900px) {
     .ambient-tags-layer {
@@ -1280,10 +1186,13 @@ const indicators = await getIndicators();---
   }
 
   .search-submit-btn {
+    /* A tinta do site inverte no tema escuro e deixaria quase preto sobre o azul
+       do CTA (3.0:1). O creme do CTA é fixo nos dois temas. */
+    --hero-cta-ink: #fbf7ef;
     position: relative;
     overflow: hidden;
-    background: var(--azul);
-    color: var(--paper);
+    background: var(--azul-board);
+    color: var(--hero-cta-ink);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 9999px;
     height: 52px;
@@ -1334,7 +1243,7 @@ const indicators = await getIndicators();---
   }
 
   .search-submit-btn:hover {
-    background: var(--azul-noite);
+    background: var(--azul-board-noite);
     border-color: rgba(255, 255, 255, 0.45);
     box-shadow: 0 6px 22px rgba(56, 189, 248, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.4);
     scale: 1.025;
@@ -1412,7 +1321,8 @@ const indicators = await getIndicators();---
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     color: var(--pill-text);
-    padding: 0.25rem 0.75rem;
+    padding: 0.55rem 0.85rem;
+    min-height: 44px;
     border-radius: 9999px;
     font-size: 0.78rem;
     cursor: pointer;
@@ -2027,7 +1937,7 @@ const indicators = await getIndicators();---
   .ia-response-modal :global(.btn-ia-action:hover) {
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(3, 105, 161, 0.18) 100%);
     border-color: var(--brand-blue);
-    color: var(--paper);
+    color: var(--text-primary);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px -2px rgba(14, 165, 233, 0.4);
   }
@@ -2049,7 +1959,7 @@ const indicators = await getIndicators();---
 
   .ia-response-modal :global(.btn-ia-action:hover .btn-arrow) {
     transform: translateX(4px);
-    color: var(--paper);
+    color: var(--text-primary);
   }
 
   /* Size-Aware Styling via Container Queries (Modern Web Guidance) */
@@ -2199,8 +2109,8 @@ const indicators = await getIndicators();---
   }
 
   .chat-followup-btn {
-    background: var(--azul);
-    color: var(--paper);
+    background: var(--azul-board);
+    color: var(--azul-board-ink);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 9999px;
     height: 42px;
@@ -2216,7 +2126,7 @@ const indicators = await getIndicators();---
   }
 
   .chat-followup-btn:hover {
-    background: var(--azul-noite);
+    background: var(--azul-board-noite);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
   }
@@ -2405,8 +2315,8 @@ const indicators = await getIndicators();---
   .lead-form-btn {
     width: 100%;
     height: 48px;
-    background: var(--azul);
-    color: var(--paper);
+    background: var(--azul-board);
+    color: var(--azul-board-ink);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
     font-size: 0.92rem;
@@ -2422,7 +2332,7 @@ const indicators = await getIndicators();---
   }
 
   .lead-form-btn:hover {
-    background: var(--azul-noite);
+    background: var(--azul-board-noite);
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
   }
@@ -2666,4 +2576,5 @@ const indicators = await getIndicators();---
       border-radius: 15px;
     }
   }
+
 </style>
