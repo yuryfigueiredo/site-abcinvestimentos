@@ -70,4 +70,20 @@ describe('calculadoras com formulários editoriais (Lote C)', () => {
     expect(index).toMatch(/\.calc-card \{[^}]*var\(--paper-trama\)/);
     expect(index).toMatch(/\.calc-card__title \{[^}]*var\(--font-display\)/);
   });
+
+  it('a trilha do workspace não pode estourar o viewport (minmax 0)', () => {
+    for (const [slug, src] of routes) {
+      const ws = src.match(/\.calc-workspace \{[^}]*\}/)?.[0] ?? '';
+      expect(ws, slug).toContain('grid-template-columns: 380px minmax(0, 1fr)');
+    }
+  });
+
+  it('kpi e rates-mini dobram em vez de impor três colunas fixas', () => {
+    for (const [slug, src] of routes) {
+      const kpi = src.match(/\.kpi-grid \{[^}]*\}/)?.[0];
+      if (kpi) expect(kpi, `${slug} .kpi-grid`).toContain('auto-fit');
+      const mini = src.match(/\.rates-mini-grid \{[^}]*\}/)?.[0];
+      if (mini) expect(mini, `${slug} .rates-mini-grid`).toContain('auto-fit');
+    }
+  });
 });

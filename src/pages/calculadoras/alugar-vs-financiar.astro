@@ -214,7 +214,7 @@ const calc = CALCULATORS.find((c) => c.slug === 'alugar-vs-financiar')!;
   }
   .calc-workspace {
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 380px minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
   }
@@ -263,7 +263,7 @@ const calc = CALCULATORS.find((c) => c.slug === 'alugar-vs-financiar')!;
   }
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
     gap: 1rem;
   }
   .kpi-box {

@@ -309,7 +309,7 @@ const bookCovers = await fetchBookCovers();
           <div class="book-card">
             <div
               class:list={['book-cover', !bookCovers[book.id] && 'book-cover--fallback']}
-              style={`background: ${COVER_GRADIENTS[book.id] ?? 'linear-gradient(135deg, #334155, #0f172a)'};`}
+              style={`background: ${COVER_GRADIENTS[book.id] ?? 'linear-gradient(135deg, #292524, #1c1917)'};`}
               aria-hidden="true"
             >
               <span class="book-cover-initials">{bookInitials(book.title)}</span>
