@@ -60,7 +60,7 @@ describe('calculadoras com formulários editoriais (Lote C)', () => {
     for (const [slug, src] of routes) {
       const value = src.match(/\.kpi-value \{[^}]*\}/)?.[0];
       if (!value) continue;
-      expect(value, slug).toContain('clamp(1.5rem, 2.6vw, 2.2rem)');
+      expect(value, slug).toContain('clamp(1.3rem, 15cqw, 1.75rem)');
       expect(value, slug).toContain('font-variant-numeric: tabular-nums');
     }
   });

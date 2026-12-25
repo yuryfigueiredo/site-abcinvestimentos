@@ -537,6 +537,8 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
   }
 
   .kpi-box {
+    min-width: 0;
+    container-type: inline-size;
     padding: 1.15rem;
     border-radius: 0.9rem;
     border: 1px solid var(--border-subtle);
@@ -558,9 +560,11 @@ const calc = CALCULATORS.find((c) => c.slug === "divida-cartao")!;
   }
 
   .kpi-value {
-    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.3rem, 15cqw, 1.75rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .kpi-emerald .kpi-value {
