@@ -32,7 +32,7 @@
 | `--regua` | `#E3DAC8` | bordas, filetes, divisores |
 | `--azul` | `#0A6690` | CTA, links |
 | `--azul-noite` | `#084E6F` | hover de CTA/link |
-| `--alta` | `#1F7A4C` | variação positiva |
+| `--alta` | `#1C6E45` | variação positiva (era `#1F7A4C`; escurecido para segurar 4.5:1 como tinta sobre `--paper-trama`) |
 | `--baixa` | `#B3261E` | variação negativa (com ícone/texto, nunca só cor) |
 | `--dourado` | `#A9852F` | só produto pago (planilha PRO) |
 | `--font-display` | `'Spectral','Source Serif 4',Georgia,serif` | h1–h3, manchete |

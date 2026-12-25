@@ -32,7 +32,9 @@ function walk(dir: string): string[] {
 // "libsql:\/" e "Disallow:\s" — sem esse limite, o portão grita falso positivo.
 const machineBoundPatterns: Array<{ reason: string; re: RegExp }> = [
   { reason: 'caminho de unidade do Windows (C:\\...)', re: /\b[A-Za-z]:\\/ },
-  { reason: 'caminho UNC (\\\\servidor\\...)', re: /\\\\[A-Za-z]/ },
+  // Host de UNC tem nome com duas letras ou mais. \\n\\s e \\s*\\. são escapes de
+  // regex: sem o quantificador o portão grita em todo new RegExp('\\\\s').
+  { reason: 'caminho UNC (\\\\servidor\\...)', re: /\\\\[A-Za-z][A-Za-z0-9._-]+\\[A-Za-z0-9_$]/ },
   { reason: 'link file:// apontando para disco local', re: /file:\/\/\/[A-Za-z]:/i },
   { reason: 'variável de ambiente só do Windows', re: /%USERPROFILE%|%APPDATA%|%SystemRoot%|%ProgramFiles%|%LOCALAPPDATA%/ },
   { reason: 'comando que não existe no Linux', re: /\brobocopy\b|\bxcopy\b|\bfindstr\b|\bpowershell\b|cmd \/c\b/ },
@@ -66,6 +68,9 @@ describe('independência de máquina', () => {
     expect(machineBoundPatterns.some(({ re }) => re.test('192.168.0.8'))).toBe(false);
     // Falsos positivos já corrigidos: dois-pontos seguido de escape não é caminho.
     expect(machineBoundPatterns.some(({ re }) => re.test('Proposta:\\nE-mail:'))).toBe(false);
+    // UNC de verdade continua pega; host de uma letra é escape de regex, não caminho.
+    expect(machineBoundPatterns.some(({ re }) => re.test('\\\\mac-server\\projeto'))).toBe(true);
+    expect(machineBoundPatterns.some(({ re }) => re.test('`\\\\n\\\\s*`'))).toBe(false);
     expect(machineBoundPatterns.some(({ re }) => re.test('/^libsql:\\/\\//'))).toBe(false);
     expect(machineBoundPatterns.some(({ re }) => re.test('/^Disallow:\\s*/'))).toBe(false);
   });
