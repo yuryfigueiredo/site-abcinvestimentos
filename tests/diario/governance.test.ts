@@ -96,8 +96,8 @@ describe('verifyGovernance', () => {
     const snapshot = verifyGovernance(root);
 
     expect(snapshot).toMatchObject({
-      charterVersion: '1.0.6',
-      allowlistVersion: '1.4.0',
+      charterVersion: '1.0.7',
+      allowlistVersion: '1.5.0',
       bundleSha256: readJson<Approval>('approval.json').bundleSha256,
       approval: {
         instructionRef: 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md',
@@ -108,6 +108,7 @@ describe('verifyGovernance', () => {
     expect(snapshot.allowlist.filter((item) => item.enabled).map((item) => item.id)).toEqual([
       'bcb',
       'camara',
+      'agencia-brasil',
       'infomoney',
       'moneytimes',
       'seudinheiro',
@@ -177,7 +178,7 @@ describe('verifyGovernance', () => {
       approval.charterVersion = '2.0.0';
       writeJson('approval.json', approval);
     } else {
-      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.6', '## 2.0.0');
+      const changelog = readFileSync(join(vault, 'changelog.md'), 'utf8').replace('## 1.0.7', '## 2.0.0');
       writeFileSync(join(vault, 'changelog.md'), changelog, 'utf8');
     }
     refreshApprovalHash();
@@ -291,10 +292,11 @@ describe('verifyGovernance', () => {
 describe('safe vault seed', () => {
   it('enables exactly the verified BCB, Câmara, media and The Conversation feeds with their terms and license', () => {
     const allowlist = readJson<AllowlistFile>('allowlist.json');
-    expect(allowlist.version).toBe('1.4.0');
+    expect(allowlist.version).toBe('1.5.0');
     expect(allowlist.sources.map((item) => item.id)).toEqual([
       'bcb',
       'camara',
+      'agencia-brasil',
       'ibge',
       'cvm',
       'tesouro-nacional',
@@ -308,6 +310,7 @@ describe('safe vault seed', () => {
     expect(allowlist.sources.filter((item) => item.enabled).map((item) => item.id)).toEqual([
       'bcb',
       'camara',
+      'agencia-brasil',
       'infomoney',
       'moneytimes',
       'seudinheiro',
@@ -405,7 +408,7 @@ describe('safe vault seed', () => {
 
   it('records the owner and committed plan on the activation approval', () => {
     expect(readJson<Approval>('approval.json')).toMatchObject({
-      charterVersion: '1.0.6',
+      charterVersion: '1.0.7',
       approvedBy: 'Yury Figueiredo',
       instructionRef: 'docs/superpowers/plans/2026-12-14-diario-horario-02h.md',
     });

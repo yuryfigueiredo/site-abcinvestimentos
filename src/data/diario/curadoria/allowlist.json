@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "sources": [
     {
       "id": "bcb",
@@ -77,6 +77,30 @@
       "feeds": [
         {
           "url": "https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA",
+          "topics": [
+            "renda-fixa",
+            "juros",
+            "inflacao",
+            "cambio",
+            "bolsa-fiis",
+            "regulacao",
+            "pagamentos-credito",
+            "trabalho-renda",
+            "consumo",
+            "fiscal"
+          ]
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "agencia-brasil",
+      "publisher": "Agência Brasil",
+      "kind": "official",
+      "termsUrl": "https://agenciabrasil.ebc.com.br/politica-de-privacidade",
+      "feeds": [
+        {
+          "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
           "topics": [
             "renda-fixa",
             "juros",

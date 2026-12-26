@@ -51,3 +51,9 @@
 - `thresholds.json` passa para 1.3.0 com `runLocal: "02:00"`; o pino de `src/lib/diario/governance.ts` e a validação de `src/lib/diario/schema.ts` acompanham.
 - A carta e a página pública de metodologia deixam de afirmar dezenove horas e passam a declarar o mesmo horário do cofre, com teste que impede nova divergência entre os três artefatos.
 - A aprovação passa a referenciar o plano `docs/superpowers/plans/2026-12-14-diario-horario-02h.md`. Janelas de trinta e setenta e duas horas, fontes e limites permanecem inalterados.
+
+## 1.0.7 — 2026-12-26
+
+- Por ordem explícita do dono em 2026-12-26, a allowlist passa para 1.5.0 e habilita o feed econômico RSS oficial da Agência Brasil (EBC) em https://agenciabrasil.ebc.com.br/rss/economia/feed.xml. Termos: https://agenciabrasil.ebc.com.br/politica-de-privacidade.
+- O feed respondeu HTTP 200 com XML RSS válido e notícias econômicas oficiais atualizadas. Receita Federal RSS permaneceu desatualizado/ruidoso e STF RSS respondeu HTTP 403.
+- A carta e o changelog passam para 1.0.7, com novo hash em `approval.json`.
