@@ -927,6 +927,53 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'adiamento-reforma-tributaria-2027',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    editor: 'Yury Figueiredo',
+    level: 'C',
+    levelTitle: 'Nível C — Renda Variável & Impostos',
+    title: 'Reforma Tributária adiada para março de 2027: o que muda na prática',
+    subtitle:
+      'Veja o que foi adiado pelo STF, os esclarecimentos da Receita Federal e do Comitê Gestor do IBS sobre notas fiscais, Simples Nacional e o que continua valendo em janeiro e fevereiro.',
+    readTime: '5 min de leitura',
+    summary:
+      'Entenda o adiamento da cobrança da CBS, do IBS e do Imposto Seletivo para 1º de março de 2027, quais regras fiscais seguem válidas em janeiro e fevereiro e o que a Receita Federal orienta para empresas e investidores.',
+    relatedCalculatorSlug: 'renda-fixa',
+    relatedCalculatorLabel: 'Simular Renda Fixa Líquida',
+    sections: [
+      {
+        heading: '1. O que foi adiado e o que continua valendo em janeiro e fevereiro?',
+        paragraphs: [
+          'Após acordo homologado no Supremo Tribunal Federal (STF), a Receita Federal e o Comitê Gestor do IBS confirmaram em comunicado conjunto o adiamento do início da cobrança efetiva da Reforma Tributária do consumo de 1º de janeiro para 1º de março de 2027.',
+          'Durante janeiro e fevereiro de 2027, o modelo tributário atual continua integralmente em vigor: a incidência, a apuração e o recolhimento de PIS/Pasep, Cofins, IPI e IOF-Seguros não mudam até 28 de fevereiro, assim como ICMS e ISS.',
+        ],
+        highlightBox:
+          'Resumo direto: o pagamento efetivo da CBS, das novas alíquotas do IBS e do Imposto Seletivo (IS) só começa em 1º de março de 2027. Até lá, valem as regras e os impostos atuais.',
+      },
+      {
+        heading: '2. Esclarecimentos da Receita Federal sobre notas fiscais e testes',
+        paragraphs: [
+          'Em nota de perguntas e respostas, a Receita Federal esclareceu que, embora a cobrança esteja suspensa por dois meses, o cronograma de adaptação dos documentos fiscais continua mantido.',
+          'Isso significa que as empresas devem usar janeiro e fevereiro para testar os novos campos nos sistemas e ERPs, sem gerar guia extra de pagamento pela CBS ou pelo IBS durante o período de testes.',
+        ],
+        bullets: [
+          'CBS e IBS em teste: o destaque nos documentos fiscais tem caráter exclusivamente de teste em janeiro e fevereiro, sem valor a recolher desses novos tributos.',
+          'Imposto Seletivo (IS): exigência e destaque ficam para 1º de março de 2027; até lá, o IPI segue sob as regras atuais.',
+          'Simples Nacional: empresas optantes que permanecerem fora do regime regular no período de testes não precisam destacar CBS e IBS nas notas de janeiro e fevereiro.',
+          'Adaptação de sistemas: a recomendação oficial é não pausar os ajustes de ERP e regularização cadastral para evitar gargalos na virada de março.',
+        ],
+      },
+      {
+        heading: '3. O que muda para o investidor e para o bolso?',
+        paragraphs: [
+          'O adiamento dá fôlego operacional às empresas listadas e de capital fechado para evitar erros de precificação, faturamento e fluxo de caixa no início do ano — ponto relevante para setores de varejo, indústria e serviços.',
+          'Do ponto de vista de finanças pessoais, vale acompanhar como o período de transição afeta preços ao consumidor e resultados corporativos sem confundir a Reforma Tributária do consumo (CBS/IBS/IS) com a tributação de renda fixa e fundos imobiliários. Use as calculadoras do ABC Investimentos para comparar o rendimento líquido das suas aplicações com calma.',
+        ],
+      },
+    ],
+  },
 ];
 
 export const GLOSSARY_TERMS: GlossaryItem[] = [
