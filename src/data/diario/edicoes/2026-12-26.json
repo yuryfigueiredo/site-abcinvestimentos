@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "id": "diario-2026-12-26",
   "date": "2026-12-26",
-  "generatedAt": "2026-12-26T03:17:15.321Z",
-  "title": "Sábado sem fatos novos no painel noticioso traz atualização do dólar",
-  "summary": "A edição deste sábado fecha de forma enxuta, sem novas notícias em destaque nem fatos inéditos em relação às publicações recentes. Com os mercados fechados no fim de semana, o painel factual destaca a observação mais recente do dólar divulgada pelo Banco Central, enquanto a taxa Selic, o CDI e a inflação acumulada em doze meses repetem os registros anteriores marcados como dados antigos. Leitura educacional de acompanhamento, sem recomendação de compra, venda ou aplicação.",
+  "generatedAt": "2026-12-26T03:24:37.315Z",
+  "title": "Perdão de dívidas do MEI será automático e gratuito; veja regras de troca no Natal e novo calendário do Bolsa Família",
+  "summary": "A edição deste sábado reúne três notícias oficiais da Agência Brasil com impacto direto no bolso. O perdão das dívidas previdenciárias dos microempreendedores individuais será automático e gratuito a partir de janeiro, alcançando cerca de quatro milhões de contribuintes segundo a Procuradoria-Geral da Fazenda Nacional. Para quem vai às lojas trocar presentes de Natal, a publicação relembra as regras do Código de Defesa do Consumidor e a importância de guardar nota fiscal, recibos e etiquetas. Já o calendário do Bolsa Família foi concentrado em quatro dias úteis por mês, a partir da terceira semana, mantendo o vínculo ao Número de Identificação Social. No painel factual, o dólar traz observação nova do Banco Central, enquanto a taxa Selic, o CDI e a inflação acumulada em doze meses permanecem marcados como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
   "snapshot": {
     "status": "stale",
     "measured": {
@@ -37,20 +37,99 @@
     "dollarChangePct": 0.37300240418612224
   },
   "decision": {
-    "status": "morno",
+    "status": "material",
     "reasonCodes": [
-      "no-substantive-delta"
+      "official-news"
     ],
-    "newsClusterIds": []
+    "newsClusterIds": [
+      "cluster-4",
+      "cluster-5",
+      "cluster-6"
+    ]
   },
-  "items": [],
-  "sources": [],
+  "items": [
+    {
+      "id": "agencia-brasil-perdao-dividas-mei",
+      "topic": "pagamentos-credito",
+      "headline": "Perdão de dívidas previdenciárias do MEI será automático e gratuito a partir de janeiro",
+      "summary": "Segundo reportagem da Agência Brasil, o perdão das dívidas previdenciárias dos microempreendedores individuais ocorrerá de forma automática e gratuita, sem necessidade de solicitação. A medida começa no primeiro dia de janeiro e deve alcançar cerca de quatro milhões de contribuintes, de acordo com a Procuradoria-Geral da Fazenda Nacional.",
+      "whyItMatters": "Regularizar débitos previdenciários sem burocracia reduz o risco de bloqueios, juros acumulados e restrições cadastrais para quem empreende formalmente. Para o microempreendedor, o ponto prático é acompanhar o extrato oficial para confirmar quais pendências foram zeradas e manter os pagamentos futuros em dia.",
+      "sourceIds": [
+        "src-c3c53137fe9baab0ea4c00b1"
+      ]
+    },
+    {
+      "id": "agencia-brasil-regras-troca-natal",
+      "topic": "consumo",
+      "headline": "Troca e devolução de compras de Natal seguem regras do Código de Defesa do Consumidor",
+      "summary": "A Agência Brasil destacou que o retorno às lojas após o Natal exige atenção às regras do Código de Defesa do Consumidor, que variam conforme o motivo da devolução e o local da compra. A orientação oficial reforça guardar nota fiscal, recibos, termos de garantia e manter a etiqueta do produto intacta.",
+      "whyItMatters": "Conhecer os direitos básicos de troca e garantia evita prejuízos financeiros e despesas repetidas no fim do ano. Organizar comprovantes e prazos também ajuda a manter o orçamento doméstico sob controle na transição entre dezembro e janeiro.",
+      "sourceIds": [
+        "src-b78a34170bc40ce205997064"
+      ]
+    },
+    {
+      "id": "agencia-brasil-calendario-bolsa-familia",
+      "topic": "bolsa-fiis",
+      "headline": "Governo concentra calendário de pagamentos do Bolsa Família em quatro dias úteis",
+      "summary": "De acordo com a Agência Brasil, uma portaria publicada em edição extra do Diário Oficial reduziu o período mensal de pagamentos do Bolsa Família, passando de dez para quatro dias úteis a partir da terceira semana de cada mês. As datas continuam organizadas conforme o Número de Identificação Social dos responsáveis familiares.",
+      "whyItMatters": "Mudanças no calendário de repasses alteram o fluxo de caixa das famílias beneficiárias e exigem atenção às novas janelas para evitar atraso no pagamento de contas fixas. A concentração dos depósitos também ajuda o comércio local a planejar o movimento mensal.",
+      "sourceIds": [
+        "src-75c36d0ff6b6e6e07e4c4eb8"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-c3c53137fe9baab0ea4c00b1",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Perdão de dívidas do MEI: entenda quais débitos serão zerados em 2027",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/perdao-de-dividas-do-mei-entenda-quais-debitos-serao-zerados-em-2027",
+      "publishedAt": "2026-12-25T20:05:00.000Z",
+      "retrievedAt": "2026-12-26T03:24:37.315Z",
+      "author": "Ana Beatriz Oliveira*"
+    },
+    {
+      "id": "src-b78a34170bc40ce205997064",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Saiba regras para trocar e devolver compras de Natal em lojas",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/saiba-regras-para-trocar-e-devolver-compras-de-natal-em-lojas",
+      "publishedAt": "2026-12-25T13:19:00.000Z",
+      "retrievedAt": "2026-12-26T03:24:37.315Z",
+      "author": "Ana Beatriz Oliveira*"
+    },
+    {
+      "id": "src-75c36d0ff6b6e6e07e4c4eb8",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Governo divulga datas de pagamento do Bolsa Família 2027; confira",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-divulga-datas-de-pagamento-do-bolsa-familia-2027-veja-datas",
+      "publishedAt": "2026-12-24T20:38:00.000Z",
+      "retrievedAt": "2026-12-26T03:24:37.315Z",
+      "author": "Bruno de Freitas Moura ─ Repórter da Agência Brasil"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Agência Brasil informou que o perdão das dívidas previdenciárias dos microempreendedores individuais será automático e gratuito a partir de janeiro, alcançando cerca de quatro milhões de contribuintes segundo a Procuradoria-Geral da Fazenda Nacional. Em paralelo, publicou orientações sobre troca e devolução de compras de Natal com base no Código de Defesa do Consumidor, além do novo calendário do Bolsa Família concentrado em quatro dias úteis a partir da terceira semana de cada mês, vinculado ao Número de Identificação Social.",
+    "whyItMatters": "As três pautas oficiais têm impacto prático imediato no planejamento financeiro de empreendedores, consumidores e famílias. Entender o perdão automático de débitos do MEI ajuda a evitar golpes e cobranças indevidas, conhecer as regras de troca protege o orçamento após o Natal e acompanhar o calendário mais curto do Bolsa Família facilita a organização das contas mensais. O conteúdo é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Microempreendedores individuais devem acompanhar os canais oficiais a partir de janeiro para confirmar quais débitos foram baixados e desconfiar de pedidos pagos para regularização.",
+      "Antes de voltar às lojas para trocar presentes de Natal, separe nota fiscal, recibos e termos de garantia mantendo a etiqueta intacta.",
+      "Beneficiários do Bolsa Família devem conferir a nova janela de quatro dias úteis de pagamento a partir da terceira semana de cada mês."
+    ]
+  },
   "relatedCalculatorSlug": "renda-fixa",
   "policy": {
-    "charterVersion": "1.0.6",
-    "allowlistVersion": "1.4.0",
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
     "thresholdsVersion": "1.3.0",
     "sourceIds": [
+      "agencia-brasil",
       "bcb",
       "camara",
       "infomoney",
@@ -59,6 +138,7 @@
       "the-conversation-brasil"
     ],
     "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
       "theconversation.com",
       "www.bcb.gov.br",
       "www.camara.leg.br",
