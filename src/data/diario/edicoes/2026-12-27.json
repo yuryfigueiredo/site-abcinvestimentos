@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-27",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T03:22:12.722Z",
+  "title": "Decreto presidencial fixa o novo salário mínimo a partir de janeiro e redefine o valor diário e por hora",
+  "summary": "A Presidência da República publicou, em edição extra do Diário Oficial da União, o decreto que fixa o salário mínimo nacional a partir do primeiro dia de janeiro. A reportagem da Agência Brasil informa o novo valor mensal, o acréscimo sobre o piso vigente em reais e em percentual, e as referências diária e por hora definidas no texto. Para o leitor, a publicação é um dado de referência sobre renda e orçamento doméstico, e não um sinal de mercado. No painel factual deste domingo, todas as leituras aparecem marcadas como dados antigos e não há variação cambial calculada. Conteúdo educacional, que não constitui recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-23",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6779,
+        "observedOn": "2026-12-24",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-5"
+    ]
+  },
+  "items": [
+    {
+      "id": "agencia-brasil-decreto-salario-minimo",
+      "topic": "trabalho-renda",
+      "headline": "Decreto publica o novo valor do salário mínimo nacional, com vigência a partir de janeiro",
+      "summary": "Segundo a Agência Brasil, o decreto presidencial fixa o salário mínimo nacional em mil setecentos e quarenta e três reais a partir do primeiro dia de janeiro, em edição extra do Diário Oficial da União. A reportagem descreve o acréscimo de cento e vinte e dois reais sobre o piso atual de mil seiscentos e vinte e um reais, correspondente a sete vírgula cinco por cento, e informa o valor diário de cinquenta e oito reais e dez centavos, além de oito reais e trinta centavos por hora para jornadas semanais de quarenta e duas horas.",
+      "whyItMatters": "O piso nacional serve de referência para salários, benefícios e contratos, de modo que sua atualização muda a base de cálculo de rendas e despesas de muitas famílias. Conhecer o valor oficial, a vigência e as referências diária e horária ajuda a organizar o orçamento e a conferir pagamentos. A leitura é educacional: o novo valor não indica, por si só, comportamento de inflação, juros ou câmbio, nem sugere qualquer operação financeira.",
+      "sourceIds": [
+        "src-c64beec6b5553893072a95bb"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-c64beec6b5553893072a95bb",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado",
+      "publishedAt": "2026-12-24T15:06:00.000Z",
+      "retrievedAt": "2026-12-27T03:22:12.722Z",
+      "author": "Vitor Abdala - Repórter da Agência Brasil"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A Presidência da República editou decreto, publicado em edição extra do Diário Oficial da União, que fixa o salário mínimo nacional em mil setecentos e quarenta e três reais a partir do primeiro dia de janeiro. A reportagem da Agência Brasil descreve a passagem do piso atual de mil seiscentos e vinte e um reais para o novo valor, acréscimo de cento e vinte e dois reais, equivalente a sete vírgula cinco por cento, e detalha as referências de valor diário e de valor por hora conforme a carga semanal de trabalho. A atualização da renda convive, nesta edição, com um painel factual inteiramente marcado como dados antigos e sem variação cambial calculada, o que separa a notícia de trabalho e renda de qualquer leitura de mercado do período.",
+    "whyItMatters": "O salário mínimo funciona como referência para contratos, benefícios e projeções de orçamento doméstico, então sua atualização altera a base de cálculo de rendas e despesas de muitos leitores. Acompanhar o valor oficial e a data de vigência ajuda a conferir holerites, pagamentos e planejar as contas do próximo ano. O conteúdo é educacional e não transforma um dado de renda em indicação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Confira a íntegra do decreto nos canais oficiais para confirmar o novo valor e a data exata em que a referência passa a valer.",
+      "Releia contratos e acordos que usam o piso nacional como base de cálculo para identificar ajustes previstos a partir de janeiro.",
+      "Ao planejar o orçamento do próximo ano, compare a atualização do mínimo com suas despesas fixas, sem presumir efeito automático sobre preços ou juros.",
+      "No painel factual, acompanhe o retorno das medições do Banco Central, hoje marcadas como dados antigos, para separar renda de leitura de mercado."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
