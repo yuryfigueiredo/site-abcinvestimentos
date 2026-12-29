@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-29",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T03:02:18.779Z",
+  "title": "Banco Central amplia regras de transparência no crédito do Pix e divulga novas estatísticas de crédito",
+  "summary": "A edição desta terça-feira reúne três publicações oficiais do Banco Central sobre pagamentos e crédito. O novo manual de Requisitos Mínimos para a Experiência do Usuário do Pix estabelece regras mais claras para ofertas de crédito dentro de transações de pagamento e aprimora a segurança da cobrança híbrida e do Pix Automático em contas-salário; a atualização é formalizada por instrução normativa que divulga o novo documento integrante do Regulamento do Pix. O banco também colocou à disposição da imprensa as Estatísticas Monetárias e de Crédito atualizadas até novembro. No painel factual, o dólar recuou levemente na leitura mais recente, enquanto a Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-24",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6691,
+        "observedOn": "2026-12-28",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.15498687895172367
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-manual-requisitos-minimos-pix",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central atualiza manual do Pix para ampliar a transparência em ofertas de crédito",
+      "summary": "Segundo nota oficial, a nova versão do manual de Requisitos Mínimos para a Experiência do Usuário do Pix estabelece regras para dar mais transparência e proteção aos consumidores na oferta de crédito durante transações de pagamento. A atualização também aprimora a segurança e a experiência em funcionalidades como a cobrança híbrida e o Pix Automático em contas-salário.",
+      "whyItMatters": "O crédito oferecido dentro do fluxo de pagamento costuma ser decidido em segundos, sem espaço para comparação de custo. Exigir informação clara nesse momento reduz o risco de endividamento por impulso e padroniza a comunicação entre aplicativos, instituições e usuários.",
+      "sourceIds": [
+        "src-f3892622179a03efd1077a0b"
+      ]
+    },
+    {
+      "id": "bcb-estatisticas-monetarias-e-credito",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central divulga as Estatísticas Monetárias e de Crédito atualizadas até novembro",
+      "summary": "De acordo com a nota à imprensa, as Estatísticas Monetárias e de Crédito foram atualizadas com dados até novembro. A publicação periódica reúne os números oficiais que medem o estado do crédito na economia brasileira e ficam disponíveis para consulta.",
+      "whyItMatters": "As estatísticas oficiais são a referência para acompanhar condições de financiamento e o custo do crédito no país. Consultá-las ajuda o leitor a situar suas decisões de orçamento e dívidas no contexto das condições observadas pelo Banco Central.",
+      "sourceIds": [
+        "src-515abc25628a7710366200fe"
+      ]
+    },
+    {
+      "id": "bcb-instrucao-normativa-requisitos-minimos-pix",
+      "topic": "pagamentos-credito",
+      "headline": "Instrução normativa divulga a nova versão do documento de Requisitos Mínimos do Pix",
+      "summary": "Conforme o normativo publicado, a instrução do Banco Central divulga oficialmente a nova versão do documento Requisitos Mínimos para a Experiência do Usuário, que compõe o Regulamento do Pix. A formalização dá caráter oficial às regras de transparência, proteção e segurança divulgadas na atualização do manual.",
+      "whyItMatters": "Ao integrar o regulamento, o documento passa a nortear a conduta das instituições que oferecem serviços de pagamento. Para o usuário, torna-se o parâmetro oficial do nível mínimo de clareza e segurança esperado nas telas do Pix.",
+      "sourceIds": [
+        "src-35154e427ac08500098ed9fc"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-f3892622179a03efd1077a0b",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC estabelece novas regras para ampliar a transparência e a proteção dos usuários do Pix",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21377/nota",
+      "publishedAt": "2026-12-28T17:57:57.000Z",
+      "retrievedAt": "2026-12-29T03:02:18.779Z"
+    },
+    {
+      "id": "src-515abc25628a7710366200fe",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC divulga Estatísticas Monetárias e de Crédito à imprensa",
+      "canonicalUrl": "https://www.bcb.gov.br//detalhenoticia/21376/nota",
+      "publishedAt": "2026-12-28T11:34:20.000Z",
+      "retrievedAt": "2026-12-29T03:02:18.779Z"
+    },
+    {
+      "id": "src-35154e427ac08500098ed9fc",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Instrução Normativa BCB N° 801 de 28/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=801&tipo=Instru%C3%A7%C3%A3o+Normativa+BCB",
+      "publishedAt": "2026-12-28T17:55:28.000Z",
+      "retrievedAt": "2026-12-29T03:02:18.779Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "Em nota à imprensa, o Banco Central divulgou nova versão do manual de Requisitos Mínimos para a Experiência do Usuário do Pix, com regras para ampliar a transparência e a proteção dos consumidores na oferta de crédito durante transações de pagamento, além de aprimorar a segurança e a experiência da cobrança híbrida e do Pix Automático em contas-salário. A atualização foi formalizada por instrução normativa que divulga oficialmente o novo documento, integrante do Regulamento do Pix. No mesmo período, a autoridade monetária também colocou à disposição da imprensa as Estatísticas Monetárias e de Crédito atualizadas até novembro, mantendo a série oficial sobre as condições de crédito na economia.",
+    "whyItMatters": "As três pautas oficiais convergem para o tema crédito: a regulação do Pix busca clareza no momento em que o empréstimo aparece dentro do fluxo de pagamento, e as estatísticas publicadas servem de referência para acompanhar as condições de crédito no país. Para o leitor, o efeito prático é dispor de informação oficial para comparar antes de se endividar. O conteúdo é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Acompanhar, nos canais oficiais do Banco Central, o texto integral do manual atualizado e os prazos concedidos às instituições para se adequarem às novas exigências.",
+      "Observar as mudanças no Pix Automático em contas-salário e na cobrança híbrida, funcionalidades usadas no dia a dia por quem paga e por quem recebe.",
+      "Consultar as Estatísticas Monetárias e de Crédito para situar taxas e condições de crédito ao planejar o orçamento e o pagamento de dívidas."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
