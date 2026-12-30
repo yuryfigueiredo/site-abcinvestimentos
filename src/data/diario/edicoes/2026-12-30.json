@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-30",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T03:02:22.831Z",
+  "title": "Tesouro diz que subsídios aos combustíveis impediram superávit; Banco Central edita norma de risco e governo aciona reciprocidade contra a União Europeia",
+  "summary": "A edição desta quarta-feira reúne três notícias oficiais. O Banco Central publicou instrução normativa que define como devem ser enviadas as informações sobre ativos ponderados pelo risco e sobre as sensibilidades de mercado da carteira de negociação. A Agência Brasil informou que o governo federal acionou mecanismos da Lei da Reciprocidade Econômica para adotar contramedidas provisórias diante das restrições da União Europeia às exportações brasileiras de carne de aves e mel. A mesma agência noticiou que, na avaliação do Tesouro Nacional, as contas do governo teriam encerrado o ano com superávit primário sem as medidas de contenção do preço dos combustíveis. No painel factual, o dólar e o CDI trazem observações novas do Banco Central, enquanto a Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-28",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6797,
+        "observedOn": "2026-12-29",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": 0.18697853274770537
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "bcb-instrucao-normativa-ativos-ponderados-pelo-risco",
+      "topic": "pagamentos-credito",
+      "headline": "Banco Central edita instrução normativa sobre o envio de informações de risco da carteira de negociação",
+      "summary": "O Banco Central publicou instrução normativa que define os procedimentos para a remessa de informações sobre a parcela dos ativos ponderados pelo risco usada no cálculo do capital requerido para as exposições ao risco de crédito de instrumentos financeiros classificados na carteira de negociação, e sobre as sensibilidades dos instrumentos sujeitos ao risco de mercado. A autarquia informa que a norma detalha obrigações previstas em resolução do Banco Central editada em dezembro. O texto está publicado no site institucional da autoridade monetária.",
+      "whyItMatters": "Essas informações compõem a conta de capital que cada instituição mantém para cobrir riscos, parte das regras prudenciais do setor bancário. Quando a remessa de dados fica mais padronizada, a leitura pública desses dados tende a ficar mais comparável entre instituições e ao longo do tempo. O tema é regulatório e não altera por si só a rentabilidade de qualquer aplicação: a leitura aqui é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-3e14aa00c63e88f3b1d0df68"
+      ]
+    },
+    {
+      "id": "agencia-brasil-lei-reciprocidade-uniao-europeia",
+      "topic": "consumo",
+      "headline": "Governo aciona a Lei da Reciprocidade Econômica contra restrições da União Europeia a aves e mel",
+      "summary": "Segundo a Agência Brasil, o governo federal informou na terça-feira que acionou mecanismos previstos na Lei da Reciprocidade Econômica para adotar contramedidas provisórias em relação à União Europeia, por causa das restrições impostas pelo bloco às exportações brasileiras. Em nota interministerial, o governo afirmou que o pedido se baseia na manutenção dessas restrições às vendas de carne de aves e mel, apesar dos resultados favoráveis da auditoria realizada pela própria Comissão Europeia.",
+      "whyItMatters": "Aves e mel fazem parte da alimentação cotidiana, e mudanças nas regras de comércio costumam aparecer primeiro nos preços e na disponibilidade dos itens nas prateleiras. Do lado de quem vende para fora, o período de incerteza tende a afetar contratos, programação de produção e gestão de estoques. Os desdobramentos dependem de conversas entre os governos, e a notícia não informa prazo para as contramedidas: a leitura aqui é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-fcc9578af9126be78c1d999d"
+      ]
+    },
+    {
+      "id": "agencia-brasil-subsidios-combustiveis-superavit-tesouro",
+      "topic": "renda-fixa",
+      "headline": "Tesouro Nacional diz que subsídios aos combustíveis impediram superávit primário no ano",
+      "summary": "De acordo com a Agência Brasil, o secretário do Tesouro Nacional, Daniel Cardoso Leal, afirmou em entrevista coletiva na terça-feira que as contas do governo teriam encerrado o ano com superávit primário positivo caso não tivessem sido adotadas medidas de contenção do preço dos combustíveis. A reportagem informa que a declaração foi dada durante a apresentação dos resultados das contas públicas de novembro e que o secretário associou a elevação dos preços dos combustíveis ao conflito no Oriente Médio.",
+      "whyItMatters": "O resultado primário é a diferença entre o que o governo arrecada e o que ele gasta, antes do pagamento dos juros da dívida. Quando fica abaixo do esperado, tende a aumentar a necessidade de o governo captar recursos no mercado, o que participa da formação dos juros e das expectativas sobre a dívida pública. Para quem acompanha renda fixa, a divulgação mensal das contas é um dos marcos de referência: a leitura aqui é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-2b79919bfc9aef8efd57483f"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-3e14aa00c63e88f3b1d0df68",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Instrução Normativa BCB N° 802 de 29/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=802&tipo=Instru%C3%A7%C3%A3o+Normativa+BCB",
+      "publishedAt": "2026-12-29T17:19:42.000Z",
+      "retrievedAt": "2026-12-30T03:02:22.831Z"
+    },
+    {
+      "id": "src-fcc9578af9126be78c1d999d",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Brasil aciona Lei da Reciprocidade contra União Europeia",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-aciona-lei-da-reciprocidade-contra-uniao-europeia",
+      "publishedAt": "2026-12-29T22:58:00.000Z",
+      "retrievedAt": "2026-12-30T03:02:22.831Z",
+      "author": "Lucas Pordeus León - Repórter da Agência Brasil"
+    },
+    {
+      "id": "src-2b79919bfc9aef8efd57483f",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Subsídios aos combustíveis impediram superávit em 2026, diz Tesouro",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/subsidios-aos-combustiveis-impediram-superavit-em-2026-diz-tesouro",
+      "publishedAt": "2026-12-29T20:33:00.000Z",
+      "retrievedAt": "2026-12-30T03:02:22.831Z",
+      "author": "Pedro Peduzzi - Repórter da Agência Brasil"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "A edição desta quarta-feira traz três notícias oficiais. O Banco Central publicou instrução normativa que estabelece os procedimentos de remessa de informações sobre a parcela dos ativos ponderados pelo risco ligada ao crédito da carteira de negociação e sobre as sensibilidades de mercado desses instrumentos, detalhando obrigações previstas em resolução do próprio Banco Central editada em dezembro. A Agência Brasil informou que o governo federal acionou mecanismos da Lei da Reciprocidade Econômica para adotar contramedidas provisórias diante das restrições da União Europeia às exportações brasileiras de carne de aves e mel, citando resultados favoráveis da auditoria feita pela própria Comissão Europeia. A mesma agência registrou que o secretário do Tesouro Nacional declarou, na apresentação das contas públicas de novembro, que o governo teria superávit primário no ano sem as medidas de contenção do preço dos combustíveis, cuja alta ele associou ao conflito no Oriente Médio.",
+    "whyItMatters": "As três pautas atingem o leitor por caminhos diferentes. A norma do Banco Central diz respeito à transparência e à solidez das informações sobre o capital que os bancos mantêm para cobrir riscos. A disputa comercial envolve alimentos presentes no carrinho do dia a dia e o calendário de quem exporta. A avaliação do Tesouro sobre os subsídios aos combustíveis pesa na leitura das contas públicas e, por consequência, no debate sobre juros e dívida. Nenhuma das três exige decisão imediata de quem investe. O conteúdo é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Conferir novos comunicados do Banco Central sobre prazos e formatos da remessa de informações de ativos ponderados pelo risco da carteira de negociação.",
+      "Observar se União Europeia e governo brasileiro anunciam nova rodada de conversas ou um calendário para as contramedidas provisórias ao comércio de aves e mel.",
+      "Acompanhar a próxima divulgação oficial das contas públicas, que consolidará o resultado primário do ano e permitirá confrontar a leitura do Tesouro com o número final.",
+      "Monitorar os anúncios sobre preços dos combustíveis, já que as medidas de contenção citadas pelo Tesouro participaram da avaliação sobre a ausência de superávit."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
