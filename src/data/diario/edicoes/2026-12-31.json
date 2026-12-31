@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2026-12-31",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T03:02:07.410Z",
+  "title": "Conselho Monetário Nacional edita três resoluções de crédito: FAT para inovação, crédito rural e Minha Casa, Minha Vida",
+  "summary": "A edição desta quinta-feira reúne três resoluções do Conselho Monetário Nacional divulgadas na noite de quarta-feira no feed de normativos do Banco Central. A primeira altera a norma que define os critérios de elegibilidade das operações de financiamento à inovação e à digitalização com recursos do Fundo de Amparo ao Trabalhador repassados ao BNDES, remunerados pela Taxa Referencial. A segunda altera trechos da seção do Manual de Crédito Rural dedicada aos impedimentos sociais, ambientais e climáticos, dentro do capítulo das condições básicas. A terceira altera a norma que estabelece os encargos financeiros, os prazos e as comissões devidas pelo tomador nas operações de financiamento do Fundo Social destinadas ao Programa Minha Casa, Minha Vida. Em cada um dos três casos, o resumo oficial aponta o dispositivo alterado e não descreve o conteúdo da mudança, que consta do texto integral publicado pela autoridade monetária. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-29",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6768,
+        "observedOn": "2026-12-30",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": -0.051059034808182586
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-1",
+      "cluster-2",
+      "cluster-3"
+    ]
+  },
+  "items": [
+    {
+      "id": "cmn-elegibilidade-credito-fat-bndes-inovacao",
+      "topic": "pagamentos-credito",
+      "headline": "CMN altera a regra de elegibilidade do crédito do FAT para inovação e digitalização repassado ao BNDES",
+      "summary": "O Conselho Monetário Nacional publicou resolução que altera a norma que define os critérios de elegibilidade das operações de financiamento à inovação e à digitalização feitas com recursos do Fundo de Amparo ao Trabalhador repassados ao Banco Nacional de Desenvolvimento Econômico e Social, remunerados pela Taxa Referencial. É essa norma que delimita quais operações e tomadores podem ser atendidos por esse canal de crédito oficial e em que condições de remuneração. O resumo divulgado no feed de normativos do Banco Central identifica o dispositivo alterado, sem descrever o teor da alteração.",
+      "whyItMatters": "Esse canal é um dos caminhos pelos quais recursos públicos de um fundo laboral chegam a projetos de inovação e digitalização de empresas, e os critérios de elegibilidade é que definem quem pode acessá-lo. Quando o Conselho Monetário Nacional mexe nesses critérios, mudam as condições de contratação e a relação dessa linha com as demais fontes de financiamento disponíveis. A remuneração pela Taxa Referencial, citada expressamente na ementa, situa a linha no universo das taxas atreladas à poupança, referência recorrente para quem acompanha renda fixa. O conteúdo da alteração, porém, só aparece no texto integral, e nada aqui indica vantagem ou desvantagem para qualquer aplicação: a leitura é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-5cbb1bceee2cff9058d33a1c"
+      ]
+    },
+    {
+      "id": "cmn-impedimentos-socioambientais-credito-rural",
+      "topic": "pagamentos-credito",
+      "headline": "CMN muda trechos do manual de crédito rural que tratam de impedimentos sociais, ambientais e climáticos",
+      "summary": "O Conselho Monetário Nacional editou resolução que altera normas da seção do Manual de Crédito Rural dedicada aos impedimentos sociais, ambientais e climáticos, que fica dentro do capítulo das condições básicas. Pelo nome da seção e do capítulo, o ajuste alcança a parte do manual que reúne as exigências de regularidade social, ambiental e climática avaliadas na contratação de crédito rural com recursos oficiais. O resumo divulgado pelo Banco Central indica a seção alterada, sem detalhar os dispositivos modificados.",
+      "whyItMatters": "As condições básicas funcionam como porta de entrada do crédito rural oficial: é nelas que se verifica se o produtor e a operação reúnem os requisitos para contratar. Ajustes na parte que trata de impedimentos sociais, ambientais e climáticos mudam o que é exigido e conferido nesse momento, tema que interessa ao custo e à disponibilidade do funding do agronegócio e, por tabela, a quem acompanha títulos e fundos ligados ao setor. Como o resumo oficial não detalha o conteúdo da mudança, o alcance prático depende da leitura do texto integral. Nada aqui indica vantagem ou desvantagem para qualquer aplicação: a leitura é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-728d0b3fd45fb121c5172235"
+      ]
+    },
+    {
+      "id": "cmn-encargos-fundo-social-minha-casa-minha-vida",
+      "topic": "pagamentos-credito",
+      "headline": "CMN altera a norma de encargos, prazos e comissões do financiamento do Fundo Social no Minha Casa, Minha Vida",
+      "summary": "O Conselho Monetário Nacional publicou resolução que altera a norma que estabelece os encargos financeiros, os prazos de financiamento e as comissões devidas pelo tomador, a título de administração e de risco das operações, nas operações de financiamento do Fundo Social destinadas ao Programa Minha Casa, Minha Vida. É esse conjunto de condições que compõe o custo de uma dessas linhas habitacionais, além da taxa de juros. O resumo divulgado no feed de normativos do Banco Central aponta a norma alterada, sem descrever o conteúdo da alteração.",
+      "whyItMatters": "Encargos, prazos de desembolso e comissões de administração e risco participam do custo efetivo de um financiamento imobiliário: eles definem quanto o tomador paga além do valor emprestado e por quanto tempo. Ajustes nessas condições podem alcançar as regras de contratação de uma linha subsidiada e mudar a comparação entre as opções disponíveis para quem compra imóvel. O ponto relevante para o leitor é que o custo de uma linha não se resume à taxa anunciada, mas inclui os encargos e as comissões previstos na regulamentação. Como o resumo oficial não detalha a mudança, a leitura do texto integral é necessária. Nada aqui indica vantagem ou desvantagem para qualquer aplicação: a leitura é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-9b87f5139026ff962d5c1d6d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-5cbb1bceee2cff9058d33a1c",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução CMN N° 5.366 de 30/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=5366&tipo=Resolu%C3%A7%C3%A3o+CMN",
+      "publishedAt": "2026-12-30T21:02:15.000Z",
+      "retrievedAt": "2026-12-31T03:02:07.410Z"
+    },
+    {
+      "id": "src-728d0b3fd45fb121c5172235",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução CMN N° 5.364 de 30/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=5364&tipo=Resolu%C3%A7%C3%A3o+CMN",
+      "publishedAt": "2026-12-30T21:00:44.000Z",
+      "retrievedAt": "2026-12-31T03:02:07.410Z"
+    },
+    {
+      "id": "src-9b87f5139026ff962d5c1d6d",
+      "sourceId": "bcb",
+      "kind": "official",
+      "publisher": "Banco Central do Brasil",
+      "title": "BC - Resolução CMN N° 5.363 de 30/12/2026",
+      "canonicalUrl": "https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?numero=5363&tipo=Resolu%C3%A7%C3%A3o+CMN",
+      "publishedAt": "2026-12-30T21:00:03.000Z",
+      "retrievedAt": "2026-12-31T03:02:07.410Z"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "O Banco Central divulgou na noite de quarta-feira, em seu feed de normativos, três resoluções do Conselho Monetário Nacional sobre crédito. A primeira altera a norma que define os critérios de elegibilidade das operações de financiamento à inovação e à digitalização com recursos do Fundo de Amparo ao Trabalhador repassados ao BNDES, mediante remuneração pela Taxa Referencial. A segunda altera normas da seção do Manual de Crédito Rural que trata dos impedimentos sociais, ambientais e climáticos, localizada no capítulo das condições básicas. A terceira altera a resolução que estabelece os encargos financeiros, os prazos de financiamento e as comissões devidas pelo tomador, a título de administração e de risco, nas operações do Fundo Social destinadas ao Programa Minha Casa, Minha Vida. Nos três casos, as ementas publicadas pelo Banco Central identificam o dispositivo alterado e não descrevem o conteúdo das mudanças, que consta do texto integral de cada resolução. O painel factual do dia traz observações novas de CDI e de dólar, com a Selic e a inflação acumulada em doze meses ainda marcadas como dados antigos.",
+    "whyItMatters": "As três normas falam de crédito, assunto que atravessa a maior parte das decisões financeiras de famílias e empresas. A resolução sobre o Fundo de Amparo ao Trabalhador diz respeito às condições de acesso a recursos oficiais para inovação e digitalização e à taxa usada nessa remuneração. A mudança no Manual de Crédito Rural alcança a etapa em que se conferem regularidade social, ambiental e climática de quem contrata crédito rural oficial. A norma sobre o Fundo Social toca no custo de uma linha do programa habitacional, em que encargos e comissões pesam no total pago pelo tomador ao longo do contrato. Juntas, elas mostram que boa parte da regulamentação financeira se decide em atos normativos do Conselho Monetário Nacional, pouco noticiados no dia a dia e determinantes para as condições efetivas de crédito. Nenhuma das três exige decisão imediata de quem investe: a leitura aqui é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "Ler o texto integral das três resoluções no site do Banco Central para identificar quais dispositivos foram modificados, já que as ementas divulgadas não detalham o conteúdo das mudanças.",
+      "Acompanhar eventuais materiais explicativos e prazos de entrada em vigor que o Banco Central publica sobre novas resoluções do Conselho Monetário Nacional.",
+      "Verificar se as alterações nas condições básicas do crédito rural aparecem em circulares posteriores do Manual de Crédito Rural, onde o detalhamento operacional dessas seções costuma ser divulgado.",
+      "Observar a pauta das próximas reuniões do Conselho Monetário Nacional para situar as resoluções editadas no fim do ano dentro de um conjunto mais amplo de regras de crédito."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
