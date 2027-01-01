@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2027-01-01",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:01:51.793Z",
+  "title": "Fim do ano traz dispensa ampliada de biometria em benefícios, esquema para excedente de energia e prorrogação da desoneração da gasolina",
+  "summary": "A edição desta sexta-feira, primeiro dia do ano, reúne três notícias oficiais coletadas no encerramento do ano anterior, todas publicadas pela Agência Brasil. O governo federal ampliou o prazo de dispensa da exigência de cadastro biométrico para a concessão, a manutenção e a renovação de benefícios sociais e previdenciários. O Operador Nacional do Sistema Elétrico prepara o avanço do Esquema Regional de Alívio de Geração, mecanismo automático de corte do excedente de energia em situações excepcionais. E o governo prorrogou, por decreto, a desoneração dos tributos federais sobre a gasolina até o fim de janeiro, com redução do desconto por litro. No painel factual, o CDI e o dólar trazem observações novas do Banco Central, enquanto a Selic e a inflação acumulada em doze meses permanecem marcadas como dados antigos. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-30",
+        "origin": "bcb-sgs"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6768,
+        "observedOn": "2026-12-31",
+        "origin": "bcb-sgs"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "ipca12m"
+    ],
+    "dollarChangePct": 0
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-6",
+      "cluster-7",
+      "cluster-8"
+    ]
+  },
+  "items": [
+    {
+      "id": "biometria-beneficios-sociais-prorrogada",
+      "topic": "trabalho-renda",
+      "headline": "Governo amplia a dispensa da exigência de cadastro biométrico em benefícios sociais e previdenciários até o fim do primeiro semestre",
+      "summary": "O Ministério da Gestão e da Inovação em Serviços Públicos informou, em nota, que o governo federal ampliou até o fim do primeiro semestre o prazo de dispensa da exigência de cadastro biométrico para a concessão, a manutenção e a renovação de benefícios sociais e previdenciários. A medida contempla pessoas que solicitarem salário-maternidade, salário-paternidade, benefício de afastamento protetivo previsto na Lei Maria da Penha, benefício por incapacidade, pensão por morte e seguro-desemprego, além daquelas que se enquadram nos critérios de concessão do abono salarial.",
+      "whyItMatters": "A biometria é uma das condições formais para acessar transferências de renda do governo. A prorrogação da dispensa muda o calendário de quem precisa renovar ou requerer benefícios e de quem depende desses pagamentos no orçamento doméstico. Para o leitor, trata-se de uma regra de acesso a renda e previdência: acompanhar o prazo ajuda a separar a medida temporária da exigência permanente. A leitura é educacional e não constitui recomendação de compra, venda ou aplicação.",
+      "sourceIds": [
+        "src-a6a09ddde3e8807161d8966a"
+      ]
+    },
+    {
+      "id": "ons-esquema-regional-alivio-geracao",
+      "topic": "consumo",
+      "headline": "Operador nacional prepara esquema automático para aliviar o excedente de geração de energia no sistema elétrico",
+      "summary": "Segundo a Agência Brasil, o crescimento da geração solar e eólica tem exigido novas medidas para evitar desequilíbrios no sistema elétrico brasileiro. Para este ano, o Operador Nacional do Sistema Elétrico pretende avançar na implantação do Esquema Regional de Alívio de Geração, mecanismo automático que permitirá reduzir a geração em situações excepcionais de excesso de energia.",
+      "whyItMatters": "O equilíbrio entre oferta e demanda de energia reflete o crescimento rápido de fontes como a solar e a eólica, e a forma como o operador gerencia o excedente toca a operação do sistema elétrico como um todo. A energia é um componente direto do orçamento das famílias e aparece em índices de preços acompanhados no painel deste diário. Entender que existe um mecanismo automático de alívio ajuda a ler futuras notícias sobre cortes de geração sem confundi-los com falha de suprimento. A leitura é educacional.",
+      "sourceIds": [
+        "src-2986c38f5b7ba96ed8772f3b"
+      ]
+    },
+    {
+      "id": "desoneracao-gasolina-prorrogada-janeiro",
+      "topic": "consumo",
+      "headline": "Desoneração federal da gasolina é prorrogada até o fim de janeiro, com desconto menor por litro",
+      "summary": "O governo prorrogou até o fim de janeiro a desoneração dos tributos federais sobre a gasolina, por decreto publicado no Diário Oficial da União. O abatimento por litro teve redução: o desconto sobre a gasolina A — combustível comercializado pelas refinarias e utilizado na composição da gasolina vendida nos postos —, que vinha valendo desde a prorrogação anterior, passa a ser menor. A reportagem oficial também situa o impacto fiscal da medida entre os efeitos esperados, sem detalhar o valor no trecho coletado.",
+      "whyItMatters": "Tributos federais sobre combustíveis aparecem no preço final da bomba e são acompanhados por quem observa inflação e custo de transporte. Prorrogar a desoneração com desconto menor por litro sinaliza ajuste na intensidade do alívio tributário, e o debate sobre o impacto fiscal dessas prorrogações vem se repitindo a cada renovação. Nada aqui indica vantagem ou desvantagem para qualquer decisão: a leitura é educacional e não constitui recomendação.",
+      "sourceIds": [
+        "src-6ead9d7a34265f422697ea16"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-a6a09ddde3e8807161d8966a",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Prazo para exigência de biometria em benefícios sociais é ampliado",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/prazo-para-exigencia-de-biometria-em-beneficios-sociais-e-ampliado",
+      "publishedAt": "2026-12-31T18:47:00.000Z",
+      "retrievedAt": "2027-01-01T03:01:51.793Z",
+      "author": "Agência Brasil"
+    },
+    {
+      "id": "src-2986c38f5b7ba96ed8772f3b",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "ONS prepara novas medidas para controlar excedente de energia",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ons-prepara-novas-medidas-para-controlar-excedente-de-energia",
+      "publishedAt": "2026-12-31T17:12:00.000Z",
+      "retrievedAt": "2027-01-01T03:01:51.793Z",
+      "author": "Agência Brasil"
+    },
+    {
+      "id": "src-6ead9d7a34265f422697ea16",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor",
+      "publishedAt": "2026-12-31T14:52:00.000Z",
+      "retrievedAt": "2027-01-01T03:01:51.793Z",
+      "author": "Paula Laboissière – Repórter da Agência Brasil"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "As coletas da virada do ano trouxeram três notícias oficiais da Agência Brasil. O Ministério da Gestão e da Inovação em Serviços Públicos ampliou, até o fim do primeiro semestre, o prazo de dispensa da exigência de cadastro biométrico para concessão, manutenção e renovação de benefícios sociais e previdenciários, alcançando salário-maternidade, salário-paternidade, afastamento protetivo da Lei Maria da Penha, benefício por incapacidade, pensão por morte, seguro-desemprego e o abono salarial. O Operador Nacional do Sistema Elétrico prepara o avanço, neste ano, do Esquema Regional de Alívio de Geração, mecanismo automático para reduzir a geração em situações excepcionais de excesso de energia, diante do crescimento da geração solar e eólica. E o governo prorrogou por decreto, até o fim de janeiro, a desoneração dos tributos federais sobre a gasolina, com redução do desconto por litro de gasolina A.",
+    "whyItMatters": "As três medidas alcançam o bolso do leitor por canais distintos: o acesso a transferências de renda depende das regras de cadastro, a operação do sistema elétrico pesa sobre a conta de luz e o tratamento tributário dos combustíveis aparece direto no preço da bomba. Ver regras prorrogadas com sinais trocados — dispensa que se alonga de um lado, desconto que encolhe de outro — ajuda a separar medidas temporárias de mudanças estruturais e a ler o noticiário de orçamento público com mais precisão. O conteúdo é educacional e não constitui recomendação de compra, venda ou aplicação.",
+    "whatToWatch": [
+      "O calendário de implantação do Esquema Regional de Alívio de Geração e as regras que o operador publicar para o corte automático do excedente de energia.",
+      "O comportamento das novas dispensas de biometria quando se aproximar o fim do prazo ampliado, se haverá nova prorrogação ou retomada da exigência.",
+      "A decisão do governo sobre a desoneração dos combustíveis ao fim de janeiro e o impacto fiscal citado nas prorrogações."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
