@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "id": "diario-2027-01-02",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T03:02:17.789Z",
+  "title": "Salário mínimo renovado entra em vigor, regras novas para o cartão de crédito começam e ajuste fiscal abre o debate econômico do ano",
+  "summary": "A edição deste sábado reúne três notícias oficiais que tocam o bolso e as contas públicas ao mesmo tempo. O salário mínimo de mil, setecentos e quarenta e três reais entrou em vigor no primeiro dia do ano, com pagamento pelo valor renovado a partir de fevereiro, segundo a Agência Brasil. As instituições financeiras passaram a ter novas obrigações de acompanhamento do crédito rotativo do cartão, previstas em resolução do Banco Central que integra o pacote contra o superendividamento das famílias. E a Câmara dos Deputados aponta que o ajuste fiscal deve dominar o debate econômico do ano, com a reforma tributária e a nova Contribuição sobre Bens e Serviços federal entre os desafios. No painel factual, a Selic, o CDI, a inflação acumulada em doze meses e o dólar permanecem marcados como dados antigos, e não há variação calculada para o câmbio. Leitura educacional, sem recomendação de compra, venda ou aplicação.",
+  "snapshot": {
+    "status": "stale",
+    "measured": {
+      "selic": {
+        "value": 13.75,
+        "observedOn": "2026-12-09",
+        "origin": "stale"
+      },
+      "cdi": {
+        "value": 13.65,
+        "observedOn": "2026-12-30",
+        "origin": "stale"
+      },
+      "ipca12m": {
+        "value": 4.82,
+        "observedOn": "2026-11-01",
+        "origin": "stale"
+      },
+      "dolar": {
+        "value": 5.6768,
+        "observedOn": "2026-12-31",
+        "origin": "stale"
+      }
+    },
+    "staleFields": [
+      "selic",
+      "cdi",
+      "ipca12m",
+      "dolar"
+    ],
+    "dollarChangePct": null
+  },
+  "decision": {
+    "status": "material",
+    "reasonCodes": [
+      "official-news"
+    ],
+    "newsClusterIds": [
+      "cluster-6",
+      "cluster-7",
+      "cluster-8"
+    ]
+  },
+  "items": [
+    {
+      "id": "camara-ajuste-fiscal-debate-ano",
+      "topic": "fiscal",
+      "headline": "Ajuste fiscal deve dominar o debate econômico do ano, com reforma tributária em implantação, aponta a Câmara",
+      "summary": "Reportagem da Câmara dos Deputados avalia que a agenda de ajuste das contas públicas deve ocupar o centro do debate econômico no ano que se inicia. Entre os desafios citados está a entrada em vigor da reforma tributária com a nova Contribuição sobre Bens e Serviços federal, que substituirá o PIS, a Cofins e parte do IPI.",
+      "whyItMatters": "A direção do debate fiscal baliza as projeções de dívida e de gasto público, referências acompanhadas de perto por mercados e formuladores de política econômica. Para o leitor, a transição tributária significa mudanças na organização fiscal das empresas ao longo da substituição dos tributos atuais. Acompanhar a pauta ajuda a entender o contexto das notícias econômicas dos próximos meses.",
+      "sourceIds": [
+        "src-af84b445b701b703360227e9"
+      ]
+    },
+    {
+      "id": "agencia-brasil-rotativo-cartao-regras",
+      "topic": "pagamentos-credito",
+      "headline": "Resolução do Banco Central impõe novas obrigações de acompanhamento ao crédito rotativo do cartão",
+      "summary": "Segundo a Agência Brasil, as instituições financeiras passam a ter novas obrigações no acompanhamento do uso do crédito rotativo dos cartões a partir do primeiro dia de janeiro. A mudança vem de resolução publicada pelo Banco Central em novembro e integra um pacote da autoridade monetária para conter o superendividamento das famílias, dentro de uma agenda que busca fortalecer a segurança do sistema financeiro, estimular a concessão responsável de crédito e ampliar a proteção dos consumidores.",
+      "whyItMatters": "O crédito rotativo é a modalidade em que parte da fatura fica carregada para o mês seguinte com cobrança de juros, e costuma pesar no endividamento das famílias: é esse o problema que o pacote do Banco Central quer ajudar a conter. O novo acompanhamento regulatório amplia a vigilância sobre um risco conhecido de quem usa o cartão.",
+      "sourceIds": [
+        "src-e9825c4fdbcada875376dab0"
+      ]
+    },
+    {
+      "id": "agencia-brasil-salario-minimo-vigente",
+      "topic": "trabalho-renda",
+      "headline": "Salário mínimo de mil, setecentos e quarenta e três reais vale a partir do primeiro dia do ano",
+      "summary": "De acordo com a Agência Brasil, o novo salário mínimo, de mil, setecentos e quarenta e três reais, passou a valer no primeiro dia de janeiro. O reajuste adiciona cento e vinte e dois reais ao valor anterior, de mil, seiscentos e vinte e um reais. Os trabalhadores receberão o piso renovado somente na folha de fevereiro, porque o pagamento de janeiro ainda remunera o mês de dezembro pelo valor antigo.",
+      "whyItMatters": "O salário mínimo serve de referência para benefícios sociais e previdenciários e para contratos de trabalho, e seu reajuste repercute no poder de compra. Para o orçamento doméstico, o ponto prático é que o valor novo, embora já em vigor, só aparece na folha de fevereiro.",
+      "sourceIds": [
+        "src-53d2ee2b170aa8441887b846"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-af84b445b701b703360227e9",
+      "sourceId": "camara",
+      "kind": "official",
+      "publisher": "Câmara dos Deputados",
+      "title": "Ajuste fiscal deve dominar o debate econômico em 2027",
+      "canonicalUrl": "https://www.camara.leg.br/noticias/1332328-ajuste-fiscal-deve-dominar-o-debate-economico-em-2027",
+      "publishedAt": "2026-12-30T16:52:00.000Z",
+      "retrievedAt": "2027-01-02T03:02:17.789Z"
+    },
+    {
+      "id": "src-e9825c4fdbcada875376dab0",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Cartões de crédito terão novas regras a partir de janeiro",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro",
+      "publishedAt": "2027-01-01T15:01:00.000Z",
+      "retrievedAt": "2027-01-02T03:02:17.789Z",
+      "author": "Welton Máximo - Repórter da Agência Brasil"
+    },
+    {
+      "id": "src-53d2ee2b170aa8441887b846",
+      "sourceId": "agencia-brasil",
+      "kind": "official",
+      "publisher": "Agência Brasil",
+      "title": "Salário mínimo de R$ 1.743 passa a valer nesta sexta",
+      "canonicalUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2027-01/salario-minimo-de-r-1743-passa-valer-nesta-sexta",
+      "publishedAt": "2027-01-01T14:17:00.000Z",
+      "retrievedAt": "2027-01-02T03:02:17.789Z",
+      "author": "Iara Balduino - Repórter da Agência Brasil"
+    }
+  ],
+  "briefing": {
+    "whatHappened": "No primeiro fim de semana de janeiro, duas regras novas entraram em vigor e uma pauta se desenha para o ano. O salário mínimo renovado, de mil, setecentos e quarenta e três reais, passou a valer no primeiro dia do ano, embora a folha com o valor novo só chegue aos trabalhadores em fevereiro. A resolução do Banco Central publicada em novembro começou a exigir das instituições financeiras novas obrigações de acompanhamento do crédito rotativo do cartão, peça do pacote contra o superendividamento das famílias. No terreno fiscal, a Câmara dos Deputados aponta o ajuste das contas públicas como o tema que deve dominar o debate econômico do ano e cita como desafio a entrada em vigor da Contribuição sobre Bens e Serviços federal, que substituirá o PIS, a Cofins e parte do IPI. O painel factual acompanha as três frentes com os indicadores do Banco Central ainda marcados como dados antigos e sem variação calculada para o dólar.",
+    "whyItMatters": "Piso salarial, regras de crédito e direção fiscal são três pontas do mesmo assunto de início de ano: o espaço das famílias no orçamento e no endividamento e o lugar das contas públicas na conversa econômica. O reajuste do mínimo repercute em benefícios indexados e contratos de trabalho, o novo acompanhamento do rotativo mira o endividamento que se perpetua de fatura em fatura, e a pauta tributária redesenha obrigações das empresas ao longo da transição. Juntas, as três frentes dão o tom do noticiário econômico dos próximos meses, sem que nenhuma delas autorize previsão sobre resultados.",
+    "whatToWatch": [
+      "O calendário de recebimento do novo salário mínimo, que começa a aparecer na folha de fevereiro.",
+      "Como as instituições financeiras vão detalhar e cumprir as novas obrigações de acompanhamento do crédito rotativo ao longo de janeiro.",
+      "A pauta de ajuste fiscal no Congresso e o cronograma de implantação da Contribuição sobre Bens e Serviços ao longo do ano.",
+      "As próximas leituras do painel do Banco Central, que segue sem observações novas e sem variação calculada para o dólar nesta edição."
+    ]
+  },
+  "relatedCalculatorSlug": "renda-fixa",
+  "policy": {
+    "charterVersion": "1.0.7",
+    "allowlistVersion": "1.5.0",
+    "thresholdsVersion": "1.3.0",
+    "sourceIds": [
+      "agencia-brasil",
+      "bcb",
+      "camara",
+      "infomoney",
+      "moneytimes",
+      "seudinheiro",
+      "the-conversation-brasil"
+    ],
+    "allowedHosts": [
+      "agenciabrasil.ebc.com.br",
+      "theconversation.com",
+      "www.bcb.gov.br",
+      "www.camara.leg.br",
+      "www.infomoney.com.br",
+      "www.moneytimes.com.br",
+      "www.seudinheiro.com"
+    ]
+  },
+  "provenance": {
+    "generator": "qoder-diario",
+    "promptVersion": "diario-2026-12-14-preflight-v6",
+    "disclaimerKey": "educacional-nao-e-recomendacao"
+  }
+}
